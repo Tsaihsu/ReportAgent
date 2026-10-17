@@ -1,0 +1,31 @@
+# Environment files
+.env
+.env.local
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.venv/
+venv/
+
+# Experiment outputs
+experiment/runs/
+runs/
+runs_single_pass/
+
+# Runtime uploads from the P1 test application
+dataset/software/P1_social_app/backend/uploads/
+
+# OS and editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Build artifacts
+node_modules/
+build/
+.dart_tool/

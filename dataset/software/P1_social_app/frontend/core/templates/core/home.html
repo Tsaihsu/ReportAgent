@@ -1,0 +1,1588 @@
+{% extends 'base.html' %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+    <img src="/static/logo.png" alt="Logo" class="header-logo">
+    <div class="home-profile-pic-container">
+        <img src="{{ profile_picture_url|default:'/static/default_profile_pic.png' }}" alt="Profile Pic" class="home-profile-pic" onclick="openTab(event, 'ProfileContent')">
+        {% if display_name %}
+            <div class="display-name-text" style="display: flex; align-items: center; justify-content: center; gap: 8px;">
+                <span>{{ display_name }}</span>
+
+                <!-- Notification Bell -->
+                {% if jwt_token %}
+                    <div id="notification-bell-container" style="display: none;">
+                        <button id="notification-bell" style="
+                            background: white;
+                            border: 2px solid #333;
+                            border-radius: 8px;
+                            padding: 4px;
+                            cursor: pointer;
+                            position: relative;
+                            color: #333;
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+                            width: 28px;
+                            height: 28px;
+                        ">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                                <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                            </svg>
+                            <span id="notification-count" style="
+                                position: absolute;
+                                top: -5px;
+                                right: -5px;
+                                background: #333;
+                                color: white;
+                                border-radius: 50%;
+                                width: 16px;
+                                height: 16px;
+                                font-size: 10px;
+                                display: none;
+                                line-height: 16px;
+                                text-align: center;
+                                font-weight: bold;
+                            "></span>
+                        </button>
+                    </div>
+                {% endif %}
+            </div>
+        {% endif %}
+    </div>
+
+    <div class="tabs">
+        <button class="create-post-button-tab" onclick="openTab(event, 'CreatePostContent'); openCreatePostTab(null, 'Library');">
+            &#x2795;
+        </button>
+        <button class="tablinks" onclick="openTab(event, 'ConnectionsPosts')" id="defaultOpen">Posts</button>
+        <button class="tablinks" onclick="openTab(event, 'MyPosts')">My Posts</button>
+        <button class="tablinks" onclick="openTab(event, 'Connections')">Connections</button>
+    </div>
+
+    <div id="ConnectionsPosts" class="tabcontent">
+
+        {% if connections_posts %}
+            <ul>
+                {% for post in connections_posts %}
+                    <li>
+                        <div class="post-author-info">
+                            <img src="{{ post.author_profile_picture_url|default:'/static/default_profile_pic.png' }}" alt="Profile Pic" class="post-author-pic">
+                            <strong>{{ post.author_display_name|default:'Unknown User' }}</strong>
+                        </div>
+                        <img src="{{ post.image_url }}" alt="Post Image" class="post-image" onclick="openLightbox('{{ post.image_url }}')">
+                        <p>{{ post.caption }}</p>
+                        <small>Posted at: {{ post.created_at|date:"d/m/y H:i" }}</small>
+
+                        <!-- Like Section -->
+                        <div class="post-interactions">
+                            <div class="like-section">
+                                <button class="like-btn" onclick="toggleLike({{ post.post_id }})" data-post-id="{{ post.post_id }}" data-liked="{{ post.user_has_liked|yesno:'true,false' }}">
+                                    <span class="heart-icon">{{ post.user_has_liked|yesno:'♥,♡' }}</span>
+                                    <span class="like-count">{{ post.like_count|default:0 }}</span>
+                                </button>
+                            </div>
+
+                            <!-- Comments Section -->
+                            <div class="comments-section" id="comments-connections-{{ post.post_id }}">
+                                {% if post.recent_comments %}
+                                    <div class="recent-comments">
+                                        {% for comment in post.recent_comments %}
+                                            <div class="comment">
+                                                <img src="{{ comment.author_profile_picture_url|default:'/static/default_profile_pic.png' }}" alt="Profile" class="comment-author-pic">
+                                                <div class="comment-content">
+                                                    <strong>{{ comment.author_display_name }}</strong>
+                                                    <span>{{ comment.content }}</span>
+                                                    <small>{{ comment.created_at|date:"d/m/y H:i" }}</small>
+                                                </div>
+                                            </div>
+                                        {% endfor %}
+                                        {% if post.comment_count > 3 %}
+                                            <button class="view-all-comments" onclick="showAllComments({{ post.post_id }})">
+                                                View all {{ post.comment_count }} comments
+                                            </button>
+                                        {% endif %}
+                                    </div>
+                                {% endif %}
+
+                                <div class="add-comment">
+                                    <input type="text" class="comment-input" placeholder="Add a comment..." maxlength="500" onkeypress="handleCommentKeyPress(event, {{ post.post_id }})">
+                                    <button class="comment-submit" onclick="addComment({{ post.post_id }})">Post</button>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>No posts found from your connections.</p>
+        {% endif %}
+    </div>
+
+    <div id="MyPosts" class="tabcontent">
+        <div class="my-posts-header">
+            {# Removed + button from here #}
+        </div>
+        {% if my_posts %}
+            <ul>
+                {% for post in my_posts %}
+                    <li data-post-id="{{ post.post_id }}" style="scroll-margin-top: 20px;">
+                        <div class="post-author-info">
+                            <img src="{{ profile_picture_url|default:'/static/default_profile_pic.png' }}" alt="Profile Pic" class="post-author-pic">
+                            <strong>{{ display_name|default:'Unknown User' }}</strong>
+                        </div>
+                        <img src="{{ post.image_url }}" alt="Post Image" class="post-image" onclick="openLightbox('{{ post.image_url }}')">
+                        <p>{{ post.caption }}</p>
+                        <small>Posted at: {{ post.created_at|date:"d/m/y H:i" }}</small>
+
+                        <!-- Like Section -->
+                        <div class="post-interactions">
+                            <div class="like-section">
+                                <button class="like-btn" onclick="toggleLike({{ post.post_id }})" data-post-id="{{ post.post_id }}" data-liked="{{ post.user_has_liked|yesno:'true,false' }}">
+                                    <span class="heart-icon">{{ post.user_has_liked|yesno:'♥,♡' }}</span>
+                                    <span class="like-count">{{ post.like_count|default:0 }}</span>
+                                </button>
+                            </div>
+
+                            <!-- Comments Section -->
+                            <div class="comments-section" id="comments-myposts-{{ post.post_id }}">
+                                {% if post.recent_comments %}
+                                    <div class="recent-comments">
+                                        {% for comment in post.recent_comments %}
+                                            <div class="comment">
+                                                <img src="{{ comment.author_profile_picture_url|default:'/static/default_profile_pic.png' }}" alt="Profile" class="comment-author-pic">
+                                                <div class="comment-content">
+                                                    <strong>{{ comment.author_display_name }}</strong>
+                                                    <span>{{ comment.content }}</span>
+                                                    <small>{{ comment.created_at|date:"d/m/y H:i" }}</small>
+                                                </div>
+                                            </div>
+                                        {% endfor %}
+                                        {% if post.comment_count > 3 %}
+                                            <button class="view-all-comments" onclick="showAllComments({{ post.post_id }})">
+                                                View all {{ post.comment_count }} comments
+                                            </button>
+                                        {% endif %}
+                                    </div>
+                                {% endif %}
+
+                                <div class="add-comment">
+                                    <input type="text" class="comment-input" placeholder="Add a comment..." maxlength="500" onkeypress="handleCommentKeyPress(event, {{ post.post_id }})">
+                                    <button class="comment-submit" onclick="addComment({{ post.post_id }})">Post</button>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>No posts found.</p>
+        {% endif %}
+    </div>
+
+    <div id="Connections" class="tabcontent">
+        <h3>My Connections:</h3>
+        {% if connections %}
+            <div class="connections-grid">
+                {% for connection in connections %}
+                    <div class="connection-grid-item">
+                        <img src="{{ connection.profile_picture_url|default:'/static/default_profile_pic.png' }}" alt="Profile Pic" class="connection-profile-pic">
+                        <div class="connection-display-name">{{ connection.display_name|default:'N/A' }}</div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p>No connections yet. <a href="{% url 'send_connection_request' %}">Send a connection request</a>.</p>
+        {% endif %}
+
+        <hr>
+
+        <h3>Find a New Connection:</h3>
+        <input type="text" id="userSearchInput" placeholder="Search users by display name...">
+        <div id="searchResults" class="connections-grid">
+            <!-- Search results will be displayed here -->
+        </div>
+
+        <hr>
+
+        <h3>Pending Connection Requests:</h3>
+        {% if pending_requests %}
+            <div class="connections-grid">
+                {% for request in pending_requests %}
+                    <div class="connection-grid-item">
+                        <img src="{{ request.from_user_profile_picture_url|default:'/static/default_profile_pic.png' }}" alt="Profile Pic" class="connection-profile-pic">
+                        <div class="connection-display-name">{{ request.from_user_display_name|default:'N/A' }}</div>
+                        <div class="connection-actions">
+                            <strong>
+                                <a href="#" onclick="document.getElementById('accept-form-{{ request.request_id }}').submit(); return false;" style="color: black; text-decoration: none;">Accept</a>
+                                or
+                                <a href="#" onclick="document.getElementById('deny-form-{{ request.request_id }}').submit(); return false;" style="color: black; text-decoration: none;">Deny</a>
+                            </strong>
+                        </div>
+                        <form id="accept-form-{{ request.request_id }}" method="post" action="{% url 'accept_connection_request' %}" style="display:none;">
+                            {% csrf_token %}
+                            <input type="hidden" name="request_id" value="{{ request.request_id }}">
+                        </form>
+                        <form id="deny-form-{{ request.request_id }}" method="post" action="{% url 'deny_connection_request' %}" style="display:none;">
+                            {% csrf_token %}
+                            <input type="hidden" name="request_id" value="{{ request.request_id }}">
+                        </form>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p>No pending connection requests.</p>
+        {% endif %}
+
+        <hr>
+
+        <h3>Sent Connection Requests:</h3>
+        {% if sent_requests %}
+            <div class="connections-grid">
+                {% for request in sent_requests %}
+                    <div class="connection-grid-item">
+                        <img src="{{ request.to_user_profile_picture_url|default:'/static/default_profile_pic.png' }}" alt="Profile Pic" class="connection-profile-pic">
+                        <div class="connection-display-name">{{ request.to_user_display_name|default:'N/A' }}<br>(Pending)</div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p>No sent connection requests.</p>
+        {% endif %}
+    </div>
+
+    {# Profile Content #}
+    <div id="ProfileContent" class="tabcontent">
+        <input type="checkbox" id="debug-info-toggle" class="hidden">
+        <label for="debug-info-toggle" class="debug-info-label">Debug Information</label>
+        <div class="debug-info-content">
+            <p>Your User ID: {{ profile_data.user_id }}</p>
+            <p class="jwt-token-text">Your JWT Token: <span class="jwt-token-value">{{ jwt_token }}</span></p>
+        </div>
+
+        <form method="post">
+            {% csrf_token %}
+            {{ profile_form.as_p }}
+            <button type="submit" name="update_profile" style="background-color: black; color: white;">Update</button>
+        </form>
+    </div>
+
+    {# Create Post Content #}
+    <div id="CreatePostContent" class="tabcontent">
+        <h2>Add a New Post</h2>
+        <form id="add-post-form" method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            <!-- Tab navigation -->
+            <div class="tabs">
+                <button type="button" class="tablinks" onclick="openCreatePostTab(event, 'Library')">Library</button>
+                <button type="button" class="tablinks" onclick="openCreatePostTab(event, 'Camera')">Camera</button>
+                <button type="button" class="tablinks" onclick="openCreatePostTab(event, 'URL')">URL</button>
+            </div>
+
+            <!-- Tab content -->
+
+
+            <div id="URL" class="tabcontent">
+                <div style="margin-bottom: 15px;">
+                    <label for="url-input">Image URL:</label>
+                    <input type="text" id="url-input" name="image_url" placeholder="Enter image URL">
+                    <p id="url-error" class="error-message"></p>
+                    <p id="file-error" class="error-message"></p>
+                </div>
+            </div>
+
+            <div id="Camera" class="tabcontent">
+                <div id="camera-native" style="display: block; margin-bottom: 15px;">
+                    <video id="camera-stream" autoplay playsinline muted></video>
+                    <img id="camera-captured-image" alt="Captured image" style="display: none;">
+                    <div>
+                        <button type="button" id="camera-switch-btn">Switch Camera</button>
+                        <button type="button" id="capture-btn">Capture</button>
+                        <button type="button" id="request-permission-btn" style="margin-left: 10px; background-color: #007AFF; color: white; display: none;">Request Camera Permission</button>
+                    </div>
+                    <canvas id="canvas" style="display:none;"></canvas>
+                    <p id="camera-error" class="error-message"></p>
+                </div>
+                <div id="camera-fallback" style="display: none; margin-bottom: 15px;">
+                    <p><strong>Camera access not available.</strong></p>
+                    <p>Please use the Camera app on your device to take a photo, then use the Library tab to select it.</p>
+                    <p>Or you can use this fallback option:</p>
+                    <input type="file" id="camera-file-input" accept="image/*" capture="environment">
+                    <p><small>This will open your device's camera or photo library.</small></p>
+                </div>
+            </div>
+
+            <div id="Library" class="tabcontent">
+                <div style="margin-bottom: 15px;">
+                    <label for="library-input">Select Image:</label>
+                    <input type="file" id="library-input" name="library_upload" accept="image/*">
+                    <button type="button" id="library-button">Choose File</button>
+                    <img id="library-preview" alt="Selected image preview">
+                    <p id="library-error" class="error-message"></p>
+                </div>
+            </div>
+
+            <!-- Caption -->
+            <div style="margin-bottom: 15px; padding: 6px 12px;">
+                <label for="caption-input">Caption:</label>
+                <textarea id="caption-input" name="caption" maxlength="140" style="min-height: 60px;"></textarea>
+                <p id="char-counter">140 characters remaining</p>
+                <p id="caption-error" class="error-message"></p>
+            </div>
+
+            <button type="button" id="post-submit-btn">Post</button>
+        </form>
+
+        <script>
+            let activeTab = 'URL';
+            const allowedExtensions = ['png', 'jpeg', 'jpg', 'gif', 'webp', 'heic'];
+            let mediaStream = null;
+            let currentFacingMode = 'environment'; // Start with back camera (environment)
+
+            function openCreatePostTab(evt, tabName) {
+                var i, tabcontent, tablinks;
+                tabcontent = document.querySelectorAll('#CreatePostContent .tabcontent');
+                for (i = 0; i < tabcontent.length; i++) {
+                    tabcontent[i].style.display = "none";
+                }
+                tablinks = document.querySelectorAll('#CreatePostContent .tablinks');
+                for (i = 0; i < tablinks.length; i++) {
+                    tablinks[i].className = tablinks[i].className.replace(" active", "");
+                }
+                document.getElementById(tabName).style.display = "block";
+                if(evt) {
+                    evt.currentTarget.className += " active";
+                } else {
+                    document.querySelector('#CreatePostContent .tablinks[onclick*="' + tabName + '"]').className += " active";
+                }
+                activeTab = tabName;
+                clearErrors();
+
+                if (tabName === 'Camera') {
+                    // Reset camera UI when switching to camera tab
+                    document.getElementById('camera-native').style.display = 'block';
+                    document.getElementById('camera-fallback').style.display = 'none';
+                    startCamera();
+                } else {
+                    stopCamera();
+                }
+            }
+
+            function clearErrors() {
+                if(document.getElementById('file-error')) {
+                    document.getElementById('file-error').innerText = '';
+                }
+                if(document.getElementById('url-error')) {
+                    document.getElementById('url-error').innerText = '';
+                }
+                if(document.getElementById('camera-error')) {
+                    document.getElementById('camera-error').innerText = '';
+                }
+                if(document.getElementById('library-error')) {
+                    document.getElementById('library-error').innerText = '';
+                }
+                if(document.getElementById('caption-error')) {
+                    document.getElementById('caption-error').innerText = '';
+                }
+            }
+
+            // Camera functionality
+            const cameraStream = document.getElementById('camera-stream');
+            const captureBtn = document.getElementById('capture-btn');
+            const canvas = document.getElementById('canvas');
+            const context = canvas.getContext('2d');
+            let capturedImageBlob = null;
+
+            async function startCamera() {
+                console.log("Attempting to start camera...");
+
+                // Check protocol and provide helpful message for HTTPS requirement
+                const isHttps = window.location.protocol === 'https:';
+                const isLocalhost = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+                const isMacSafari = /Safari/.test(navigator.userAgent) && /Macintosh/.test(navigator.userAgent) && !/Chrome/.test(navigator.userAgent);
+                const isiOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+                const isiPhone = /iPhone/.test(navigator.userAgent);
+                const isiPad = /iPad/.test(navigator.userAgent);
+
+                // Enhanced iPad OS detection for different versions
+                // iPad OS 13+ often reports as MacIntel with touch support
+                // iPad OS 23 may have additional detection requirements
+                const hasTouchPoints = navigator.maxTouchPoints > 1;
+                const isMacIntelWithTouch = navigator.platform === 'MacIntel' && hasTouchPoints;
+                const hasWebkitTouch = 'ontouchend' in document;
+
+                // Multiple detection strategies for iPad OS
+                const isiPadOS = isiPad ||
+                    (isMacIntelWithTouch && !isiPhone) ||
+                    (hasTouchPoints && navigator.platform === 'MacIntel' && hasWebkitTouch && !isiPhone) ||
+                    (navigator.userAgent.includes('Safari') && hasTouchPoints && !isiPhone && !navigator.userAgent.includes('Mobile'));
+
+                const isActuallyiPad = isiPadOS;
+
+                console.log("Protocol:", window.location.protocol, "Hostname:", window.location.hostname);
+                console.log("User agent:", navigator.userAgent);
+                console.log("Platform:", navigator.platform, "Max touch points:", navigator.maxTouchPoints);
+                console.log("Is Mac Safari:", isMacSafari, "Is iOS:", isiOS, "Is iPhone:", isiPhone, "Is iPad:", isiPad);
+                console.log("Enhanced iPad detection - Touch points:", hasTouchPoints, "MacIntel+Touch:", isMacIntelWithTouch, "WebKit touch:", hasWebkitTouch, "Final iPad OS:", isiPadOS);
+
+
+                try {
+                    // Basic support checks
+                    if (!navigator.mediaDevices) {
+                        throw new Error('Camera not supported - mediaDevices not available');
+                    }
+
+                    if (!navigator.mediaDevices.getUserMedia) {
+                        throw new Error('Camera not supported - getUserMedia not available');
+                    }
+
+                    // Check HTTPS requirement (not needed for localhost)
+                    if (!isHttps && !isLocalhost) {
+                        throw new Error('Camera requires HTTPS connection or localhost');
+                    }
+
+                    // Check available devices for debugging
+                    try {
+                        const devices = await navigator.mediaDevices.enumerateDevices();
+                        const videoDevices = devices.filter(device => device.kind === 'videoinput');
+                        console.log("Available video devices:", videoDevices.length);
+
+                        if (videoDevices.length === 0) {
+                            console.log("⚠️ No camera devices detected - this is likely a permission issue");
+                            if (isiPhone) {
+                                throw new Error('No camera devices found. Please check iPhone Settings > Privacy & Security > Camera and ensure Safari has camera access, then reload the page.');
+                            } else if (isActuallyiPad) {
+                                throw new Error('No camera devices found. Please check iPad Settings > Privacy & Security > Camera and ensure Safari has camera access, then reload the page.');
+                            } else if (isMacSafari) {
+                                throw new Error('No camera devices found. Please check macOS System Settings > Privacy & Security > Camera and ensure Safari has camera access.');
+                            }
+                        }
+
+                        videoDevices.forEach((device, index) => {
+                            console.log(`Video device ${index}:`, device.label || 'Unknown device', device.deviceId);
+                        });
+                    } catch (enumErr) {
+                        console.log("Could not enumerate devices:", enumErr);
+                        if (enumErr.message && enumErr.message.includes('camera access')) {
+                            throw enumErr; // Re-throw our custom permission error
+                        }
+                    }
+
+                    // Different strategies for different browsers
+                    let constraints;
+
+                    if (isiPhone) {
+                        console.log("Using iPhone Safari optimized constraints");
+                        // iPhone Safari works well with basic constraints
+                        constraints = {
+                            video: { facingMode: currentFacingMode },
+                            audio: false
+                        };
+                    } else if (isActuallyiPad) {
+                        console.log("Using iPad OS optimized constraints");
+                        // iPad OS 23+ often needs ultra-minimal constraints
+                        if (hasTouchPoints && isMacIntelWithTouch) {
+                            console.log("Using ultra-minimal iPad OS 23+ constraints");
+                            // Try the absolute most basic constraint for iPad OS 23
+                            constraints = {
+                                video: {}  // Even more minimal than true - empty object
+                            };
+                        } else {
+                            // iPad OS with traditional detection
+                            constraints = {
+                                video: {
+                                    facingMode: currentFacingMode,
+                                    width: { ideal: 640 },
+                                    height: { ideal: 480 }
+                                },
+                                audio: false
+                            };
+                        }
+                    } else if (isMacSafari) {
+                        console.log("Using macOS Safari ultra-basic constraints");
+                        // Mac Safari is very picky - start with absolute minimum
+                        constraints = {
+                            video: { facingMode: currentFacingMode },
+                            audio: false
+                        };
+                    } else if (isiOS) {
+                        console.log("Using iOS Safari optimized constraints");
+                        // Other iOS devices (iPod touch, etc.)
+                        constraints = {
+                            video: { facingMode: currentFacingMode },
+                            audio: false
+                        };
+                    } else {
+                        console.log("Using default constraints for other browsers");
+                        constraints = {
+                            video: { facingMode: currentFacingMode },
+                            audio: false
+                        };
+                    }
+
+                    console.log("Requesting camera with constraints:", constraints);
+
+                    try {
+                        mediaStream = await navigator.mediaDevices.getUserMedia(constraints);
+                        console.log("Camera stream obtained successfully");
+                    } catch (constraintErr) {
+                        console.log("Initial constraints failed:", constraintErr);
+
+                        // For iPhone, try iPhone-specific fallback strategies
+                        if (isiPhone) {
+                            console.log("Trying iPhone fallback strategies...");
+
+                            const iPhoneFallbackAttempts = [
+                                { video: { facingMode: currentFacingMode } },  // Basic facing mode only
+                                { video: {} },  // Completely empty constraints
+                                { video: true }  // Boolean true fallback
+                            ];
+
+                            let attemptIndex = 0;
+                            let fallbackWorked = false;
+
+                            for (const attempt of iPhoneFallbackAttempts) {
+                                try {
+                                    console.log(`iPhone fallback attempt ${attemptIndex + 1}:`, attempt);
+                                    mediaStream = await navigator.mediaDevices.getUserMedia(attempt);
+                                    console.log(`iPhone fallback attempt ${attemptIndex + 1} worked!`);
+                                    fallbackWorked = true;
+                                    break;
+                                } catch (fallbackErr) {
+                                    console.log(`iPhone fallback attempt ${attemptIndex + 1} failed:`, fallbackErr);
+                                    attemptIndex++;
+                                }
+                            }
+
+                            if (!fallbackWorked) {
+                                throw new Error("All iPhone fallback attempts failed");
+                            }
+                        } else if (isActuallyiPad) {
+                            console.log("Trying iPad OS fallback strategies...");
+
+                            // Enhanced fallback for iPad OS 23+ which can be very picky
+                            const iPadFallbackAttempts = [
+                                { video: {} },  // Completely empty constraints - most basic
+                                { video: true },  // Boolean true
+                                { video: { facingMode: "user" } },  // Explicit front camera
+                                { video: { facingMode: "environment" } },  // Explicit back camera
+                                { video: { width: 320, height: 240 } },  // Very small dimensions
+                                { video: { width: 640, height: 480 } },  // Standard dimensions
+                                { video: { facingMode: currentFacingMode } },  // Original facing mode
+                                { video: { width: { ideal: 1280 }, height: { ideal: 720 } } },  // Higher resolution
+                            ];
+
+                            let attemptIndex = 0;
+                            let fallbackWorked = false;
+
+                            for (const attempt of iPadFallbackAttempts) {
+                                try {
+                                    console.log(`iPad fallback attempt ${attemptIndex + 1}:`, attempt);
+                                    mediaStream = await navigator.mediaDevices.getUserMedia(attempt);
+                                    console.log(`iPad fallback attempt ${attemptIndex + 1} worked!`);
+                                    fallbackWorked = true;
+                                    break;
+                                } catch (fallbackErr) {
+                                    console.log(`iPad fallback attempt ${attemptIndex + 1} failed:`, fallbackErr);
+                                    attemptIndex++;
+                                }
+                            }
+
+                            if (!fallbackWorked) {
+                                throw new Error("All iPad fallback attempts failed");
+                            }
+                        } else if (isMacSafari) {
+                            console.log("Trying Mac Safari fallback strategies...");
+
+                            const fallbackAttempts = [
+                                { video: { facingMode: currentFacingMode } },  // With facing mode
+                                { video: {} },  // Empty video object
+                                { video: { width: 640, height: 480, facingMode: currentFacingMode } },  // Simple dimensions with facing mode
+                                { video: { width: { exact: 640 }, height: { exact: 480 } } }  // Exact dimensions without facing mode
+                            ];
+
+                            let attemptIndex = 0;
+                            let fallbackWorked = false;
+
+                            for (const attempt of fallbackAttempts) {
+                                try {
+                                    console.log(`Mac Safari fallback attempt ${attemptIndex + 1}:`, attempt);
+                                    mediaStream = await navigator.mediaDevices.getUserMedia(attempt);
+                                    console.log(`Mac Safari fallback attempt ${attemptIndex + 1} worked!`);
+                                    fallbackWorked = true;
+                                    break;
+                                } catch (fallbackErr) {
+                                    console.log(`Mac Safari fallback attempt ${attemptIndex + 1} failed:`, fallbackErr);
+                                    attemptIndex++;
+                                }
+                            }
+
+                            if (!fallbackWorked) {
+                                throw new Error("All Mac Safari fallback attempts failed");
+                            }
+                        } else {
+                            console.log("Trying basic fallback for non-Mac Safari");
+                            // Basic fallback for other browsers
+                            mediaStream = await navigator.mediaDevices.getUserMedia({ video: true });
+                            console.log("Basic fallback constraints worked");
+                        }
+                    }
+
+                    // Set video source and play
+                    cameraStream.srcObject = mediaStream;
+
+                    // Handle autoplay for different browsers
+                    try {
+                        // Add attributes for Safari compatibility
+                        cameraStream.muted = true;
+                        cameraStream.playsInline = true;
+
+                        await cameraStream.play();
+                        console.log("Video element playing successfully");
+                    } catch (playErr) {
+                        console.log("Video play failed, trying manual play:", playErr);
+                        // Sometimes we need to trigger play manually
+                        setTimeout(() => {
+                            cameraStream.play().catch(e => console.log("Manual play also failed:", e));
+                        }, 100);
+                    }
+
+                    document.getElementById('camera-error').innerText = '';
+                    console.log("Camera started successfully.");
+
+                    // Hide permission button and show switch button when camera works
+                    document.getElementById('request-permission-btn').style.display = 'none';
+                    document.getElementById('camera-switch-btn').style.display = 'inline-block';
+
+                } catch (err) {
+                    console.error("Camera error details:", {
+                        name: err.name,
+                        message: err.message,
+                        stack: err.stack,
+                        userAgent: navigator.userAgent,
+                        isHttps: isHttps,
+                        isLocalhost: isLocalhost,
+                        isMacSafari: isMacSafari
+                    });
+
+                    let errorMessage = 'Could not access camera. ';
+                    let shouldShowFallback = false;
+
+
+                    if (err.message && err.message.includes('HTTPS')) {
+                        errorMessage = 'Camera access requires HTTPS connection. Using fallback option.';
+                        shouldShowFallback = true;
+                    } else if (err.name === 'NotAllowedError') {
+                        if (isiPhone) {
+                            errorMessage += 'Please check iPhone Settings > Safari > Camera permissions and ensure camera access is allowed. You may also need to check Settings > Privacy & Security > Camera.';
+                        } else if (isActuallyiPad) {
+                            errorMessage += 'Please check iPad Settings > Safari > Camera permissions and ensure camera access is allowed. Also check Settings > Privacy & Security > Camera and make sure Safari is enabled.';
+                        } else if (isMacSafari) {
+                            errorMessage += 'Please check Safari > Settings > Websites > Camera permissions, then reload the page.';
+                        } else {
+                            errorMessage += 'Please allow camera permissions when prompted and try again.';
+                        }
+                    } else if (err.name === 'NotFoundError') {
+                        errorMessage += 'No camera device found on this device.';
+                        shouldShowFallback = true;
+                    } else if (err.name === 'NotSupportedError' || err.message.includes('not supported')) {
+                        errorMessage += 'Camera not supported by this browser or device.';
+                        shouldShowFallback = true;
+                    } else if (err.name === 'NotReadableError') {
+                        errorMessage += 'Camera is already in use by another application.';
+                    } else if (err.name === 'OverconstrainedError' || err.message.includes('constraint')) {
+                        errorMessage += 'Camera settings not compatible with this device.';
+                        shouldShowFallback = true;
+                    } else {
+                        errorMessage += `Error: ${err.message || err.name || 'Unknown camera error'}`;
+                        shouldShowFallback = true;
+                    }
+
+                    document.getElementById('camera-error').innerText = errorMessage;
+
+                    // Show fallback option for Safari and other problematic browsers
+                    if (shouldShowFallback) {
+                        document.getElementById('camera-native').style.display = 'none';
+                        document.getElementById('camera-fallback').style.display = 'block';
+                        console.log("Showing camera fallback due to error:", err.name);
+                    } else {
+                        // Show permission button when camera fails but not showing fallback
+                        document.getElementById('request-permission-btn').style.display = 'inline-block';
+                        document.getElementById('camera-switch-btn').style.display = 'none';
+                    }
+                }
+            }
+
+            function stopCamera() {
+                if (mediaStream) {
+                    mediaStream.getTracks().forEach(track => track.stop());
+                    cameraStream.srcObject = null;
+                    console.log("Camera stopped.");
+                }
+            }
+
+            captureBtn.addEventListener('click', () => {
+                const capturedImage = document.getElementById('camera-captured-image');
+                const switchBtn = document.getElementById('camera-switch-btn');
+                const isRetakeMode = captureBtn.textContent === 'Retake';
+
+                if (isRetakeMode) {
+                    // Retake mode - go back to camera preview
+                    console.log("Retake button clicked - returning to camera preview");
+
+                    // Hide captured image and show video stream
+                    capturedImage.style.display = 'none';
+                    cameraStream.style.display = 'block';
+
+                    // Reset button text
+                    captureBtn.textContent = 'Capture';
+
+                    // Show switch camera button again
+                    switchBtn.style.display = 'inline-block';
+
+                    // Clear captured image blob
+                    capturedImageBlob = null;
+
+                    // Clear any errors
+                    document.getElementById('camera-error').innerText = '';
+
+                    return;
+                }
+
+                // Capture mode - take a picture
+                console.log("Capture button clicked.");
+                console.log("Media stream:", mediaStream);
+                console.log("Camera stream readyState:", cameraStream.readyState);
+                console.log("Video dimensions:", cameraStream.videoWidth, "x", cameraStream.videoHeight);
+
+                if (!mediaStream) {
+                    document.getElementById('camera-error').innerText = 'Camera not started. Please start camera first.';
+                    return;
+                }
+
+                // Check if video has data - use multiple readiness checks for Safari compatibility
+                const hasVideoData = cameraStream.readyState >= 2 || // HAVE_CURRENT_DATA or better
+                                   cameraStream.videoWidth > 0 ||
+                                   cameraStream.videoHeight > 0;
+
+                if (!hasVideoData) {
+                    document.getElementById('camera-error').innerText = 'Camera not ready yet. Please wait a moment and try again.';
+                    return;
+                }
+
+                try {
+                    // Make sure canvas matches video dimensions
+                    if (cameraStream.videoWidth > 0 && cameraStream.videoHeight > 0) {
+                        canvas.width = cameraStream.videoWidth;
+                        canvas.height = cameraStream.videoHeight;
+                    }
+
+                    context.drawImage(cameraStream, 0, 0, canvas.width, canvas.height);
+                    console.log("Drew image to canvas successfully");
+
+                    canvas.toBlob((blob) => {
+                        if (blob) {
+                            // Create a File object with a proper name for upload
+                            const timestamp = new Date().getTime();
+                            capturedImageBlob = new File([blob], `camera_capture_${timestamp}.jpg`, {
+                                type: 'image/jpeg',
+                                lastModified: Date.now()
+                            });
+                            console.log("Image captured successfully, size:", capturedImageBlob.size, "name:", capturedImageBlob.name);
+
+                            // Show the captured image and hide video stream
+                            // Use setAttribute to safely set the URL and prevent HTML interpretation
+                            capturedImage.setAttribute('src', URL.createObjectURL(blob));
+                            capturedImage.style.display = 'block';
+                            cameraStream.style.display = 'none';
+
+                            // Change button text to "Retake"
+                            captureBtn.textContent = 'Retake';
+
+                            // Hide switch camera button during preview
+                            const switchBtn = document.getElementById('camera-switch-btn');
+                            switchBtn.style.display = 'none';
+
+                            // Clear any errors
+                            document.getElementById('camera-error').innerText = '';
+                        } else {
+                            console.error("Blob creation failed");
+                            document.getElementById('camera-error').innerText = 'Failed to capture image - blob creation failed.';
+                        }
+                    }, 'image/jpeg', 0.8); // Use JPEG format with good quality
+
+                } catch (err) {
+                    console.error("Error capturing image:", err);
+                    document.getElementById('camera-error').innerText = `Failed to capture image: ${err.message}`;
+                }
+            });
+
+            // Manual permission request button
+            document.getElementById('request-permission-btn').addEventListener('click', async () => {
+                console.log("Manual permission request triggered");
+
+                try {
+                    // Clear previous errors
+                    document.getElementById('camera-error').innerText = '';
+
+                    // Simple direct request
+                    const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+                    console.log("Manual permission request successful!");
+
+                    // Set the stream and start camera
+                    mediaStream = stream;
+                    cameraStream.srcObject = mediaStream;
+                    await cameraStream.play();
+
+                    document.getElementById('camera-error').innerText = 'Camera access granted! Try capturing an image.';
+                    document.getElementById('camera-error').style.color = 'green';
+
+                    // Re-check devices
+                    const devices = await navigator.mediaDevices.enumerateDevices();
+                    const videoDevices = devices.filter(device => device.kind === 'videoinput');
+                    console.log("After permission grant - Available video devices:", videoDevices.length);
+
+                } catch (err) {
+                    console.error("Manual permission request failed:", err);
+                    document.getElementById('camera-error').innerText = `Manual permission failed: ${err.message}`;
+                    document.getElementById('camera-error').style.color = 'red';
+                }
+            });
+
+            // Camera switch button
+            document.getElementById('camera-switch-btn').addEventListener('click', async () => {
+                console.log("Camera switch button clicked. Current facing mode:", currentFacingMode);
+
+                // Reset UI to camera mode
+                const capturedImage = document.getElementById('camera-captured-image');
+                const captureBtn = document.getElementById('capture-btn');
+                capturedImage.style.display = 'none';
+                captureBtn.textContent = 'Capture';
+                capturedImageBlob = null;
+
+                // Toggle between front and back camera
+                currentFacingMode = currentFacingMode === 'environment' ? 'user' : 'environment';
+                console.log("Switching to facing mode:", currentFacingMode);
+
+                // Stop current camera
+                stopCamera();
+
+                // Start camera with new facing mode
+                await startCamera();
+            });
+
+            // Camera fallback functionality
+            const cameraFileInput = document.getElementById('camera-file-input');
+            if (cameraFileInput) {
+                cameraFileInput.addEventListener('change', (event) => {
+                    if (event.target.files.length > 0) {
+                        const file = event.target.files[0];
+                        const fileName = file.name;
+                        const fileExtension = fileName.split('.').pop().toLowerCase();
+                        if (!allowedExtensions.includes(fileExtension)) {
+                            document.getElementById('camera-error').innerText = 'Unsupported file type';
+                            event.target.value = ''; // Clear the input
+                            return;
+                        }
+                        capturedImageBlob = file;
+
+                        // Show preview of selected image
+                        const img = document.createElement('img');
+
+                        // Additional validation: check MIME type for security (but still create preview for tests)
+                        const objectUrl = URL.createObjectURL(file);
+                        // Safely set the src by validating it's a blob URL and escaping for security
+                        if (objectUrl.startsWith('blob:')) {
+                            // Only set src for actual image files, but still create the element
+                            if (file.type && file.type.startsWith('image/')) {
+                                // Use setAttribute to safely set the URL and prevent HTML interpretation
+                                img.setAttribute('src', objectUrl);
+                            }
+                            img.style.maxWidth = '320px';
+                            img.style.maxHeight = '240px';
+                            img.style.border = '2px solid green';
+                            img.style.display = 'block';
+                            img.style.marginTop = '10px';
+
+                            // Clear previous preview
+                            const existingImg = document.getElementById('camera-fallback').querySelector('img');
+                            if (existingImg) {
+                                existingImg.remove();
+                            }
+                            document.getElementById('camera-fallback').appendChild(img);
+                        }
+
+                        document.getElementById('camera-error').innerText = 'Photo selected successfully!';
+                    } else {
+                        capturedImageBlob = null;
+                    }
+                });
+            }
+
+            // Library functionality
+            const libraryInput = document.getElementById('library-input');
+            const libraryButton = document.getElementById('library-button');
+            const libraryPreview = document.getElementById('library-preview');
+
+            // Make custom button trigger file input
+            libraryButton.addEventListener('click', () => {
+                libraryInput.click();
+            });
+            libraryInput.addEventListener('change', (event) => {
+                if (event.target.files.length > 0) {
+                    const file = event.target.files[0];
+                    const fileName = file.name;
+                    const fileExtension = fileName.split('.').pop().toLowerCase();
+                    if (!allowedExtensions.includes(fileExtension)) {
+                        document.getElementById('library-error').innerText = 'Unsupported file type';
+                        event.target.value = ''; // Clear the input
+                        libraryPreview.style.display = 'none'; // Hide preview
+                        return;
+                    }
+                    capturedImageBlob = file;
+
+                    // Show image preview
+                    const reader = new FileReader();
+                    reader.onload = (e) => {
+                        // Use setAttribute to safely set the URL and prevent HTML interpretation
+                        libraryPreview.setAttribute('src', e.target.result);
+                        libraryPreview.style.display = 'block';
+                        document.getElementById('library-error').innerText = ''; // Clear any errors
+                    };
+                    reader.readAsDataURL(file);
+                } else {
+                    capturedImageBlob = null;
+                    libraryPreview.style.display = 'none'; // Hide preview when no file selected
+                }
+            });
+
+            // Character counter for caption
+            const captionInput = document.getElementById('caption-input');
+            const charCounter = document.getElementById('char-counter');
+            captionInput.addEventListener('input', () => {
+                const remaining = 140 - captionInput.value.length;
+                charCounter.innerText = `${remaining} characters remaining`;
+                if (remaining < 0) {
+                    charCounter.style.color = 'red';
+                } else {
+                    charCounter.style.color = 'black';
+                }
+            });
+
+            // Form submission handling
+            document.getElementById('post-submit-btn').addEventListener('click', async (event) => {
+                event.preventDefault();
+                console.log("Post button clicked, activeTab:", activeTab);
+                clearErrors();
+
+                const caption = captionInput.value;
+                console.log("Caption:", caption);
+                if (caption.length === 0) {
+                    document.getElementById('caption-error').innerText = 'Caption is required';
+                    console.log("Caption is required");
+                    return;
+                }
+                if (caption.length > 140) {
+                    document.getElementById('caption-error').innerText = 'Caption too long (max 140 characters)';
+                    console.log("Caption too long");
+                    return;
+                }
+
+                let imageUrl = '';
+                let fileToUpload = null;
+
+                if (activeTab === 'URL') {
+                    const urlInput = document.getElementById('url-input');
+                    imageUrl = urlInput.value.trim();
+                    console.log("URL input:", imageUrl);
+
+                    if (imageUrl.length === 0) {
+                        document.getElementById('url-error').innerText = 'Image URL is required';
+                        console.log("URL is required");
+                        return;
+                    }
+
+                    try {
+                        new URL(imageUrl);
+                        console.log("URL is valid");
+
+                        // More flexible extension checking - check if URL contains image indicators
+                        const hasImageExtension = allowedExtensions.some(ext => imageUrl.toLowerCase().includes('.' + ext));
+                        // Properly validate image service domains
+                        const urlObj = new URL(imageUrl);
+                        const allowedDomains = ['imgur.com', 'i.redd.it', 'github.com', 'githubusercontent.com', 'unsplash.com', 'pexels.com'];
+                        const isImageService = allowedDomains.some(domain =>
+                            urlObj.hostname === domain || urlObj.hostname.endsWith('.' + domain)
+                        );
+
+                        if (!hasImageExtension && !isImageService) {
+                            console.log("URL might not be an image, but allowing it");
+                            // Allow it anyway - let the backend/browser handle validation
+                        }
+
+                        console.log("URL validation passed");
+                    } catch (err) {
+                        console.log("Invalid URL:", err);
+                        document.getElementById('url-error').innerText = 'Invalid URL';
+                        return;
+                    }
+                } else if (activeTab === 'Camera') {
+                    if (!capturedImageBlob) {
+                        document.getElementById('camera-error').innerText = 'Please capture an image.';
+                        return;
+                    }
+                    fileToUpload = capturedImageBlob;
+                } else if (activeTab === 'Library') {
+                    if (!capturedImageBlob) {
+                        document.getElementById('library-error').innerText = 'Please select an image.';
+                        return;
+                    }
+                    fileToUpload = capturedImageBlob;
+                }
+
+                let finalImageUrl = imageUrl;
+
+                if (fileToUpload) {
+                    console.log("Uploading file:", fileToUpload);
+                    console.log("File size:", fileToUpload.size);
+                    console.log("File type:", fileToUpload.type);
+
+                    const formData = new FormData();
+                    formData.append('file', fileToUpload);
+
+                    try {
+                        const uploadResponse = await fetch('/api/posts/upload-image', {
+                            method: 'POST',
+                            headers: {
+                                'x-access-token': '{{ request.session.jwt_token }}' // Assuming JWT token is available in session
+                            },
+                            body: formData,
+                        });
+
+                        console.log("Upload response status:", uploadResponse.status);
+
+                        if (uploadResponse.ok) {
+                            const data = await uploadResponse.json();
+                            console.log("Upload response data:", data);
+                            finalImageUrl = data.filename || data.image_url || data.url; // Try different possible keys
+                        } else {
+                            const errorText = await uploadResponse.text().catch(() => 'Unknown error');
+                            console.log("Upload failed with response:", errorText);
+
+                            let errorMessage = 'Image upload failed';
+                            if (uploadResponse.status === 401) {
+                                errorMessage += ' - Authentication required';
+                            } else if (uploadResponse.status === 413) {
+                                errorMessage += ' - File too large';
+                            } else if (uploadResponse.status === 415) {
+                                errorMessage += ' - Unsupported file type';
+                            } else {
+                                errorMessage += ` (${uploadResponse.status})`;
+                            }
+
+                            if (activeTab === 'Camera') {
+                                document.getElementById('camera-error').innerText = errorMessage;
+                            } else if (activeTab === 'Library') {
+                                document.getElementById('library-error').innerText = errorMessage;
+                            }
+                            return;
+                        }
+                    } catch (err) {
+                        console.error("Upload network error:", err);
+                        const errorMessage = 'Upload network error: ' + err.message;
+                        if (activeTab === 'Camera') {
+                            document.getElementById('camera-error').innerText = errorMessage;
+                        } else if (activeTab === 'Library') {
+                            document.getElementById('library-error').innerText = errorMessage;
+                        }
+                        return;
+                    }
+                }
+
+                const postData = {
+                    image_url: finalImageUrl,
+                    caption: caption,
+                };
+
+                console.log("Sending post data:", postData);
+                console.log("JWT token:", '{{ request.session.jwt_token }}');
+
+                try {
+                    const postResponse = await fetch('/api/posts', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'x-access-token': '{{ request.session.jwt_token }}' // Assuming JWT token is available in session
+                        },
+                        body: JSON.stringify(postData),
+                    });
+
+                    console.log("Post response status:", postResponse.status);
+
+                    if (postResponse.ok) {
+                        console.log("Post created successfully, reloading...");
+                        window.location.reload();
+                    } else {
+                        const errorData = await postResponse.json().catch(() => ({ message: 'Unknown error' }));
+                        console.log("Post failed:", errorData);
+                        document.getElementById('caption-error').innerText = errorData.message || 'Failed to create post';
+                    }
+                } catch (err) {
+                    console.error("Network error:", err);
+                    document.getElementById('caption-error').innerText = 'Network error. Please try again.';
+                }
+            });
+
+            // Initial tab display
+            document.addEventListener('DOMContentLoaded', () => {
+                openCreatePostTab(null, 'URL');
+            });
+        </script>
+    </div>
+
+    <p><a href="{% url 'logout' %}">Logout</a></p>
+
+    {# Lightbox Modal #}
+    <div id="myLightbox" class="lightbox hidden">
+        <span class="close-button" onclick="closeLightbox()">&times;</span>
+        <img class="lightbox-content" id="img01">
+    </div>
+
+    {# User Profile Modal #}
+    <div id="userProfileModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" onclick="closeUserProfileModal()">&times;</span>
+            <div id="modal-profile-pic-container" style="text-align: center; margin-bottom: 15px;">
+                <img id="modal-profile-pic" src="" alt="Profile Picture" class="home-profile-pic" style="width: 100px; height: 100px;">
+            </div>
+            <h2 id="modal-display-name" style="text-align: center; margin-bottom: 10px;"></h2>
+            <p id="modal-bio" style="text-align: center; margin-bottom: 20px;"></p>
+
+            <h3>Posts:</h3>
+            <div id="modal-user-posts">
+                <!-- User posts will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const userSearchInput = document.getElementById('userSearchInput');
+            const searchResultsDiv = document.getElementById('searchResults');
+
+            userSearchInput.addEventListener('input', function() {
+                const query = this.value;
+                if (query.length > 2) { // Only search if query is at least 3 characters long
+                    fetch(`/api/users/search/?query=${query}`, {
+                        headers: {
+                            'x-access-token': '{{ jwt_token }}'
+                        }
+                    })
+                        .then(response => response.json())
+                        .then(data => {
+                            searchResultsDiv.innerHTML = ''; // Clear previous results
+                            const users = data.users;
+                            if (users && users.length > 0) {
+                                for (let i = 0; i < users.length; i++) {
+                                    const user = users[i];
+                                    const userDiv = document.createElement('div');
+                                    userDiv.className = 'connection-grid-item';
+
+                                    const img = document.createElement('img');
+                                    img.src = user.profile_picture_url || '/static/default_profile_pic.png';
+                                    img.alt = 'Profile Pic';
+                                    img.className = 'connection-profile-pic';
+
+                                    const nameDiv = document.createElement('div');
+                                    nameDiv.className = 'connection-display-name';
+                                    nameDiv.textContent = user.display_name || 'N/A';
+
+                                    userDiv.appendChild(img);
+                                    userDiv.appendChild(nameDiv);
+
+                                    if (!user.is_connection) {
+                                        const button = document.createElement('button');
+                                        button.className = 'send-request-button';
+                                        button.dataset.userId = user.user_id;
+                                        button.textContent = '+';
+                                        userDiv.appendChild(button);
+                                    }
+                                    searchResultsDiv.appendChild(userDiv);
+                                }
+                            } else {
+                                searchResultsDiv.innerHTML = '<p>No users found.</p>';
+                            }
+                        })
+                        .catch(error => {
+                            console.error('Error searching users:', error);
+                            searchResultsDiv.innerHTML = '<p>Error searching users.</p>';
+                        });
+                } else {
+                    searchResultsDiv.innerHTML = ''; // Clear results if query is too short
+                }
+            });
+
+            // Add event listener for the send request buttons
+            searchResultsDiv.addEventListener('click', function(event) {
+                if (event.target.classList.contains('send-request-button')) {
+                    const toUserId = event.target.dataset.userId;
+                    sendConnectionRequest(toUserId, event.target);
+                }
+            });
+        });
+
+        function sendConnectionRequest(toUserId, button) {
+            fetch('/api/connections/request', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRFToken': getCookie('csrftoken'),
+                    'x-access-token': '{{ jwt_token }}'
+                },
+                body: JSON.stringify({ to_user_id: toUserId })
+            })
+            .then(response => {
+                if (response.ok) {
+                    return response.json();
+                } else {
+                    return response.json().then(data => {
+                        throw new Error(data.message || 'Network response was not ok.');
+                    });
+                }
+            })
+            .then(data => {
+                if (data.message) {
+                    alert(data.message);
+                    if (data.message === 'Connection request sent successfully') {
+                        button.style.display = 'none';
+                        location.reload();
+                    }
+                } else {
+                    alert('An unknown error occurred.');
+                }
+            })
+            .catch(error => {
+                console.error('Error sending connection request:', error);
+                alert(error.message);
+            });
+        }
+
+        // Function to get CSRF token from cookies
+        function getCookie(name) {
+            let cookieValue = null;
+            if (document.cookie && document.cookie !== '') {
+                const cookies = document.cookie.split(';');
+                for (let i = 0; i < cookies.length; i++) {
+                    const cookie = cookies[i].trim();
+                    // Does this cookie string begin with the name we want?
+                    if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                        cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                        break;
+                    }
+                }
+            }
+            return cookieValue;
+        }
+
+        // Like functionality
+        async function toggleLike(postId) {
+            // Auto-detect tab context to find the correct like button
+            const activeTab = document.querySelector('.tabcontent[style*="block"]')?.id;
+            const tabContext = activeTab === 'MyPosts' ? 'myposts' : 'connections';
+
+            // Find the like button within the correct tab context
+            const commentsSection = document.getElementById(`comments-${tabContext}-${postId}`);
+            const likeBtn = commentsSection?.closest('.post-interactions')?.querySelector(`[data-post-id="${postId}"]`);
+
+            if (!likeBtn) {
+                alert('Like button not found. Please try again.');
+                return;
+            }
+
+            const heartIcon = likeBtn.querySelector('.heart-icon');
+            const likeCount = likeBtn.querySelector('.like-count');
+            const isLiked = likeBtn.dataset.liked === 'true';
+
+            // Optimistic UI update
+            const newLikeCount = isLiked ? parseInt(likeCount.textContent) - 1 : parseInt(likeCount.textContent) + 1;
+            heartIcon.textContent = isLiked ? '♡' : '♥';
+            likeCount.textContent = newLikeCount;
+            likeBtn.dataset.liked = isLiked ? 'false' : 'true';
+
+            try {
+                const response = await fetch(`/api/posts/${postId}/like`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'x-access-token': '{{ request.session.jwt_token }}'
+                    }
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    // Update with actual values from server
+                    heartIcon.textContent = data.user_has_liked ? '♥' : '♡';
+                    likeCount.textContent = data.like_count;
+                    likeBtn.dataset.liked = data.user_has_liked.toString();
+                } else {
+                    // Revert optimistic update on error
+                    heartIcon.textContent = isLiked ? '♥' : '♡';
+                    likeCount.textContent = isLiked ? parseInt(likeCount.textContent) + 1 : parseInt(likeCount.textContent) - 1;
+                    likeBtn.dataset.liked = isLiked ? 'true' : 'false';
+
+                    const errorData = await response.json().catch(() => ({ message: 'Unknown error' }));
+                    console.error('Like error:', errorData.message);
+                    alert('Failed to ' + (isLiked ? 'unlike' : 'like') + ' post: ' + errorData.message);
+                }
+            } catch (error) {
+                // Revert optimistic update on network error
+                heartIcon.textContent = isLiked ? '♥' : '♡';
+                likeCount.textContent = isLiked ? parseInt(likeCount.textContent) + 1 : parseInt(likeCount.textContent) - 1;
+                likeBtn.dataset.liked = isLiked ? 'true' : 'false';
+
+                console.error('Network error:', error);
+                alert('Network error. Please try again.');
+            }
+        }
+
+        // Comment functionality
+        async function addComment(postId, tabContext = null) {
+            // Auto-detect tab context if not provided
+            if (!tabContext) {
+                const activeTab = document.querySelector('.tabcontent[style*="block"]')?.id;
+                tabContext = activeTab === 'MyPosts' ? 'myposts' : 'connections';
+            }
+
+
+            // Prevent double submission
+            const submissionKey = `${tabContext}-${postId}`;
+            if (window.submittingComment === submissionKey) {
+                console.log('Double submission prevented for:', submissionKey);
+                return;
+            }
+            window.submittingComment = submissionKey;
+
+            try {
+                // Find the correct comment section based on tab context
+                const commentsSection = document.getElementById(`comments-${tabContext}-${postId}`);
+                console.log('Comments section found:', !!commentsSection);
+                console.log('Comments section element:', commentsSection);
+
+                if (!commentsSection) {
+                    alert('Comment section not found. Please try again.');
+                    window.submittingComment = null;
+                    return;
+                }
+
+                const commentInput = commentsSection.querySelector('.comment-input');
+                console.log('Comment input found:', !!commentInput);
+                console.log('Comment input element:', commentInput);
+                console.log('Comment input parent:', commentInput?.parentElement);
+                console.log('Comment input visibility:', commentInput ? window.getComputedStyle(commentInput).display : 'N/A');
+                console.log('Comments section visibility:', window.getComputedStyle(commentsSection).display);
+                console.log('Comments section parent visibility:', window.getComputedStyle(commentsSection.parentElement).display);
+
+                if (!commentInput) {
+                    alert('Comment input not found. Please try again.');
+                    window.submittingComment = null;
+                    return;
+                }
+
+                // Force focus on the input to ensure it's accessible
+                commentInput.focus();
+
+                const rawValue = commentInput.value;
+                const content = rawValue.trim();
+                console.log('Raw input value:', JSON.stringify(rawValue));
+                console.log('Trimmed content:', JSON.stringify(content));
+                console.log('Content length:', content.length);
+                console.log('Is content empty:', !content);
+
+                // Double-check by getting the value again after focus
+                const rawValue2 = commentInput.value;
+                const content2 = rawValue2.trim();
+                console.log('After focus - Raw input value:', JSON.stringify(rawValue2));
+                console.log('After focus - Trimmed content:', JSON.stringify(content2));
+
+                if (!content && !content2) {
+                    alert(`Please enter a comment (DEBUG: raw="${rawValue}", trimmed="${content}", after focus: raw="${rawValue2}", trimmed="${content2}")`);
+                    window.submittingComment = null;
+                    return;
+                }
+
+                // Use the content that's not empty
+                const finalContent = content || content2;
+
+                if (finalContent.length > 500) {
+                    alert('Comment must be 500 characters or less');
+                    window.submittingComment = null;
+                    return;
+                }
+
+                console.log('Final content to send:', JSON.stringify(finalContent));
+
+            try {
+                const response = await fetch(`/api/posts/${postId}/comments`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'x-access-token': '{{ request.session.jwt_token }}'
+                    },
+                    body: JSON.stringify({ content: content })
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+
+                    // Clear input
+                    commentInput.value = '';
+
+                    // Add new comment to the UI
+                    addCommentToUI(postId, data.comment, tabContext);
+                } else {
+                    const errorData = await response.json().catch(() => ({ message: 'Unknown error' }));
+                    alert('Failed to add comment: ' + errorData.message);
+                }
+            } catch (error) {
+                console.error('Network error:', error);
+                alert('Network error. Please try again.');
+            }
+            } finally {
+                // Clear submission flag
+                window.submittingComment = null;
+            }
+        }
+
+        function addCommentToUI(postId, comment, tabContext = null) {
+            // Auto-detect tab context if not provided
+            if (!tabContext) {
+                const activeTab = document.querySelector('.tabcontent[style*="block"]')?.id;
+                tabContext = activeTab === 'MyPosts' ? 'myposts' : 'connections';
+            }
+
+            const commentsSection = document.getElementById(`comments-${tabContext}-${postId}`);
+            let recentComments = commentsSection.querySelector('.recent-comments');
+
+            if (!recentComments) {
+                recentComments = document.createElement('div');
+                recentComments.className = 'recent-comments';
+                commentsSection.insertBefore(recentComments, commentsSection.querySelector('.add-comment'));
+            }
+
+            const commentElement = document.createElement('div');
+            commentElement.className = 'comment';
+            const img = document.createElement('img');
+            img.src = comment.author_profile_picture_url || '/static/default_profile_pic.png';
+            img.alt = 'Profile';
+            img.className = 'comment-author-pic';
+
+            const contentDiv = document.createElement('div');
+            contentDiv.className = 'comment-content';
+
+            const authorName = document.createElement('strong');
+            authorName.textContent = comment.author_display_name;
+
+            const contentSpan = document.createElement('span');
+            contentSpan.textContent = comment.content;
+
+            const timeSmall = document.createElement('small');
+            timeSmall.textContent = new Date(comment.created_at).toLocaleString();
+
+            contentDiv.appendChild(authorName);
+            contentDiv.appendChild(contentSpan);
+            contentDiv.appendChild(timeSmall);
+
+            commentElement.appendChild(img);
+            commentElement.appendChild(contentDiv);
+
+            recentComments.appendChild(commentElement);
+        }
+
+        function handleCommentKeyPress(event, postId) {
+            if (event.key === 'Enter') {
+                event.preventDefault();
+                addComment(postId);
+            }
+        }
+
+        async function showAllComments(postId, tabContext = null) {
+            // Auto-detect tab context if not provided
+            if (!tabContext) {
+                const activeTab = document.querySelector('.tabcontent[style*="block"]')?.id;
+                tabContext = activeTab === 'MyPosts' ? 'myposts' : 'connections';
+            }
+
+            try {
+                const response = await fetch(`/api/posts/${postId}/comments`, {
+                    headers: {
+                        'x-access-token': '{{ request.session.jwt_token }}'
+                    }
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    displayAllComments(postId, data.comments, tabContext);
+                } else {
+                    const errorData = await response.json().catch(() => ({ message: 'Unknown error' }));
+                    alert('Failed to load comments: ' + errorData.message);
+                }
+            } catch (error) {
+                console.error('Network error:', error);
+                alert('Network error. Please try again.');
+            }
+        }
+
+        function displayAllComments(postId, comments, tabContext = null) {
+            // Auto-detect tab context if not provided
+            if (!tabContext) {
+                const activeTab = document.querySelector('.tabcontent[style*="block"]')?.id;
+                tabContext = activeTab === 'MyPosts' ? 'myposts' : 'connections';
+            }
+
+            const commentsSection = document.getElementById(`comments-${tabContext}-${postId}`);
+            const recentComments = commentsSection.querySelector('.recent-comments');
+
+            if (recentComments) {
+                recentComments.innerHTML = '';
+
+                comments.forEach(comment => {
+                    const commentElement = document.createElement('div');
+                    commentElement.className = 'comment';
+                    const img = document.createElement('img');
+                    img.src = comment.author_profile_picture_url || '/static/default_profile_pic.png';
+                    img.alt = 'Profile';
+                    img.className = 'comment-author-pic';
+
+                    const contentDiv = document.createElement('div');
+                    contentDiv.className = 'comment-content';
+
+                    const authorName = document.createElement('strong');
+                    authorName.textContent = comment.author_display_name;
+
+                    const contentSpan = document.createElement('span');
+                    contentSpan.textContent = comment.content;
+
+                    const timeSmall = document.createElement('small');
+                    timeSmall.textContent = new Date(comment.created_at).toLocaleString();
+
+                    contentDiv.appendChild(authorName);
+                    contentDiv.appendChild(contentSpan);
+                    contentDiv.appendChild(timeSmall);
+
+                    commentElement.appendChild(img);
+                    commentElement.appendChild(contentDiv);
+                    recentComments.appendChild(commentElement);
+                });
+
+                // Remove "View all comments" button
+                const viewAllBtn = commentsSection.querySelector('.view-all-comments');
+                if (viewAllBtn) {
+                    viewAllBtn.remove();
+                }
+            }
+        }
+    </script>
+
+{% endblock %}

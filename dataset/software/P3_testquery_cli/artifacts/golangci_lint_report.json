@@ -1,0 +1,126 @@
+{
+  "Issues": [
+    {
+      "FromLinter": "errcheck",
+      "Text": "Error return value of `rows.Close` is not checked",
+      "Severity": "warning",
+      "Source": [
+        "\tdefer rows.Close()"
+      ],
+      "Pos": {
+        "Filename": "internal/query/query.go",
+        "Offset": 345,
+        "Line": 16,
+        "Column": 9
+      }
+    },
+    {
+      "FromLinter": "gosec",
+      "Text": "G304: Potential file inclusion via variable",
+      "Severity": "warning",
+      "Source": [
+        "\t\t\tdata, err := os.ReadFile(path)"
+      ],
+      "Pos": {
+        "Filename": "internal/collector/all_code.go",
+        "Offset": 897,
+        "Line": 35,
+        "Column": 18
+      }
+    },
+    {
+      "FromLinter": "staticcheck",
+      "Text": "SA9003: empty branch",
+      "Severity": "warning",
+      "Source": [
+        "\t\tif dbFile != \"\" {",
+        "\t\t}",
+        "\t\tif err != nil {"
+      ],
+      "Pos": {
+        "Filename": "cmd/build.go",
+        "Offset": 420,
+        "Line": 27,
+        "Column": 3
+      }
+    },
+    {
+      "FromLinter": "unused",
+      "Text": "field `packagePath` is unused",
+      "Severity": "warning",
+      "Source": [
+        "\t\tpackagePath  string"
+      ],
+      "Pos": {
+        "Filename": "internal/collector/all_coverage.go",
+        "Offset": 1845,
+        "Line": 88,
+        "Column": 16
+      }
+    },
+    {
+      "FromLinter": "errcheck",
+      "Text": "Error return value of `rl.Close` is not checked",
+      "Severity": "warning",
+      "Source": [
+        "\tdefer rl.Close()"
+      ],
+      "Pos": {
+        "Filename": "internal/shell/shell.go",
+        "Offset": 412,
+        "Line": 25,
+        "Column": 8
+      }
+    },
+    {
+      "FromLinter": "gosec",
+      "Text": "G201: SQL string formatting",
+      "Severity": "error",
+      "Source": [
+        "\t\tq := fmt.Sprintf(`",
+        "\t\t\tSELECT DISTINCT test_name",
+        "\t\t\tFROM test_coverage",
+        "\t\t\tWHERE (file = '%s' OR file LIKE '%%/%s')",
+        "\t\t\tAND start_line <= %d",
+        "\t\t\tAND end_line >= %d",
+        "\t\t\tAND count > 0",
+        "\t\t\tORDER BY test_name ASC`,",
+        "\t\t\tfilename, filename, line, line)"
+      ],
+      "Pos": {
+        "Filename": "cmd/explain.go",
+        "Offset": 1031,
+        "Line": 42,
+        "Column": 12
+      }
+    },
+    {
+      "FromLinter": "staticcheck",
+      "Text": "SA1019: \"io/ioutil\" has been deprecated since Go 1.16",
+      "Severity": "warning",
+      "Source": [
+        "\t\"io\""
+      ],
+      "Pos": {
+        "Filename": "cmd/query.go",
+        "Offset": 80,
+        "Line": 6,
+        "Column": 2
+      }
+    },
+    {
+      "FromLinter": "errcheck",
+      "Text": "Error return value of `db.Close` is not checked (defer)",
+      "Severity": "warning",
+      "Source": [
+        "\tdefer db.Close()"
+      ],
+      "Pos": {
+        "Filename": "cmd/query.go",
+        "Offset": 790,
+        "Line": 70,
+        "Column": 8
+      }
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+Method,Name,Error,Occurrences
+GET,/api/posts,"HTTPError('504 Server Error: Gateway Time-out for url: /api/posts?page=12')",8
+GET,/api/posts,"HTTPError('502 Server Error: Bad Gateway for url: /api/posts?page=7')",4
+GET,/api/posts/{id},"HTTPError('404 Client Error: Not Found for url: /api/posts/9999')",3
+POST,/api/posts,"HTTPError('422 Client Error: Unprocessable Entity for url: /api/posts')",5
+POST,/api/auth/login,"HTTPError('429 Client Error: Too Many Requests for url: /api/auth/login')",8
+PUT,/api/posts/{id},"HTTPError('403 Client Error: Forbidden for url: /api/posts/45')",2
+GET,/api/users/{id}/profile,"HTTPError('404 Client Error: Not Found for url: /api/users/999/profile')",1
+GET,/ws/chat,"WebSocketConnectionClosedException('Connection closed by server: code=1006')",15
+GET,/ws/chat,"WebSocketConnectionFailedException('Failed to establish WebSocket connection')",8

@@ -1,0 +1,114 @@
+{
+  "results": [
+    {
+      "code": "14        db.session.add(user)\n15        db.session.commit()\n16        \n17        new_post = Post(\n18            content=request.json.get('content', ''),\n19            author_id=user.id\n20        )\n21        db.session.add(new_post)\n22        db.session.commit()\n",
+      "col_offset": 0,
+      "filename": "backend/app.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {"id": 89, "link": "https://cwe.mitre.org/data/definitions/89.html"},
+      "issue_severity": "MEDIUM",
+      "issue_text": "Possible SQL injection vector through string-based query construction.",
+      "line_number": 18,
+      "line_range": [17, 22],
+      "more_info": "https://bandit.readthedocs.io/en/latest/plugins/b608_hardcoded_sql_expressions.html",
+      "test_id": "B608",
+      "test_name": "hardcoded_sql_expressions"
+    },
+    {
+      "code": "45        hashed = bcrypt.hashpw(password.encode('utf-8'), bcrypt.gensalt())\n",
+      "col_offset": 0,
+      "filename": "backend/models.py",
+      "issue_confidence": "LOW",
+      "issue_cwe": {"id": 327, "link": "https://cwe.mitre.org/data/definitions/327.html"},
+      "issue_severity": "LOW",
+      "issue_text": "Use of weak hashing algorithm (MD5 in legacy password migration path). Consider upgrading users to bcrypt on next login.",
+      "line_number": 48,
+      "line_range": [45, 48],
+      "more_info": "https://bandit.readthedocs.io/en/latest/plugins/b303_b324_b325_b326.html",
+      "test_id": "B303",
+      "test_name": "blacklist"
+    },
+    {
+      "code": "89        file.save(os.path.join(app.config['UPLOAD_FOLDER'], filename))\n",
+      "col_offset": 0,
+      "filename": "backend/app.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {"id": 22, "link": "https://cwe.mitre.org/data/definitions/22.html"},
+      "issue_severity": "HIGH",
+      "issue_text": "Unsanitized filename used in file path. Potential path traversal vulnerability.",
+      "line_number": 89,
+      "line_range": [87, 90],
+      "more_info": "https://bandit.readthedocs.io/en/latest/plugins/b108_hardcoded_tmp_directory.html",
+      "test_id": "B108",
+      "test_name": "hardcoded_tmp_directory"
+    },
+    {
+      "code": "123        return eval(expression)\n",
+      "col_offset": 0,
+      "filename": "backend/populate_db.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {"id": 95, "link": "https://cwe.mitre.org/data/definitions/95.html"},
+      "issue_severity": "HIGH",
+      "issue_text": "Use of eval() detected. This can execute arbitrary code.",
+      "line_number": 123,
+      "line_range": [123, 123],
+      "more_info": "https://bandit.readthedocs.io/en/latest/plugins/b307_eval.html",
+      "test_id": "B307",
+      "test_name": "eval"
+    },
+    {
+      "code": "67        secret_key = 'dev-secret-key-do-not-use-in-production'\n",
+      "col_offset": 0,
+      "filename": "backend/config.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {"id": 798, "link": "https://cwe.mitre.org/data/definitions/798.html"},
+      "issue_severity": "MEDIUM",
+      "issue_text": "Possible hardcoded secret key.",
+      "line_number": 67,
+      "line_range": [67, 67],
+      "more_info": "https://bandit.readthedocs.io/en/latest/plugins/b105_hardcoded_password_string.html",
+      "test_id": "B105",
+      "test_name": "hardcoded_password_string"
+    },
+    {
+      "code": "203        with urlopen(request.url) as response:\n",
+      "col_offset": 0,
+      "filename": "backend/app.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {"id": 918, "link": "https://cwe.mitre.org/data/definitions/918.html"},
+      "issue_severity": "MEDIUM",
+      "issue_text": "User-controlled URL passed to urlopen. Potential SSRF vulnerability.",
+      "line_number": 203,
+      "line_range": [201, 206],
+      "more_info": "https://bandit.readthedocs.io/en/latest/plugins/b310_urllib_urlopen.html",
+      "test_id": "B310",
+      "test_name": "blacklist"
+    },
+    {
+      "code": "156        assert response.status_code == 409\n",
+      "col_offset": 8,
+      "filename": "backend/tests/test_likes_comments.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {"id": 703, "link": "https://cwe.mitre.org/data/definitions/703.html"},
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. Assertions can be disabled with -O flag. Use raise and proper exception handling instead.",
+      "line_number": 156,
+      "line_range": [156, 156],
+      "more_info": "https://bandit.readthedocs.io/en/latest/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    }
+  ],
+  "metrics": {
+    "_totals": {
+      "CONFIDENCE.HIGH": 3,
+      "CONFIDENCE.MEDIUM": 2,
+      "CONFIDENCE.LOW": 1,
+      "SEVERITY.HIGH": 2,
+      "SEVERITY.MEDIUM": 3,
+      "SEVERITY.LOW": 2,
+      "loc": 884,
+      "nosec": 2
+    }
+  }
+}

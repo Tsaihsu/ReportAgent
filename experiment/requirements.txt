@@ -1,0 +1,14 @@
+# ReportAgent Experiment Framework
+# Core dependencies
+pyyaml>=6.0
+requests>=2.31.0
+
+# Data processing
+python-docx>=1.1.0
+lxml>=5.0.0
+
+# Chart generation
+matplotlib>=3.7.0
+
+# Optional: for richer coverage parsing
+# coverage>=7.5.0

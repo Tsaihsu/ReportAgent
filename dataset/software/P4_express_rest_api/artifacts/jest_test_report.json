@@ -1,0 +1,223 @@
+{
+  "numFailedTestSuites": 0,
+  "numFailedTests": 2,
+  "numPassedTestSuites": 2,
+  "numPassedTests": 12,
+  "numPendingTestSuites": 0,
+  "numPendingTests": 1,
+  "numRuntimeErrorTestSuites": 0,
+  "numTotalTestSuites": 2,
+  "numTotalTests": 15,
+  "startTime": 1753776500000,
+  "success": false,
+  "testResults": [
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": [
+            "Integration Tests",
+            "GET",
+            "/health"
+          ],
+          "fullName": "Integration Tests GET /health Request GET /health → Response status 200 OK",
+          "status": "passed",
+          "title": "Request GET /health → Response status 200 OK",
+          "duration": 84,
+          "failureMessages": []
+        }
+      ],
+      "startTime": 1753776500120,
+      "endTime": 1753776500204,
+      "status": "passed",
+      "name": "tests/health-test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": [
+            "Integration Tests",
+            "GET"
+          ],
+          "fullName": "Integration Tests GET Request GET /players within rate limit → Response header rate limit standard",
+          "status": "passed",
+          "title": "Request GET /players within rate limit → Response header rate limit standard",
+          "duration": 112,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": [
+            "Integration Tests",
+            "GET"
+          ],
+          "fullName": "Integration Tests GET Request GET /players within rate limit → Response header rate limit no legacy",
+          "status": "passed",
+          "title": "Request GET /players within rate limit → Response header rate limit no legacy",
+          "duration": 98,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": [
+            "Integration Tests",
+            "GET"
+          ],
+          "fullName": "Integration Tests GET Request GET /players exceed rate limit → Response status 429 Too Many Requests",
+          "status": "pending",
+          "title": "Request GET /players exceed rate limit → Response status 429 Too Many Requests",
+          "duration": 0,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": [
+            "Integration Tests",
+            "GET",
+            "/players"
+          ],
+          "fullName": "Integration Tests GET /players Request GET /players → Response status 200 OK",
+          "status": "passed",
+          "title": "Request GET /players → Response status 200 OK",
+          "duration": 87,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": [
+            "Integration Tests",
+            "GET",
+            "/players"
+          ],
+          "fullName": "Integration Tests GET /players Request GET /players → Response body players",
+          "status": "failed",
+          "title": "Request GET /players → Response body players",
+          "duration": 134,
+          "failureMessages": [
+            "Error: expect(received).toEqual(expected) // deep equality\n\n- Expected  - 2\n+ Received  + 2\n\n  Array [\n    Object {\n-     \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n-     \"updatedAt\": \"2026-01-01T00:00:00.000Z\",\n      \"firstName\": \"Damián\",\n      \"id\": \"01772c59-43f0-5d85-b913-c78e4e281452\",\n      \"lastName\": \"Martínez\",\n      ...\n    },\n    ...\n  ]\n\n    at Object.<anonymous> (D:\\document\\assignments\\graduate\\research\\reportAgent\\dataset\\software\\P4_express_rest_api\\tests\\player-test.ts:90:39)\n    at processTicksAndRejections (node:internal/process/task_queues:95:5)"
+          ]
+        },
+        {
+          "ancestorTitles": [
+            "Integration Tests",
+            "GET",
+            "/players/:id"
+          ],
+          "fullName": "Integration Tests GET /players/:id Request GET /players/{id} unknown → Response status 404 Not Found",
+          "status": "passed",
+          "title": "Request GET /players/{id} unknown → Response status 404 Not Found",
+          "duration": 76,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": [
+            "Integration Tests",
+            "GET",
+            "/players/:id"
+          ],
+          "fullName": "Integration Tests GET /players/:id Request GET /players/{id} existing → Response status 200 OK",
+          "status": "passed",
+          "title": "Request GET /players/{id} existing → Response status 200 OK",
+          "duration": 81,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": [
+            "Integration Tests",
+            "POST"
+          ],
+          "fullName": "Integration Tests POST Request POST /players within rate limit → Response status 201 Created",
+          "status": "passed",
+          "title": "Request POST /players within rate limit → Response status 201 Created",
+          "duration": 143,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": [
+            "Integration Tests",
+            "POST",
+            "/players"
+          ],
+          "fullName": "Integration Tests POST /players Request POST /players body empty → Response status 422 Unprocessable Entity",
+          "status": "passed",
+          "title": "Request POST /players body empty → Response status 422 Unprocessable Entity",
+          "duration": 95,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": [
+            "Integration Tests",
+            "POST",
+            "/players"
+          ],
+          "fullName": "Integration Tests POST /players Request POST /players body nonexistent → Response status 201 Created",
+          "status": "passed",
+          "title": "Request POST /players body nonexistent → Response status 201 Created",
+          "duration": 157,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": [
+            "Integration Tests",
+            "POST",
+            "/players"
+          ],
+          "fullName": "Integration Tests POST /players Request POST /players body existing → Response status 409 Conflict",
+          "status": "failed",
+          "title": "Request POST /players body existing → Response status 409 Conflict",
+          "duration": 168,
+          "failureMessages": [
+            "Error: expected 201 Created to equal 409 Conflict\n\nExpected: 409\nReceived: 201\n\n    at Object.<anonymous> (D:\\document\\assignments\\graduate\\research\\reportAgent\\dataset\\software\\P4_express_rest_api\\tests\\player-test.ts:276:42)\n    at processTicksAndRejections (node:internal/process/task_queues:95:5)"
+          ]
+        },
+        {
+          "ancestorTitles": [
+            "Integration Tests",
+            "POST",
+            "/players"
+          ],
+          "fullName": "Integration Tests POST /players Request POST /players squadNumber >99 → Response status 422 Unprocessable Entity",
+          "status": "passed",
+          "title": "Request POST /players squadNumber >99 → Response status 422 Unprocessable Entity",
+          "duration": 102,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": [
+            "Integration Tests",
+            "PUT",
+            "/players/squadNumber/:squadNumber"
+          ],
+          "fullName": "Integration Tests PUT /players/squadNumber/:squadNumber Request PUT /players/squadNumber/{squadNumber} existing → Response status 204 No Content",
+          "status": "passed",
+          "title": "Request PUT /players/squadNumber/{squadNumber} existing → Response status 204 No Content",
+          "duration": 178,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": [
+            "Integration Tests",
+            "DELETE",
+            "/players/squadNumber/:squadNumber"
+          ],
+          "fullName": "Integration Tests DELETE /players/squadNumber/:squadNumber Request DELETE /players/squadNumber/{squadNumber} existing → Response status 204 No Content",
+          "status": "passed",
+          "title": "Request DELETE /players/squadNumber/{squadNumber} existing → Response status 204 No Content",
+          "duration": 156,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": [
+            "Integration Tests",
+            "GET",
+            "/players/squadNumber/:squadNumber"
+          ],
+          "fullName": "Integration Tests GET /players/squadNumber/:squadNumber Request GET /players/squadNumber/{squadNumber} unknown → Response status 404 Not Found",
+          "status": "passed",
+          "title": "Request GET /players/squadNumber/{squadNumber} unknown → Response status 404 Not Found",
+          "duration": 68,
+          "failureMessages": []
+        }
+      ],
+      "startTime": 1753776500250,
+      "endTime": 1753776501505,
+      "status": "failed",
+      "name": "tests/player-test.ts"
+    }
+  ]
+}

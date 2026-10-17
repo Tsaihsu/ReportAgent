@@ -1,0 +1,19 @@
+services:
+  api:
+    image: ts-node-samples-express-restful
+    container_name: express-app
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "9000:9000"
+    volumes:
+      - storage:/storage/
+    environment:
+      - NODE_ENV=production
+      - STORAGE_PATH=/storage/players-sqlite3.db
+    restart: unless-stopped
+
+volumes:
+  storage:
+    name: ts-node-samples-express-restful_storage

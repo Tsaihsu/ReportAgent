@@ -1,0 +1,23 @@
+{
+  "name": "IEEE 829-2008",
+  "description": "IEEE Standard for Software and System Test Documentation",
+  "sections": [
+    {"id": "test_report_identifier", "title": "Test Report Identifier", "number": "1", "mandatory": true},
+    {"id": "summary", "title": "Summary", "number": "2", "mandatory": true},
+    {"id": "variances", "title": "Variances", "number": "3", "mandatory": true},
+    {"id": "comprehensive_assessment", "title": "Comprehensive Assessment", "number": "4", "mandatory": true},
+    {"id": "summary_of_results", "title": "Summary of Results", "number": "5", "mandatory": true},
+    {"id": "evaluation", "title": "Evaluation", "number": "6", "mandatory": true},
+    {"id": "summary_of_activities", "title": "Summary of Activities", "number": "7", "mandatory": true},
+    {"id": "approvals", "title": "Approvals", "number": "8", "mandatory": true},
+    {"id": "glossary", "title": "Glossary", "number": "9", "mandatory": false}
+  ],
+  "front_matter": ["test_report_identifier", "approvals"],
+  "appendix_sections": ["traceability_matrix", "quality_report", "missing_checklist"],
+  "formatting": {
+    "heading_style": "decimal",
+    "table_caption_position": "above",
+    "date_format": "YYYY-MM-DD",
+    "page_size": "A4"
+  }
+}

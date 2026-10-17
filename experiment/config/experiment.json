@@ -1,0 +1,97 @@
+{
+  "experiment": {
+    "name": "reportagent-large",
+    "description": "ReportAgent-Large with DeepSeek V4 backbone",
+    "model_backend": "deepseek",
+    "model_name": "deepseek-chat",
+    "dataset_path": "../dataset/software",
+    "output_base": "./runs"
+  },
+  "providers": {
+    "deepseek": {
+      "api_base": "https://api.deepseek.com/v1",
+      "api_key_env": "DEEPSEEK_API_KEY",
+      "default_model": "deepseek-chat",
+      "context_window": 64000,
+      "max_output_tokens": 4096
+    },
+    "openai": {
+      "api_base": "https://api.openai.com/v1",
+      "api_key_env": "OPENAI_API_KEY",
+      "default_model": "gpt-4o",
+      "context_window": 128000,
+      "max_output_tokens": 4096
+    },
+    "anthropic": {
+      "api_base": "https://api.anthropic.com/v1",
+      "api_key_env": "ANTHROPIC_API_KEY",
+      "default_model": "claude-opus-5-2025-06-01",
+      "context_window": 200000,
+      "max_output_tokens": 4096
+    }
+  },
+  "agents": {
+    "orchestrator": {
+      "max_iterations": 3,
+      "stall_threshold": 2,
+      "adaptive_context_threshold_ratio": 0.8
+    },
+    "planning_agent": {
+      "temperature": 0.2,
+      "section_count_target": 20
+    },
+    "reader": {
+      "max_search_rounds": 5,
+      "temperature": 0.2
+    },
+    "searcher": {
+      "internal_connectors": ["pytest_json", "jest_json", "flutter_test_json", "go_test_json", "coverage_json", "coverage_lcov", "bandit_json", "eslint_json", "golangci_lint_json", "pylint_json", "locust_csv", "generic_json", "generic_csv"],
+      "external_search_enabled": false,
+      "external_max_results": 5
+    },
+    "writer": {
+      "temperature": 0.3,
+      "fallback_mode": "template"
+    },
+    "validator": {
+      "layer1_enabled": true,
+      "layer2_enabled": true,
+      "layer3_enabled": true,
+      "layer4_enabled": true,
+      "layer1_min_content_length": 50,
+      "layer2_count_tolerance": 0.05,
+      "layer2_rate_tolerance": 0.01
+    }
+  },
+  "logging": {
+    "level": "DEBUG",
+    "console_level": "INFO",
+    "file_level": "DEBUG",
+    "log_format": "%(asctime)s | %(levelname)-8s | %(name)-24s | %(message)s",
+    "date_format": "%Y-%m-%d %H:%M:%S",
+    "track_token_usage": true,
+    "track_agent_transitions": true,
+    "track_llm_calls": true,
+    "save_prompts": true,
+    "save_responses": true
+  },
+  "standards": {
+    "default": "ieee829",
+    "templates_dir": "./templates",
+    "standards_dir": "./config/standards"
+  },
+  "variants": {
+    "reportagent_large": {
+      "model_backend": "deepseek",
+      "model_name": "deepseek-chat"
+    },
+    "reportagent_small": {
+      "model_backend": "openai",
+      "model_name": "Llama-3.1-70B-Instruct"
+    },
+    "baseline_single_pass": {
+      "model_backend": "deepseek",
+      "model_name": "deepseek-v4-pro"
+    }
+  }
+}

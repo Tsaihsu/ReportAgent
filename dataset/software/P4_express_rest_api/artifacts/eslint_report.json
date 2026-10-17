@@ -1,0 +1,189 @@
+[
+  {
+    "filePath": "D:\\document\\assignments\\graduate\\research\\reportAgent\\dataset\\software\\P4_express_rest_api\\src\\controllers\\player-controller.ts",
+    "messages": [
+      {
+        "ruleId": "@typescript-eslint/no-unused-vars",
+        "severity": 2,
+        "message": "'next' is defined but never used. Allowed unused args must match /^_/u.",
+        "line": 38,
+        "column": 30,
+        "nodeType": "Identifier",
+        "messageId": "unusedVar",
+        "endLine": 38,
+        "endColumn": 34
+      }
+    ]
+  },
+  {
+    "filePath": "D:\\document\\assignments\\graduate\\research\\reportAgent\\dataset\\software\\P4_express_rest_api\\src\\services\\player-service.ts",
+    "messages": [
+      {
+        "ruleId": "prefer-const",
+        "severity": 1,
+        "message": "'players' is never reassigned. Use 'const' instead.",
+        "line": 23,
+        "column": 13,
+        "nodeType": "Identifier",
+        "messageId": "useConst",
+        "endLine": 23,
+        "endColumn": 20
+      }
+    ]
+  },
+  {
+    "filePath": "D:\\document\\assignments\\graduate\\research\\reportAgent\\dataset\\software\\P4_express_rest_api\\src\\middlewares\\rate-limiter.ts",
+    "messages": [
+      {
+        "ruleId": "prefer-const",
+        "severity": 1,
+        "message": "'isEnabled' is never reassigned. Use 'const' instead.",
+        "line": 38,
+        "column": 13,
+        "nodeType": "Identifier",
+        "messageId": "useConst",
+        "endLine": 38,
+        "endColumn": 22
+      }
+    ]
+  },
+  {
+    "filePath": "D:\\document\\assignments\\graduate\\research\\reportAgent\\dataset\\software\\P4_express_rest_api\\src\\database\\player-database.ts",
+    "messages": [
+      {
+        "ruleId": "@typescript-eslint/no-unsafe-return",
+        "severity": 1,
+        "message": "Unsafe return of an `any` typed value from a function with an explicit return type.",
+        "line": 13,
+        "column": 20,
+        "nodeType": "ReturnStatement",
+        "messageId": "unsafeReturn",
+        "endLine": 13,
+        "endColumn": 44
+      },
+      {
+        "ruleId": "@typescript-eslint/no-unsafe-call",
+        "severity": 1,
+        "message": "Unsafe call of an `any` typed value.",
+        "line": 13,
+        "column": 36,
+        "nodeType": "CallExpression",
+        "messageId": "unsafeCall",
+        "endLine": 13,
+        "endColumn": 44
+      }
+    ]
+  },
+  {
+    "filePath": "D:\\document\\assignments\\graduate\\research\\reportAgent\\dataset\\software\\P4_express_rest_api\\src\\app.ts",
+    "messages": [
+      {
+        "ruleId": "@typescript-eslint/no-floating-promises",
+        "severity": 2,
+        "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+        "line": 60,
+        "column": 5,
+        "nodeType": "ExpressionStatement",
+        "messageId": "floatingVoid",
+        "endLine": 60,
+        "endColumn": 19
+      }
+    ]
+  },
+  {
+    "filePath": "D:\\document\\assignments\\graduate\\research\\reportAgent\\dataset\\software\\P4_express_rest_api\\src\\database\\sequelize.ts",
+    "messages": [
+      {
+        "ruleId": "@typescript-eslint/no-unused-vars",
+        "severity": 1,
+        "message": "'logger' is defined but never used.",
+        "line": 3,
+        "column": 8,
+        "nodeType": "Identifier",
+        "messageId": "unusedVar",
+        "endLine": 3,
+        "endColumn": 14
+      }
+    ]
+  },
+  {
+    "filePath": "D:\\document\\assignments\\graduate\\research\\reportAgent\\dataset\\software\\P4_express_rest_api\\src\\routes\\player-route.ts",
+    "messages": [
+      {
+        "ruleId": "@typescript-eslint/no-misused-promises",
+        "severity": 2,
+        "message": "Promise-returning function provided to property where a void return was expected.",
+        "line": 24,
+        "column": 17,
+        "nodeType": "CallExpression",
+        "messageId": "misplacedPromise",
+        "endLine": 24,
+        "endColumn": 78
+      }
+    ]
+  },
+  {
+    "filePath": "D:\\document\\assignments\\graduate\\research\\reportAgent\\dataset\\software\\P4_express_rest_api\\src\\utils\\logger-config.ts",
+    "messages": [
+      {
+        "ruleId": "@typescript-eslint/no-unsafe-member-access",
+        "severity": 1,
+        "message": "Unsafe member access .NODE_ENV on an `any` value.",
+        "line": 7,
+        "column": 15,
+        "nodeType": "MemberExpression",
+        "messageId": "unsafeMemberAccess",
+        "endLine": 7,
+        "endColumn": 23
+      }
+    ]
+  },
+  {
+    "filePath": "D:\\document\\assignments\\graduate\\research\\reportAgent\\dataset\\software\\P4_express_rest_api\\src\\docs\\swagger.ts",
+    "messages": [
+      {
+        "ruleId": "@typescript-eslint/no-unsafe-assignment",
+        "severity": 1,
+        "message": "Unsafe assignment of an `any` value.",
+        "line": 109,
+        "column": 38,
+        "nodeType": "VariableDeclarator",
+        "messageId": "unsafeAssignment",
+        "endLine": 109,
+        "endColumn": 67
+      }
+    ]
+  },
+  {
+    "filePath": "D:\\document\\assignments\\graduate\\research\\reportAgent\\dataset\\software\\P4_express_rest_api\\tests\\player-test.ts",
+    "messages": [
+      {
+        "ruleId": "prefer-const",
+        "severity": 1,
+        "message": "'response' is never reassigned. Use 'const' instead.",
+        "line": 65,
+        "column": 17,
+        "nodeType": "Identifier",
+        "messageId": "useConst",
+        "endLine": 65,
+        "endColumn": 25
+      }
+    ]
+  },
+  {
+    "filePath": "D:\\document\\assignments\\graduate\\research\\reportAgent\\dataset\\software\\P4_express_rest_api\\src\\controllers\\health-controller.ts",
+    "messages": [
+      {
+        "ruleId": "@typescript-eslint/require-await",
+        "severity": 1,
+        "message": "Async method 'getHealthStatusAsync' has no 'await' expression.",
+        "line": 38,
+        "column": 5,
+        "nodeType": "MethodDefinition",
+        "messageId": "missingAwait",
+        "endLine": 38,
+        "endColumn": 44
+      }
+    ]
+  }
+]

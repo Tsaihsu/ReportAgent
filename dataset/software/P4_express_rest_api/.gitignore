@@ -1,0 +1,14 @@
+node_modules/
+dist/
+coverage/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+/prettier-debug.log
+.env
+*.js
+!database/migrations/*.js
+*.db
+*.db-shm
+*.db-wal
+.claude/settings.local.json

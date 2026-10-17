@@ -1,0 +1,70 @@
+{"Time":"2026-07-29T10:15:00.123456789Z","Action":"start","Package":"github.com/danicat/testquery"}
+{"Time":"2026-07-29T10:15:00.123456789Z","Action":"start","Package":"github.com/danicat/testquery/cmd"}
+{"Time":"2026-07-29T10:15:00.223456789Z","Action":"start","Package":"github.com/danicat/testquery/internal/collector"}
+{"Time":"2026-07-29T10:15:00.223456789Z","Action":"run","Package":"github.com/danicat/testquery/internal/collector","Test":"TestCollectCodeLines"}
+{"Time":"2026-07-29T10:15:00.223456789Z","Action":"output","Package":"github.com/danicat/testquery/internal/collector","Test":"TestCollectCodeLines","Output":"=== RUN   TestCollectCodeLines\n"}
+{"Time":"2026-07-29T10:15:00.233456789Z","Action":"output","Package":"github.com/danicat/testquery/internal/collector","Test":"TestCollectCodeLines","Output":"--- PASS: TestCollectCodeLines (0.03s)\n"}
+{"Time":"2026-07-29T10:15:00.233456789Z","Action":"pass","Package":"github.com/danicat/testquery/internal/collector","Test":"TestCollectCodeLines","Elapsed":0.03}
+{"Time":"2026-07-29T10:15:00.233456789Z","Action":"run","Package":"github.com/danicat/testquery/internal/collector","Test":"TestGetFunctionName"}
+{"Time":"2026-07-29T10:15:00.233456789Z","Action":"output","Package":"github.com/danicat/testquery/internal/collector","Test":"TestGetFunctionName","Output":"=== RUN   TestGetFunctionName\n"}
+{"Time":"2026-07-29T10:15:00.242456789Z","Action":"output","Package":"github.com/danicat/testquery/internal/collector","Test":"TestGetFunctionName","Output":"=== RUN   TestGetFunctionName/Inside_main\n"}
+{"Time":"2026-07-29T10:15:00.246456789Z","Action":"output","Package":"github.com/danicat/testquery/internal/collector","Test":"TestGetFunctionName","Output":"=== RUN   TestGetFunctionName/Inside_anotherFunction\n"}
+{"Time":"2026-07-29T10:15:00.249456789Z","Action":"output","Package":"github.com/danicat/testquery/internal/collector","Test":"TestGetFunctionName","Output":"=== RUN   TestGetFunctionName/Outside_any_function\n"}
+{"Time":"2026-07-29T10:15:00.252456789Z","Action":"output","Package":"github.com/danicat/testquery/internal/collector","Test":"TestGetFunctionName","Output":"=== RUN   TestGetFunctionName/On_a_blank_line\n"}
+{"Time":"2026-07-29T10:15:00.255456789Z","Action":"output","Package":"github.com/danicat/testquery/internal/collector","Test":"TestGetFunctionName","Output":"--- PASS: TestGetFunctionName (0.02s)\n"}
+{"Time":"2026-07-29T10:15:00.255456789Z","Action":"output","Package":"github.com/danicat/testquery/internal/collector","Test":"TestGetFunctionName","Output":"    --- PASS: TestGetFunctionName/Inside_main (0.00s)\n"}
+{"Time":"2026-07-29T10:15:00.255456789Z","Action":"output","Package":"github.com/danicat/testquery/internal/collector","Test":"TestGetFunctionName","Output":"    --- PASS: TestGetFunctionName/Inside_anotherFunction (0.00s)\n"}
+{"Time":"2026-07-29T10:15:00.255456789Z","Action":"output","Package":"github.com/danicat/testquery/internal/collector","Test":"TestGetFunctionName","Output":"    --- PASS: TestGetFunctionName/Outside_any_function (0.00s)\n"}
+{"Time":"2026-07-29T10:15:00.255456789Z","Action":"output","Package":"github.com/danicat/testquery/internal/collector","Test":"TestGetFunctionName","Output":"    --- PASS: TestGetFunctionName/On_a_blank_line (0.00s)\n"}
+{"Time":"2026-07-29T10:15:00.255456789Z","Action":"pass","Package":"github.com/danicat/testquery/internal/collector","Test":"TestGetFunctionName","Elapsed":0.02}
+{"Time":"2026-07-29T10:15:00.255456789Z","Action":"run","Package":"github.com/danicat/testquery/internal/collector","Test":"TestParseTestOutput"}
+{"Time":"2026-07-29T10:15:00.255456789Z","Action":"output","Package":"github.com/danicat/testquery/internal/collector","Test":"TestParseTestOutput","Output":"=== RUN   TestParseTestOutput\n"}
+{"Time":"2026-07-29T10:15:00.262456789Z","Action":"output","Package":"github.com/danicat/testquery/internal/collector","Test":"TestParseTestOutput","Output":"--- PASS: TestParseTestOutput (0.01s)\n"}
+{"Time":"2026-07-29T10:15:00.262456789Z","Action":"pass","Package":"github.com/danicat/testquery/internal/collector","Test":"TestParseTestOutput","Elapsed":0.01}
+{"Time":"2026-07-29T10:15:00.262456789Z","Action":"run","Package":"github.com/danicat/testquery/internal/collector","Test":"TestCollectCoverageResults"}
+{"Time":"2026-07-29T10:15:00.262456789Z","Action":"output","Package":"github.com/danicat/testquery/internal/collector","Test":"TestCollectCoverageResults","Output":"=== RUN   TestCollectCoverageResults\n"}
+{"Time":"2026-07-29T10:15:00.302456789Z","Action":"output","Package":"github.com/danicat/testquery/internal/collector","Test":"TestCollectCoverageResults","Output":"    all_coverage_test.go:92: collectCoverageResults() got = [], want [{div.go 7 52 10 6 2 1 Div} {div.go 12 2 12 31 1 1 Div}]\n"}
+{"Time":"2026-07-29T10:15:00.302456789Z","Action":"output","Package":"github.com/danicat/testquery/internal/collector","Test":"TestCollectCoverageResults","Output":"--- FAIL: TestCollectCoverageResults (0.05s)\n"}
+{"Time":"2026-07-29T10:15:00.302456789Z","Action":"fail","Package":"github.com/danicat/testquery/internal/collector","Test":"TestCollectCoverageResults","Elapsed":0.05}
+{"Time":"2026-07-29T10:15:00.302456789Z","Action":"output","Package":"github.com/danicat/testquery/internal/collector","Output":"FAIL\n"}
+{"Time":"2026-07-29T10:15:00.302456789Z","Action":"output","Package":"github.com/danicat/testquery/internal/collector","Output":"FAIL\tgithub.com/danicat/testquery/internal/collector\t0.112s\n"}
+{"Time":"2026-07-29T10:15:00.305456789Z","Action":"fail","Package":"github.com/danicat/testquery/internal/collector","Elapsed":0.112}
+{"Time":"2026-07-29T10:15:00.305456789Z","Action":"start","Package":"github.com/danicat/testquery/internal/database"}
+{"Time":"2026-07-29T10:15:00.308456789Z","Action":"output","Package":"github.com/danicat/testquery/internal/database","Output":"?   \tgithub.com/danicat/testquery/internal/database\t[no test files]\n"}
+{"Time":"2026-07-29T10:15:00.308456789Z","Action":"skip","Package":"github.com/danicat/testquery/internal/database","Elapsed":0.003}
+{"Time":"2026-07-29T10:15:00.308456789Z","Action":"start","Package":"github.com/danicat/testquery/internal/pkgpattern"}
+{"Time":"2026-07-29T10:15:00.311456789Z","Action":"output","Package":"github.com/danicat/testquery/internal/pkgpattern","Output":"?   \tgithub.com/danicat/testquery/internal/pkgpattern\t[no test files]\n"}
+{"Time":"2026-07-29T10:15:00.311456789Z","Action":"skip","Package":"github.com/danicat/testquery/internal/pkgpattern","Elapsed":0.003}
+{"Time":"2026-07-29T10:15:00.315456789Z","Action":"start","Package":"github.com/danicat/testquery/internal/query"}
+{"Time":"2026-07-29T10:15:00.315456789Z","Action":"run","Package":"github.com/danicat/testquery/internal/query","Test":"TestExecute"}
+{"Time":"2026-07-29T10:15:00.315456789Z","Action":"output","Package":"github.com/danicat/testquery/internal/query","Test":"TestExecute","Output":"=== RUN   TestExecute\n"}
+{"Time":"2026-07-29T10:15:00.352456789Z","Action":"output","Package":"github.com/danicat/testquery/internal/query","Test":"TestExecute","Output":"--- PASS: TestExecute (0.04s)\n"}
+{"Time":"2026-07-29T10:15:00.352456789Z","Action":"pass","Package":"github.com/danicat/testquery/internal/query","Test":"TestExecute","Elapsed":0.04}
+{"Time":"2026-07-29T10:15:00.352456789Z","Action":"output","Package":"github.com/danicat/testquery/internal/query","Output":"ok  \tgithub.com/danicat/testquery/internal/query\t0.048s\n"}
+{"Time":"2026-07-29T10:15:00.355456789Z","Action":"pass","Package":"github.com/danicat/testquery/internal/query","Elapsed":0.048}
+{"Time":"2026-07-29T10:15:00.355456789Z","Action":"start","Package":"github.com/danicat/testquery/internal/shell"}
+{"Time":"2026-07-29T10:15:00.355456789Z","Action":"run","Package":"github.com/danicat/testquery/internal/shell","Test":"TestPrompt"}
+{"Time":"2026-07-29T10:15:00.355456789Z","Action":"output","Package":"github.com/danicat/testquery/internal/shell","Test":"TestPrompt","Output":"=== RUN   TestPrompt\n"}
+{"Time":"2026-07-29T10:15:00.425456789Z","Action":"output","Package":"github.com/danicat/testquery/internal/shell","Test":"TestPrompt","Output":"--- PASS: TestPrompt (0.08s)\n"}
+{"Time":"2026-07-29T10:15:00.425456789Z","Action":"pass","Package":"github.com/danicat/testquery/internal/shell","Test":"TestPrompt","Elapsed":0.08}
+{"Time":"2026-07-29T10:15:00.425456789Z","Action":"output","Package":"github.com/danicat/testquery/internal/shell","Output":"ok  \tgithub.com/danicat/testquery/internal/shell\t0.092s\n"}
+{"Time":"2026-07-29T10:15:00.428456789Z","Action":"pass","Package":"github.com/danicat/testquery/internal/shell","Elapsed":0.092}
+{"Time":"2026-07-29T10:15:00.428456789Z","Action":"start","Package":"github.com/danicat/testquery/testdata"}
+{"Time":"2026-07-29T10:15:00.428456789Z","Action":"run","Package":"github.com/danicat/testquery/testdata","Test":"TestDivide"}
+{"Time":"2026-07-29T10:15:00.428456789Z","Action":"output","Package":"github.com/danicat/testquery/testdata","Test":"TestDivide","Output":"=== RUN   TestDivide\n"}
+{"Time":"2026-07-29T10:15:00.432456789Z","Action":"output","Package":"github.com/danicat/testquery/testdata","Test":"TestDivide","Output":"--- PASS: TestDivide (0.01s)\n"}
+{"Time":"2026-07-29T10:15:00.432456789Z","Action":"pass","Package":"github.com/danicat/testquery/testdata","Test":"TestDivide","Elapsed":0.01}
+{"Time":"2026-07-29T10:15:00.432456789Z","Action":"run","Package":"github.com/danicat/testquery/testdata","Test":"TestDivideByZero"}
+{"Time":"2026-07-29T10:15:00.432456789Z","Action":"output","Package":"github.com/danicat/testquery/testdata","Test":"TestDivideByZero","Output":"=== RUN   TestDivideByZero\n"}
+{"Time":"2026-07-29T10:15:00.445456789Z","Action":"output","Package":"github.com/danicat/testquery/testdata","Test":"TestDivideByZero","Output":"    div_test.go:23: expected cannot divide by zero, but got <nil>\n"}
+{"Time":"2026-07-29T10:15:00.445456789Z","Action":"output","Package":"github.com/danicat/testquery/testdata","Test":"TestDivideByZero","Output":"--- FAIL: TestDivideByZero (0.02s)\n"}
+{"Time":"2026-07-29T10:15:00.445456789Z","Action":"fail","Package":"github.com/danicat/testquery/testdata","Test":"TestDivideByZero","Elapsed":0.02}
+{"Time":"2026-07-29T10:15:00.445456789Z","Action":"output","Package":"github.com/danicat/testquery/testdata","Output":"FAIL\n"}
+{"Time":"2026-07-29T10:15:00.445456789Z","Action":"output","Package":"github.com/danicat/testquery/testdata","Output":"FAIL\tgithub.com/danicat/testquery/testdata\t0.028s\n"}
+{"Time":"2026-07-29T10:15:00.448456789Z","Action":"fail","Package":"github.com/danicat/testquery/testdata","Elapsed":0.028}
+{"Time":"2026-07-29T10:15:00.448456789Z","Action":"output","Package":"github.com/danicat/testquery","Output":"FAIL\n"}
+{"Time":"2026-07-29T10:15:00.448456789Z","Action":"output","Package":"github.com/danicat/testquery","Output":"FAIL\tgithub.com/danicat/testquery/testdata\t0.028s\n"}
+{"Time":"2026-07-29T10:15:00.448456789Z","Action":"output","Package":"github.com/danicat/testquery","Output":"FAIL\tgithub.com/danicat/testquery/internal/collector\t0.112s\n"}
+{"Time":"2026-07-29T10:15:00.448456789Z","Action":"output","Package":"github.com/danicat/testquery","Output":"ok  \tgithub.com/danicat/testquery/internal/query\t0.048s\n"}
+{"Time":"2026-07-29T10:15:00.448456789Z","Action":"output","Package":"github.com/danicat/testquery","Output":"ok  \tgithub.com/danicat/testquery/internal/shell\t0.092s\n"}
+{"Time":"2026-07-29T10:15:00.448456789Z","Action":"output","Package":"github.com/danicat/testquery","Output":"FAIL\n"}

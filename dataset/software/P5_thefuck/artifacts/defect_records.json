@@ -1,0 +1,145 @@
+[
+  {
+    "id": "DEF-001",
+    "title": "get_all_executables crashes on Windows when PATH contains empty entries",
+    "severity": "medium",
+    "component": "thefuck/utils.py:get_all_executables",
+    "root_cause": "The function splits PATH by os.pathsep but does not filter out empty strings, causing Path('').iterdir() to fail with FileNotFoundError on Windows.",
+    "expected_behavior": "Empty PATH entries should be silently skipped during executable enumeration.",
+    "observed_behavior": "When PATH contains an empty string (e.g., trailing semicolon), the function raises FileNotFoundError: [WinError 3] The system cannot find the path specified: ''",
+    "reproduction_steps": [
+      "1. On Windows, set PATH with a trailing semicolon: set PATH=C:\\Windows\\System32;",
+      "2. Run `thefuck` after any command",
+      "3. Observe crash in get_all_executables()"
+    ]
+  },
+  {
+    "id": "DEF-002",
+    "title": "Cache shelve file is not closed on KeyboardInterrupt during initialization",
+    "severity": "low",
+    "component": "thefuck/utils.py:Cache._setup_db",
+    "root_cause": "The shelve.close() is registered via atexit, but if a KeyboardInterrupt occurs during shelve.open() or immediately after, the module may exit without calling the atexit handler, leaving a corrupted shelve file.",
+    "expected_behavior": "The cache file should be safely closed even on unexpected termination, or use a context manager pattern.",
+    "observed_behavior": "On rare occasions (especially with slow disks), interrupting thefuck during startup leaves a corrupted cache file that causes dbm.error on subsequent runs.",
+    "reproduction_steps": [
+      "1. Ensure ~/.cache/thefuck does not exist",
+      "2. Run `thefuck` and immediately press Ctrl+C during initialization",
+      "3. Run `thefuck` again",
+      "4. Observe warning 'Removing possibly out-dated cache'"
+    ]
+  },
+  {
+    "id": "DEF-003",
+    "title": "get_close_matches returns empty list instead of None when no matches found and fallback_to_first is False",
+    "severity": "low",
+    "component": "thefuck/utils.py:get_closest",
+    "root_cause": "In the except IndexError block when fallback_to_first=False, the function returns None implicitly, but this behavior is undocumented and inconsistent with the return type annotation.",
+    "expected_behavior": "When no close matches are found and fallback_to_first=False, the function should explicitly return None.",
+    "observed_behavior": "Function returns None implicitly, but callers that expect a string may get unexpected None values causing TypeError downstream.",
+    "reproduction_steps": [
+      "1. Call get_closest('xyz', ['foo', 'bar'], cutoff=0.9, fallback_to_first=False) - works, returns None",
+      "2. Use this result in string concatenation elsewhere in rules",
+      "3. Observe TypeError: can only concatenate str (not 'NoneType') to str"
+    ]
+  },
+  {
+    "id": "DEF-004",
+    "title": "Git push rule incorrectly matches successful bitbucket push output",
+    "severity": "medium",
+    "component": "thefuck/rules/git_push.py:match",
+    "root_cause": "The match regex pattern is too permissive and matches output that contains 'set up to track remote branch' which appears in successful push output from Bitbucket.",
+    "expected_behavior": "The match function should only match output indicating that the push failed because no upstream branch is configured, not successful push output.",
+    "observed_behavior": "After a successful `git push origin` to Bitbucket, thefuck incorrectly suggests `git push --set-upstream origin <branch>` even though the push already succeeded and tracking was set up.",
+    "reproduction_steps": [
+      "1. Push to a Bitbucket repository with `git push origin feature/set-upstream`",
+      "2. Run `fuck` after the successful push",
+      "3. Observe thefuck incorrectly suggests push --set-upstream"
+    ]
+  },
+  {
+    "id": "DEF-005",
+    "title": "brew unknown command rule false-positively matches valid brew commands",
+    "severity": "high",
+    "component": "thefuck/rules/brew_unknown_command.py:match",
+    "root_cause": "The rule's match function only checks for 'Error: Unknown command:' in output but does not verify that the command word is NOT in the list of known brew commands before matching.",
+    "expected_behavior": "If the user runs a valid brew command (e.g., `brew install`), the match function should return False regardless of the output.",
+    "observed_behavior": "When brew outputs 'Error: Unknown command: install' due to a brew internal error or corrupted installation, the match function incorrectly returns True, causing thefuck to suggest substitute commands.",
+    "reproduction_steps": [
+      "1. Run `brew install` on a system where brew has internal errors",
+      "2. Run `fuck`",
+      "3. Observe thefuck matches and suggests brew list/install/uninstall alternatives"
+    ]
+  },
+  {
+    "id": "DEF-006",
+    "title": "Settings from env incorrectly handle THEFUCK_EXCLUDE_RULES containing overlapping rules",
+    "severity": "medium",
+    "component": "thefuck/conf.py:Settings._settings_from_env",
+    "root_cause": "When both THEFUCK_RULES and THEFUCK_EXCLUDE_RULES are set with overlapping rule names, the ordering of processing causes the exclude list to be silently overwritten in some configurations.",
+    "expected_behavior": "Exclude rules should always take precedence over include rules, and rules appearing in both should be excluded.",
+    "observed_behavior": "Setting THEFUCK_RULES='DEFAULT_RULES:git:vim' and THEFUCK_EXCLUDE_RULES='git:vim' results in git and vim NOT being excluded because DEFAULT_RULES expansion merges them back in.",
+    "reproduction_steps": [
+      "1. Set env: THEFUCK_RULES='DEFAULT_RULES:git'",
+      "2. Set env: THEFUCK_EXCLUDE_RULES='git'",
+      "3. Run `thefuck` after a git command",
+      "4. Observe git rule is still active despite being excluded"
+    ]
+  },
+  {
+    "id": "DEF-007",
+    "title": "No fucks given message uses hardcoded alias name instead of configured alias",
+    "severity": "low",
+    "component": "thefuck/ui.py:select_command",
+    "root_cause": "The 'No fucks given' message in select_command checks if get_alias() == 'fuck' for the pun, but when a custom alias is configured, the message always shows 'Nothing found' even when the alias would make the pun work.",
+    "expected_behavior": "The message should still use 'No fucks given' when the alias contains 'fuck' as a substring, not just exact match.",
+    "observed_behavior": "When TF_ALIAS is set to 'fuck.exe' or 'please-fuck', the pun message is not shown.",
+    "reproduction_steps": [
+      "1. Set TF_ALIAS=fuck.exe",
+      "2. Run a command that thefuck cannot fix",
+      "3. Run the alias",
+      "4. Observe 'Nothing found' message instead of 'No fucks given'"
+    ]
+  },
+  {
+    "id": "DEF-008",
+    "title": "Cache.get_value uses pickle.dumps on kwargs which fails for unpicklable objects",
+    "severity": "medium",
+    "component": "thefuck/utils.py:Cache._get_key",
+    "root_cause": "The _get_key method calls pickle.dumps on the args and kwargs tuples, which will fail if any argument contains a non-picklable object like a lambda, generator, or file handle.",
+    "expected_behavior": "Cache should gracefully handle non-picklable values by falling back to a non-cached call or using a more robust serialization method.",
+    "observed_behavior": "When a cached function receives non-picklable arguments, pickle.dumps raises TypeError: cannot pickle '_thread.RLock' object, causing the cache initialization to fail silently.",
+    "reproduction_steps": [
+      "1. Define a cached function that may receive a file-like object",
+      "2. Call the function with a tempfile object as an argument",
+      "3. Observe TypeError from pickle.dumps in cache layer"
+    ]
+  },
+  {
+    "id": "DEF-009",
+    "title": "get_valid_history_without_current fails when shell history contains non-UTF8 characters on Windows",
+    "severity": "medium",
+    "component": "thefuck/utils.py:get_valid_history_without_current",
+    "root_cause": "The function decodes history entries as UTF-8 and joins them as strings, but on Windows some shell history entries may contain cp1252 or cp936 encoded characters that fail UTF-8 decoding.",
+    "expected_behavior": "Non-UTF8 history entries should be either skipped gracefully with a warning, or decoded using the system's locale encoding as a fallback.",
+    "observed_behavior": "UnicodeDecodeError is raised when processing history containing non-UTF8 bytes, causing get_valid_history_without_current to crash and thefuck to fail with an unhandled exception.",
+    "reproduction_steps": [
+      "1. On a Chinese Windows system, run commands containing Chinese characters in the shell",
+      "2. Run `fuck` after any command",
+      "3. Observe UnicodeDecodeError in get_valid_history_without_current"
+    ]
+  },
+  {
+    "id": "DEF-010",
+    "title": "Rule.is_match may silently swallow exceptions due to broad except clause with no logging fallback",
+    "severity": "low",
+    "component": "thefuck/types.py:Rule.is_match",
+    "root_cause": "The bare except clause at line 182 catches all exceptions and calls logs.rule_failed() which formats a traceback, but if the logging itself raises an exception (e.g., encoding issues with non-ASCII rule names), the error is completely swallowed.",
+    "expected_behavior": "The except clause should have a fallback that at least prints the raw exception information to stderr if the logging mechanism fails.",
+    "observed_behavior": "When a rule's match function raises an exception and the logging framework also fails (e.g., UnicodeEncodeError in traceback formatting), thefuck silently skips the rule with no indication of failure.",
+    "reproduction_steps": [
+      "1. Create a custom rule with a non-ASCII name containing emoji characters",
+      "2. Have the rule's match function raise a ValueError",
+      "3. Observe thefuck silently ignores the rule with no error output"
+    ]
+  }
+]

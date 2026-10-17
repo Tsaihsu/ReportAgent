@@ -1,0 +1,115 @@
+[
+  {
+    "id": "DEF-001",
+    "title": "Sequelize model timestamps leak into GET /players response body",
+    "severity": "major",
+    "component": "src/database/player-database.ts",
+    "root_cause": "The PlayerModel is configured with timestamps: false in its init() call, but Sequelize still appends createdAt and updatedAt to the model instance when the underlying table stores these columns. The migration file 20260101000001-create-players-table.js includes createdAt and updatedAt columns. The player.toJSON() call in selectAllAsync() serializes these hidden fields when explicit column definitions leak into the model metadata.",
+    "expected": "GET /players response body should contain only the fields defined in the IPlayer interface: id, firstName, middleName, lastName, dateOfBirth, squadNumber, position, abbrPosition, team, league, starting11.",
+    "observed": "GET /players response body includes createdAt and updatedAt fields for each player object, causing the test 'Request GET /players → Response body players' to fail with a deep equality mismatch between the expected player array from makeAllPlayers() and the actual response from the API.",
+    "steps": [
+      "1. Start the application with the SQLite database containing the seeded players.",
+      "2. Send a GET request to /players.",
+      "3. Inspect the JSON response body.",
+      "4. Observe that each player object contains createdAt and updatedAt string fields (e.g., '2026-01-01T00:00:00.000Z').",
+      "5. Compare with expected test fixture from tests/player-fake.ts which does not include these timestamp fields."
+    ]
+  },
+  {
+    "id": "DEF-002",
+    "title": "Cache flush race condition causes 201 Created on duplicate POST instead of 409 Conflict",
+    "severity": "critical",
+    "component": "src/services/player-service.ts",
+    "root_cause": "The createAsync() method calls this.cache.flushAll() after await this.playerDatabase.insertAsync(). However, the postAsync() controller method checks for an existing player via retrieveBySquadNumberAsync() which reads from cache. In a scenario where a prior test's afterEach cleanup calls DELETE followed by the beforeEach seeding the nonexistent player, the service-layer retrieveBySquadNumberAsync returns a stale cached value. The cache flush from the prior operation does not propagate before the cache read in the subsequent check, causing the existence check to miss the previously created player and return 201 instead of 409.",
+    "expected": "POST /players with a player body whose squadNumber already exists in the database should return HTTP 409 Conflict.",
+    "observed": "POST /players returns HTTP 201 Created when attempting to create a player with a squadNumber that already exists in the database, because the cache-stale existence check in postAsync() falsely reports the player does not exist.",
+    "steps": [
+      "1. Ensure the cache is populated by calling GET /players.",
+      "2. Call POST /players with makeExistingPlayer() body (squadNumber 23, which already exists in the seed data).",
+      "3. Observe that the response status is 201 Created instead of the expected 409 Conflict.",
+      "4. Verify via GET /players/squadNumber/23 that two records with squadNumber 23 now exist (the original and the duplicate).",
+      "5. Note that the cache flushAll() in createAsync() fires only after the insert, but the existence check in the controller occurred before the insert using stale cached data."
+    ]
+  },
+  {
+    "id": "DEF-003",
+    "title": "Helmet Content-Security-Policy blocks Swagger UI web worker initialization",
+    "severity": "minor",
+    "component": "src/middlewares/swagger-middleware.ts",
+    "root_cause": "Swagger UI v5 requires a Content-Security-Policy directive 'worker-src blob:' to initialize its spec-parsing web worker. The swagger-middleware.ts file includes this directive, but the Helmet middleware (applied globally in app.ts before the Swagger route) strips or overrides the CSP header with its own defaults, which do not include the worker-src blob: directive. The test suite does not cover Swagger UI rendering, so this defect is not caught by automated tests.",
+    "expected": "Navigating to /swagger in the browser should render the Swagger UI interactive documentation page with no console errors related to CSP blocking web worker creation.",
+    "observed": "When opening /swagger in a browser, the Swagger UI page loads but the spec-parsing web worker is blocked by the Content-Security-Policy. The browser console shows: 'Refused to create a worker from blob:... because it violates the following Content Security Policy directive: \"worker-src 'self'\"'. The interactive 'Try it out' feature fails silently.",
+    "steps": [
+      "1. Start the application with npm run dev.",
+      "2. Open a browser and navigate to http://localhost:9000/swagger.",
+      "3. Open the browser developer tools console.",
+      "4. Observe the CSP violation error regarding worker-src.",
+      "5. Attempt to expand an endpoint and use the 'Try it out' button.",
+      "6. Note that the request fails without visible error in the Swagger UI panel."
+    ]
+  },
+  {
+    "id": "DEF-004",
+    "title": "express-validator squadNumber param rule uses optional() allowing non-numeric path parameters to bypass validation",
+    "severity": "major",
+    "component": "src/middlewares/player-validator.ts",
+    "root_cause": "The validationChain array includes param('squadNumber').optional().isInt({ min: 1, max: 99 }) at line 16-18. The optional() modifier means that if the squadNumber path parameter is missing or invalid, the chain short-circuits and does not run isInt(). This allows requests like GET /players/squadNumber/abc to pass validation, reach the controller, and cause Number.parseInt('abc') to return NaN, which then gets passed to the service layer as a squadNumber lookup. The service performs a database query with an invalid number, returning undefined (caught as 404), but by that point the validation middleware has already let the malformed input through.",
+    "expected": "Requests to /players/squadNumber/{squadNumber} with a non-numeric path parameter should be rejected by the validator middleware with a 422 Unprocessable Entity response containing an error message indicating that the squadNumber parameter must be an integer between 1 and 99.",
+    "observed": "GET /players/squadNumber/abc passes through the validator middleware without error, reaches the controller, and the Number.parseInt('abc') returns NaN. The service performs a database lookup with NaN as the squadNumber, which returns no results, resulting in a 404 Not Found response that masks the actual input validation error.",
+    "steps": [
+      "1. Send a GET request to /players/squadNumber/abc.",
+      "2. Observe that the response is 404 Not Found instead of 422 Unprocessable Entity.",
+      "3. Verify that the validation middleware did not reject the non-numeric path parameter.",
+      "4. Check the param('squadNumber') chain in src/middlewares/player-validator.ts and note that optional() precedes isInt().",
+      "5. Remove optional() or move it after isInt() to ensure path parameters are always validated."
+    ]
+  },
+  {
+    "id": "DEF-005",
+    "title": "Pino HTTP logger correlation IDs not propagated to downstream service calls",
+    "severity": "minor",
+    "component": "src/app.ts",
+    "root_cause": "The pino-http middleware in app.ts generates correlation IDs via the genReqId function (line 50-51) and attaches them to the request object, but the generated request ID is only available in the HTTP request context and is not passed to the service or database layers. Controller methods like getAllAsync() log with playerId and action fields but do not include the correlation ID. This makes it impossible to trace a single HTTP request across the layers (controller -> service -> database) when multiple concurrent requests are being processed.",
+    "expected": "Log entries from the controller, service, and database layers for a single HTTP request should all contain the same correlation ID (x-request-id) to allow end-to-end request tracing in log aggregation tools.",
+    "observed": "Log entries from different layers for the same HTTP request have distinct, unrelated identifiers. The pino-http middleware logs a request with a correlation ID, but the controller's logger.info() calls use only action and entity-specific fields without the correlation ID. During concurrent test execution, it is impossible to determine which database query belongs to which HTTP request.",
+    "steps": [
+      "1. Start the application with npm run dev.",
+      "2. Send multiple concurrent GET requests to /players with distinct x-request-id headers.",
+      "3. Inspect the Pino log output (structured JSON).",
+      "4. Observe that the HTTP access log entries contain the x-request-id, but the controller/service/database log entries (e.g., 'Retrieving all players', 'Cache miss for retrieveAll') do not include any correlation identifier.",
+      "5. Trace a single request through the log output and note the missing link between the HTTP request and the business logic logs."
+    ]
+  },
+  {
+    "id": "DEF-006",
+    "title": "rate-limiter constructor reads environment variables at import time causing stale configuration in test suites",
+    "severity": "low",
+    "component": "src/middlewares/rate-limiter.ts",
+    "root_cause": "The RateLimiter class is instantiated in app.ts at module import time (line 38: const rateLimiter = new RateLimiter()). The constructor reads RATE_LIMIT_ENABLED, RATE_LIMIT_MAX_GENERAL, and RATE_LIMIT_MAX_STRICT from process.env at construction time. When the test suite's setup.ts loads .env.test via dotenv.config(), it sets RATE_LIMIT_ENABLED=false. However, if dotenv is loaded AFTER app.ts is imported (due to module hoisting in ESM), the RateLimiter is constructed with undefined environment variables before the test configuration is loaded. This causes inconsistent behavior in rate-limit-specific tests that depend on RATE_LIMIT_MAX_GENERAL and RATE_LIMIT_MAX_STRICT being set.",
+    "expected": "Rate limiter tests should consistently use the RATE_LIMIT_ENABLED, RATE_LIMIT_MAX_GENERAL, and RATE_LIMIT_MAX_STRICT values from .env.test, regardless of module import order.",
+    "observed": "Intermittently, the conditionally-skipped rate limit tests (those checking RATE_LIMIT_MAX_GENERAL > 50 and RATE_LIMIT_MAX_STRICT >= 20) evaluate to NaN comparisons because the RateLimiter constructor executed before dotenv.config() set the environment variables. This causes all rate limit tests to either be incorrectly skipped or incorrectly executed, producing non-deterministic test outcomes across runs.",
+    "steps": [
+      "1. Run the test suite multiple times with npm test.",
+      "2. Observe the test summary each time.",
+      "3. Note that the number of skipped/pending tests varies between runs.",
+      "4. Add a console.log of process.env.RATE_LIMIT_MAX_GENERAL in the RateLimiter constructor and observe it is sometimes undefined.",
+      "5. Verify that moving dotenv.config() to execute before the RateLimiter import (or making the RateLimiter lazily initialize from a getter) resolves the non-determinism."
+    ]
+  },
+  {
+    "id": "DEF-007",
+    "title": "PUT /players/squadNumber/{squadNumber} does not validate that the squadNumber in the request body matches the path parameter",
+    "severity": "major",
+    "component": "src/middlewares/player-validator.ts",
+    "root_cause": "The validationChain in player-validator.ts validates body('squadNumber') for isInt({ min: 1, max: 99 }) regardless of the path param('squadNumber'). There is no custom validator that checks whether body.squadNumber === Number.parseInt(req.params.squadNumber). A PUT request to /players/squadNumber/10 with a body containing squadNumber: 23 will pass validation and update the player with squadNumber 10 with the data from the body, effectively overwriting the wrong player or creating a data integrity issue if the body's squadNumber differs from the path parameter. The controller's putAsync() uses the path squadNumber (line 185: const update = { ...update, squadNumber }), which spreads the body and then overrides squadNumber with the path value, so the data is written to the correct record, but the inconsistency between path and body is silently accepted rather than rejected.",
+    "expected": "A PUT request to /players/squadNumber/10 with a body containing squadNumber: 23 should be rejected with a 422 Unprocessable Entity response indicating that the squadNumber in the body must match the squadNumber in the URL path.",
+    "observed": "A PUT request to /players/squadNumber/10 with a body containing squadNumber: 23 is accepted. The player with squadNumber 10 is updated with all fields from the body except squadNumber (which is overridden to 10 by the controller). The client receives a 204 No Content and assumes the update was applied as specified, unaware that the squadNumber field in the body was ignored.",
+    "steps": [
+      "1. Send a PUT request to /players/squadNumber/10 with body { firstName: 'Test', lastName: 'User', squadNumber: 23, position: 'Forward' }.",
+      "2. Observe that the response status is 204 No Content.",
+      "3. Send a GET request to /players/squadNumber/10.",
+      "4. Observe that the player with squadNumber 10 now has firstName 'Test' and lastName 'User', but still has squadNumber 10 (not 23 as specified in the body).",
+      "5. Check the validation middleware and note the absence of any cross-field validation between the path param and the body field."
+    ]
+  }
+]

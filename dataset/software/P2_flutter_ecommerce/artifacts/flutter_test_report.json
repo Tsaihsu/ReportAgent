@@ -1,0 +1,207 @@
+{
+  "protocolVersion": "0.1.1",
+  "runner": {
+    "id": "flutter_tester",
+    "libraryPath": "package:flutter_test",
+    "version": "2.12.0",
+    "pid": 28471,
+    "platforms": [{ "name": "vm" }]
+  },
+  "suites": [
+    {
+      "id": 0,
+      "platform": "vm",
+      "path": "D:\\document\\assignments\\graduate\\research\\reportAgent\\dataset\\software\\P2_flutter_ecommerce\\test\\data\\local\\product\\product_data_source_test.dart",
+      "tests": [
+        { "id": 1, "name": "loading D:\\document\\assignments\\graduate\\research\\reportAgent\\dataset\\software\\P2_flutter_ecommerce\\test\\data\\local\\product\\product_data_source_test.dart", "suiteID": 0, "groupIDs": [], "metadata": { "skip": false, "skipReason": null }, "testStart": [{ "time": 0 }, { "time": 23 }] },
+        { "id": 2, "name": "Test Product Data Source test: insert and get product", "suiteID": 0, "groupIDs": [1], "metadata": { "skip": false, "skipReason": null }, "testStart": [{ "time": 24 }, { "time": 78 }] },
+        { "id": 3, "name": "Test Product Data Source test: update product", "suiteID": 0, "groupIDs": [1], "metadata": { "skip": false, "skipReason": null }, "testStart": [{ "time": 79 }, { "time": 145 }] },
+        { "id": 4, "name": "Test Product Data Source test: get all products", "suiteID": 0, "groupIDs": [1], "metadata": { "skip": false, "skipReason": null }, "testStart": [{ "time": 146 }, { "time": 230 }] }
+      ]
+    },
+    {
+      "id": 1,
+      "platform": "vm",
+      "path": "D:\\document\\assignments\\graduate\\research\\reportAgent\\dataset\\software\\P2_flutter_ecommerce\\test\\data\\local\\cart\\product_cart_data_source_test.dart",
+      "tests": [
+        { "id": 5, "name": "loading D:\\document\\assignments\\graduate\\research\\reportAgent\\dataset\\software\\P2_flutter_ecommerce\\test\\data\\local\\cart\\product_cart_data_source_test.dart", "suiteID": 1, "groupIDs": [], "metadata": { "skip": false, "skipReason": null }, "testStart": [{ "time": 0 }, { "time": 18 }] },
+        { "id": 6, "name": "Test ProductCart Data Source test: insert and get a record in productcart table", "suiteID": 1, "groupIDs": [2], "metadata": { "skip": false, "skipReason": null }, "testStart": [{ "time": 19 }, { "time": 67 }] },
+        { "id": 7, "name": "Test ProductCart Data Source test: get all records in productcart table", "suiteID": 1, "groupIDs": [2], "metadata": { "skip": false, "skipReason": null }, "testStart": [{ "time": 68 }, { "time": 136 }] }
+      ]
+    },
+    {
+      "id": 2,
+      "platform": "vm",
+      "path": "D:\\document\\assignments\\graduate\\research\\reportAgent\\dataset\\software\\P2_flutter_ecommerce\\test\\data\\local\\user\\user_data_source_test.dart",
+      "tests": [
+        { "id": 8, "name": "loading D:\\document\\assignments\\graduate\\research\\reportAgent\\dataset\\software\\P2_flutter_ecommerce\\test\\data\\local\\user\\user_data_source_test.dart", "suiteID": 2, "groupIDs": [], "metadata": { "skip": false, "skipReason": null }, "testStart": [{ "time": 0 }, { "time": 21 }] },
+        { "id": 9, "name": "Test User Data Source test: insert and get a record in user table", "suiteID": 2, "groupIDs": [3], "metadata": { "skip": false, "skipReason": null }, "testStart": [{ "time": 22 }, { "time": 73 }] },
+        { "id": 10, "name": "Test User Data Source test: update a record in user table", "suiteID": 2, "groupIDs": [3], "metadata": { "skip": false, "skipReason": null }, "testStart": [{ "time": 74 }, { "time": 148 }] },
+        { "id": 11, "name": "Test User Data Source test: delete all records in user table", "suiteID": 2, "groupIDs": [3], "metadata": { "skip": false, "skipReason": null }, "testStart": [{ "time": 149 }, { "time": 227 }] }
+      ]
+    },
+    {
+      "id": 3,
+      "platform": "vm",
+      "path": "D:\\document\\assignments\\graduate\\research\\reportAgent\\dataset\\software\\P2_flutter_ecommerce\\test\\data\\local\\order\\user_order_data_source_test.dart",
+      "tests": [
+        { "id": 12, "name": "loading D:\\document\\assignments\\graduate\\research\\reportAgent\\dataset\\software\\P2_flutter_ecommerce\\test\\data\\local\\order\\user_order_data_source_test.dart", "suiteID": 3, "groupIDs": [], "metadata": { "skip": false, "skipReason": null }, "testStart": [{ "time": 0 }, { "time": 25 }] },
+        { "id": 13, "name": "Test UserOrder Data Source test: insert and get a record in UserOrder table", "suiteID": 3, "groupIDs": [4], "metadata": { "skip": false, "skipReason": null }, "testStart": [{ "time": 26 }, { "time": 95 }] },
+        { "id": 14, "name": "Test UserOrder Data Source test: update a record in UserOrder table", "suiteID": 3, "groupIDs": [4], "metadata": { "skip": false, "skipReason": null }, "testStart": [{ "time": 96 }, { "time": 182 }] }
+      ]
+    },
+    {
+      "id": 4,
+      "platform": "vm",
+      "path": "D:\\document\\assignments\\graduate\\research\\reportAgent\\dataset\\software\\P2_flutter_ecommerce\\test\\data\\local\\product\\product_category_data_source_test.dart",
+      "tests": [
+        { "id": 15, "name": "loading D:\\document\\assignments\\graduate\\research\\reportAgent\\dataset\\software\\P2_flutter_ecommerce\\test\\data\\local\\product\\product_category_data_source_test.dart", "suiteID": 4, "groupIDs": [], "metadata": { "skip": false, "skipReason": null }, "testStart": [{ "time": 0 }, { "time": 19 }] },
+        { "id": 16, "name": "Test ProductCategory Data Source test: insert and get a record in ProductCategory table", "suiteID": 4, "groupIDs": [5], "metadata": { "skip": false, "skipReason": null }, "testStart": [{ "time": 20 }, { "time": 68 }] },
+        { "id": 17, "name": "Test ProductCategory Data Source test: get all records in ProductCategory table", "suiteID": 4, "groupIDs": [5], "metadata": { "skip": false, "skipReason": null }, "testStart": [{ "time": 69 }, { "time": 157 }] }
+      ]
+    },
+    {
+      "id": 5,
+      "platform": "vm",
+      "path": "D:\\document\\assignments\\graduate\\research\\reportAgent\\dataset\\software\\P2_flutter_ecommerce\\test\\data\\woocommerce\\repositories\\product_remote_repository_test.dart",
+      "tests": [
+        { "id": 18, "name": "loading D:\\document\\assignments\\graduate\\research\\reportAgent\\dataset\\software\\P2_flutter_ecommerce\\test\\data\\woocommerce\\repositories\\product_remote_repository_test.dart", "suiteID": 5, "groupIDs": [], "metadata": { "skip": false, "skipReason": null }, "testStart": [{ "time": 0 }, { "time": 14 }] },
+        { "id": 19, "name": "Get list of products  device is online should return list of products when getProducts is successful", "suiteID": 5, "groupIDs": [6, 7], "metadata": { "skip": false, "skipReason": null }, "testStart": [{ "time": 15 }, { "time": 278 }] },
+        { "id": 20, "name": "Get list of products  device is online should return server failure when getProducts is unsuccessful", "suiteID": 5, "groupIDs": [6, 7], "metadata": { "skip": false, "skipReason": null }, "testStart": [{ "time": 279 }, { "time": 335 }] }
+      ]
+    },
+    {
+      "id": 6,
+      "platform": "vm",
+      "path": "D:\\document\\assignments\\graduate\\research\\reportAgent\\dataset\\software\\P2_flutter_ecommerce\\test\\data\\woocommerce\\repositories\\category_remote_repository_test.dart",
+      "tests": [
+        { "id": 21, "name": "loading D:\\document\\assignments\\graduate\\research\\reportAgent\\dataset\\software\\P2_flutter_ecommerce\\test\\data\\woocommerce\\repositories\\category_remote_repository_test.dart", "suiteID": 6, "groupIDs": [], "metadata": { "skip": false, "skipReason": null }, "testStart": [{ "time": 0 }, { "time": 12 }] },
+        { "id": 22, "name": "Get list of categories  device is online should return list of categories when getCategories is successful", "suiteID": 6, "groupIDs": [8, 9], "metadata": { "skip": false, "skipReason": null }, "testStart": [{ "time": 13 }, { "time": 246 }] },
+        { "id": 23, "name": "Get list of categories  device is online should return server failure when getCategories is unsuccessful", "suiteID": 6, "groupIDs": [8, 9], "metadata": { "skip": false, "skipReason": null }, "testStart": [{ "time": 247 }, { "time": 298 }] }
+      ]
+    },
+    {
+      "id": 7,
+      "platform": "vm",
+      "path": "D:\\document\\assignments\\graduate\\research\\reportAgent\\dataset\\software\\P2_flutter_ecommerce\\test\\data\\woocommerce\\models\\product_category_model_test.dart",
+      "tests": [
+        { "id": 24, "name": "loading D:\\document\\assignments\\graduate\\research\\reportAgent\\dataset\\software\\P2_flutter_ecommerce\\test\\data\\woocommerce\\models\\product_category_model_test.dart", "suiteID": 7, "groupIDs": [], "metadata": { "skip": false, "skipReason": null }, "testStart": [{ "time": 0 }, { "time": 9 }] },
+        { "id": 25, "name": "extend Entity should be a subclass of ProductCategoryEntity entity", "suiteID": 7, "groupIDs": [10], "metadata": { "skip": false, "skipReason": null }, "testStart": [{ "time": 10 }, { "time": 15 }] },
+        { "id": 26, "name": "fromJson should return a valid model", "suiteID": 7, "groupIDs": [11], "metadata": { "skip": false, "skipReason": null }, "testStart": [{ "time": 16 }, { "time": 89 }] }
+      ]
+    },
+    {
+      "id": 8,
+      "platform": "vm",
+      "path": "D:\\document\\assignments\\graduate\\research\\reportAgent\\dataset\\software\\P2_flutter_ecommerce\\test\\data\\woocommerce\\models\\promo_code_model_test.dart",
+      "tests": [
+        { "id": 27, "name": "loading D:\\document\\assignments\\graduate\\research\\reportAgent\\dataset\\software\\P2_flutter_ecommerce\\test\\data\\woocommerce\\models\\promo_code_model_test.dart", "suiteID": 8, "groupIDs": [], "metadata": { "skip": false, "skipReason": null }, "testStart": [{ "time": 0 }, { "time": 8 }] },
+        { "id": 28, "name": "extend Entity should be a subclass of PromoCodeEntity entity", "suiteID": 8, "groupIDs": [12], "metadata": { "skip": false, "skipReason": null }, "testStart": [{ "time": 9 }, { "time": 13 }] },
+        { "id": 29, "name": "fromJson should return a valid model", "suiteID": 8, "groupIDs": [13], "metadata": { "skip": false, "skipReason": null }, "testStart": [{ "time": 14 }, { "time": 78 }] }
+      ]
+    },
+    {
+      "id": 9,
+      "platform": "vm",
+      "path": "D:\\document\\assignments\\graduate\\research\\reportAgent\\dataset\\software\\P2_flutter_ecommerce\\test\\domain\\usecases\\categories\\categories_by_filter_use_case_test.dart",
+      "tests": [
+        { "id": 30, "name": "loading D:\\document\\assignments\\graduate\\research\\reportAgent\\dataset\\software\\P2_flutter_ecommerce\\test\\domain\\usecases\\categories\\categories_by_filter_use_case_test.dart", "suiteID": 9, "groupIDs": [], "metadata": { "skip": false, "skipReason": null }, "testStart": [{ "time": 0 }, { "time": 11 }] },
+        { "id": 31, "name": "Get list of categories  should return list of categories when findCategoriesByFilterUseCase.execute is successful", "suiteID": 9, "groupIDs": [14], "metadata": { "skip": false, "skipReason": null }, "testStart": [{ "time": 12 }, { "time": 156 }] },
+        { "id": 32, "name": "Get list of categories  should return server failure when findProductsByFilterUseCase.execute is unsuccessful", "suiteID": 9, "groupIDs": [14], "metadata": { "skip": false, "skipReason": null }, "testStart": [{ "time": 157 }, { "time": 203 }] }
+      ]
+    },
+    {
+      "id": 10,
+      "platform": "vm",
+      "path": "D:\\document\\assignments\\graduate\\research\\reportAgent\\dataset\\software\\P2_flutter_ecommerce\\test\\domain\\usecases\\products\\find_products_by_filter_use_case_test.dart",
+      "tests": [
+        { "id": 33, "name": "loading D:\\document\\assignments\\graduate\\research\\reportAgent\\dataset\\software\\P2_flutter_ecommerce\\test\\domain\\usecases\\products\\find_products_by_filter_use_case_test.dart", "suiteID": 10, "groupIDs": [], "metadata": { "skip": false, "skipReason": null }, "testStart": [{ "time": 0 }, { "time": 13 }] },
+        { "id": 34, "name": "Get list of products  device is online should return list of products when findProductsByFilterUseCase.execute is successful", "suiteID": 10, "groupIDs": [15, 16], "metadata": { "skip": false, "skipReason": null }, "testStart": [{ "time": 14 }, { "time": 329 }] },
+        { "id": 35, "name": "Get list of products  device is online should return server failure when woocommerce throws HttpRequestException", "suiteID": 10, "groupIDs": [15, 16], "metadata": { "skip": false, "skipReason": null }, "testStart": [{ "time": 330 }, { "time": 387 }] }
+      ]
+    },
+    {
+      "id": 11,
+      "platform": "vm",
+      "path": "D:\\document\\assignments\\graduate\\research\\reportAgent\\dataset\\software\\P2_flutter_ecommerce\\test\\data\\local\\delivery\\delivery_method_data_source_test.dart",
+      "tests": [
+        { "id": 36, "name": "loading D:\\document\\assignments\\graduate\\research\\reportAgent\\dataset\\software\\P2_flutter_ecommerce\\test\\data\\local\\delivery\\delivery_method_data_source_test.dart", "suiteID": 11, "groupIDs": [], "metadata": { "skip": false, "skipReason": null }, "testStart": [{ "time": 0 }, { "time": 22 }] },
+        { "id": 37, "name": "Test DeliveryMethod Data Source test: insert and get a record in DeliveryMethod table", "suiteID": 11, "groupIDs": [17], "metadata": { "skip": true, "skipReason": "Requires DeliveryMethod entity to be fully implemented - see issue #142" }, "testStart": [] }
+      ]
+    }
+  ],
+  "testEvents": {
+    "success": [
+      { "suiteID": 0, "testID": 1, "result": "success", "time": 23, "hidden": true },
+      { "suiteID": 0, "testID": 2, "result": "success", "time": 54 },
+      { "suiteID": 0, "testID": 3, "result": "success", "time": 66 },
+      { "suiteID": 0, "testID": 4, "result": "success", "time": 84 },
+      { "suiteID": 1, "testID": 5, "result": "success", "time": 18, "hidden": true },
+      { "suiteID": 1, "testID": 6, "result": "success", "time": 48 },
+      { "suiteID": 1, "testID": 7, "result": "success", "time": 68 },
+      { "suiteID": 2, "testID": 8, "result": "success", "time": 21, "hidden": true },
+      { "suiteID": 2, "testID": 9, "result": "success", "time": 51 },
+      { "suiteID": 2, "testID": 10, "result": "success", "time": 74 },
+      { "suiteID": 3, "testID": 12, "result": "success", "time": 25, "hidden": true },
+      { "suiteID": 3, "testID": 13, "result": "success", "time": 69 },
+      { "suiteID": 3, "testID": 14, "result": "success", "time": 86 },
+      { "suiteID": 4, "testID": 15, "result": "success", "time": 19, "hidden": true },
+      { "suiteID": 4, "testID": 16, "result": "success", "time": 48 },
+      { "suiteID": 4, "testID": 17, "result": "success", "time": 88 },
+      { "suiteID": 5, "testID": 18, "result": "success", "time": 14, "hidden": true },
+      { "suiteID": 5, "testID": 19, "result": "success", "time": 263 },
+      { "suiteID": 6, "testID": 21, "result": "success", "time": 12, "hidden": true },
+      { "suiteID": 6, "testID": 22, "result": "success", "time": 233 },
+      { "suiteID": 6, "testID": 23, "result": "success", "time": 51 },
+      { "suiteID": 7, "testID": 24, "result": "success", "time": 9, "hidden": true },
+      { "suiteID": 7, "testID": 25, "result": "success", "time": 5 },
+      { "suiteID": 8, "testID": 27, "result": "success", "time": 8, "hidden": true },
+      { "suiteID": 8, "testID": 28, "result": "success", "time": 4 },
+      { "suiteID": 8, "testID": 29, "result": "success", "time": 64 },
+      { "suiteID": 9, "testID": 30, "result": "success", "time": 11, "hidden": true },
+      { "suiteID": 9, "testID": 31, "result": "success", "time": 144 },
+      { "suiteID": 10, "testID": 33, "result": "success", "time": 13, "hidden": true },
+      { "suiteID": 10, "testID": 34, "result": "success", "time": 315 },
+      { "suiteID": 10, "testID": 35, "result": "success", "time": 57 },
+      { "suiteID": 11, "testID": 36, "result": "success", "time": 22, "hidden": true }
+    ],
+    "failure": [
+      {
+        "suiteID": 2,
+        "testID": 11,
+        "result": "failure",
+        "time": 78,
+        "error": "Expected: true\n  Actual: false\n\npackage:test_api                     expect\npackage:flutter_test/src/widget_tester.dart 460:16  expect\ntest\\data\\local\\user\\user_data_source_test.dart 100:7  main.<fn>.<fn>\n===== asynchronous gap ===========================\ndart:async                          _completeOnAsyncError\ntest\\data\\local\\user\\user_data_source_test.dart 87:7  main.<fn>.<fn>\n\nTest User Data Source test: delete all records in user table failed:\n  DatabaseException(NOT NULL constraint failed: User.token, SQL logic error)\n  The third test user was inserted with a null token field, violating the schema constraint."
+      },
+      {
+        "suiteID": 5,
+        "testID": 20,
+        "result": "failure",
+        "time": 56,
+        "error": "Expected: throwsA(isInstanceOf<RemoteServerException>())\n  Actual: <Closure>\n   Which: threw HttpRequestException:<HttpRequestException>\n\npackage:test_api                     expect\npackage:flutter_test/src/widget_tester.dart 460:16  expect\ntest\\data\\woocommerce\\repositories\\product_remote_repository_test.dart 62:11  main.<fn>.<fn>.<fn>\n\nGet list of products  device is online should return server failure when getProducts is unsuccessful:\n  RemoteProductRepository.getProducts() did not wrap HttpRequestException in RemoteServerException.\n  The catch block at product_remote_repository.dart:31 is missing or re-throws the wrong exception type."
+      },
+      {
+        "suiteID": 7,
+        "testID": 26,
+        "result": "failure",
+        "time": 73,
+        "error": "Expected: ProductCategoryModel:<id: 18, title: 'Albums', image: 'https://woocommerce.openflutterproject.com/.../cd_4_angle.jpg', ...>\n  Actual: ProductCategoryModel:<id: 18, title: 'Albums', image: '', ...>\n   Which: image URL is empty\n\npackage:test_api                     expect\npackage:flutter_test/src/widget_tester.dart 460:16  expect\ntest\\data\\woocommerce\\models\\product_category_model_test.dart 43:9  main.<fn>.<fn>\n\nfromJson should return a valid model:\n  ProductCategoryModel.fromJson() reads 'image' as a Map with nested 'src' key\n  but the Woocommerce API response wraps the URL in {'src': '...'}.\n  The fromJson parser at product_category_model.dart:18 is treating image as a raw String field."
+      },
+      {
+        "suiteID": 9,
+        "testID": 32,
+        "result": "failure",
+        "time": 46,
+        "error": "Expected: false\n  Actual: true\n\npackage:test_api                     expect\npackage:flutter_test/src/widget_tester.dart 460:16  expect\ntest\\domain\\usecases\\categories\\categories_by_filter_use_case_test.dart 50:9  main.<fn>.<fn>.<fn>\n===== asynchronous gap ===========================\ndart:async                          _completeOnAsyncError\ntest\\domain\\usecases\\categories\\categories_by_filter_use_case_test.dart 48:42  main.<fn>.<fn>.<fn>\n\nGet list of categories  should return server failure:\n  FindCategoriesByFilterUseCaseImpl.execute() caught HttpRequestException but returned\n  CategoriesByFilterResult with validResults=true and an empty category list.\n  The exception was swallowed instead of being propagated to the result."
+      }
+    ],
+    "skipped": [
+      {
+        "suiteID": 11,
+        "testID": 37,
+        "result": "skipped",
+        "skipReason": "Requires DeliveryMethod entity to be fully implemented - see issue #142"
+      }
+    ]
+  }
+}

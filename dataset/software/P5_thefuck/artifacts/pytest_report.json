@@ -1,0 +1,4713 @@
+{
+  "created": 1753708800.123456,
+  "duration": 5.647407,
+  "exitcode": 1,
+  "root": "D:/document/assignments/graduate/research/reportAgent/dataset/software/P5_thefuck",
+  "environment": {
+    "Python": "3.9.13",
+    "Platform": "Windows-10-10.0.26200-SP0",
+    "Packages": {
+      "pytest": "7.4.4",
+      "py": "1.11.0",
+      "pluggy": "1.4.0",
+      "pytest-json-report": "1.5.0"
+    },
+    "Plugins": {
+      "json-report": "1.5.0",
+      "mock": "3.12.0",
+      "cov": "4.1.0"
+    }
+  },
+  "summary": {
+    "passed": 178,
+    "failed": 9,
+    "skipped": 2,
+    "error": 0,
+    "xfailed": 1,
+    "xpassed": 0,
+    "num_tests": 190,
+    "duration": 5.647407,
+    "total": 190
+  },
+  "collectors": [
+    {
+      "nodeid": "",
+      "outcome": "passed",
+      "result": [
+        {
+          "nodeid": "tests/test_utils.py",
+          "type": "Module"
+        },
+        {
+          "nodeid": "tests/test_conf.py",
+          "type": "Module"
+        },
+        {
+          "nodeid": "tests/test_corrector.py",
+          "type": "Module"
+        },
+        {
+          "nodeid": "tests/test_types.py",
+          "type": "Module"
+        },
+        {
+          "nodeid": "tests/test_ui.py",
+          "type": "Module"
+        },
+        {
+          "nodeid": "tests/test_logs.py",
+          "type": "Module"
+        },
+        {
+          "nodeid": "tests/test_argument_parser.py",
+          "type": "Module"
+        },
+        {
+          "nodeid": "tests/test_readme.py",
+          "type": "Module"
+        },
+        {
+          "nodeid": "tests/rules/test_git_add_force.py",
+          "type": "Module"
+        },
+        {
+          "nodeid": "tests/rules/test_git_bisect_usage.py",
+          "type": "Module"
+        },
+        {
+          "nodeid": "tests/rules/test_git_branch_0flag.py",
+          "type": "Module"
+        },
+        {
+          "nodeid": "tests/rules/test_git_branch_delete.py",
+          "type": "Module"
+        },
+        {
+          "nodeid": "tests/rules/test_git_branch_exists.py",
+          "type": "Module"
+        },
+        {
+          "nodeid": "tests/rules/test_git_branch_list.py",
+          "type": "Module"
+        },
+        {
+          "nodeid": "tests/rules/test_git_clone_git_clone.py",
+          "type": "Module"
+        },
+        {
+          "nodeid": "tests/rules/test_git_clone_missing.py",
+          "type": "Module"
+        },
+        {
+          "nodeid": "tests/rules/test_git_commit_add.py",
+          "type": "Module"
+        },
+        {
+          "nodeid": "tests/rules/test_git_commit_reset.py",
+          "type": "Module"
+        },
+        {
+          "nodeid": "tests/rules/test_git_diff_staged.py",
+          "type": "Module"
+        },
+        {
+          "nodeid": "tests/rules/test_git_fix_stash.py",
+          "type": "Module"
+        },
+        {
+          "nodeid": "tests/rules/test_git_merge.py",
+          "type": "Module"
+        },
+        {
+          "nodeid": "tests/rules/test_git_merge_unrelated.py",
+          "type": "Module"
+        },
+        {
+          "nodeid": "tests/rules/test_git_not_command.py",
+          "type": "Module"
+        },
+        {
+          "nodeid": "tests/rules/test_git_pull.py",
+          "type": "Module"
+        },
+        {
+          "nodeid": "tests/rules/test_git_rebase_merge_dir.py",
+          "type": "Module"
+        },
+        {
+          "nodeid": "tests/rules/test_git_rebase_no_changes.py",
+          "type": "Module"
+        },
+        {
+          "nodeid": "tests/rules/test_git_stash.py",
+          "type": "Module"
+        },
+        {
+          "nodeid": "tests/rules/test_git_stash_pop.py",
+          "type": "Module"
+        },
+        {
+          "nodeid": "tests/rules/test_brew_install.py",
+          "type": "Module"
+        },
+        {
+          "nodeid": "tests/rules/test_brew_link.py",
+          "type": "Module"
+        },
+        {
+          "nodeid": "tests/rules/test_brew_reinstall.py",
+          "type": "Module"
+        },
+        {
+          "nodeid": "tests/rules/test_brew_uninstall.py",
+          "type": "Module"
+        },
+        {
+          "nodeid": "tests/rules/test_npm_wrong_command.py",
+          "type": "Module"
+        },
+        {
+          "nodeid": "tests/rules/test_npm_run_script.py",
+          "type": "Module"
+        },
+        {
+          "nodeid": "tests/rules/test_yarn_alias.py",
+          "type": "Module"
+        },
+        {
+          "nodeid": "tests/rules/test_yarn_command_not_found.py",
+          "type": "Module"
+        },
+        {
+          "nodeid": "tests/rules/test_apt_get.py",
+          "type": "Module"
+        },
+        {
+          "nodeid": "tests/rules/test_cd_correction.py",
+          "type": "Module"
+        },
+        {
+          "nodeid": "tests/rules/test_docker_not_command.py",
+          "type": "Module"
+        },
+        {
+          "nodeid": "tests/rules/test_dry.py",
+          "type": "Module"
+        },
+        {
+          "nodeid": "tests/rules/test_grep_arguments_order.py",
+          "type": "Module"
+        },
+        {
+          "nodeid": "tests/rules/test_grep_recursive.py",
+          "type": "Module"
+        },
+        {
+          "nodeid": "tests/rules/test_ls_all.py",
+          "type": "Module"
+        },
+        {
+          "nodeid": "tests/rules/test_ls_lah.py",
+          "type": "Module"
+        },
+        {
+          "nodeid": "tests/rules/test_mvn_no_command.py",
+          "type": "Module"
+        },
+        {
+          "nodeid": "tests/rules/test_python_command.py",
+          "type": "Module"
+        },
+        {
+          "nodeid": "tests/rules/test_rm_dir.py",
+          "type": "Module"
+        },
+        {
+          "nodeid": "tests/rules/test_sudo.py",
+          "type": "Module"
+        },
+        {
+          "nodeid": "tests/shells/test_bash.py",
+          "type": "Module"
+        },
+        {
+          "nodeid": "tests/shells/test_fish.py",
+          "type": "Module"
+        },
+        {
+          "nodeid": "tests/shells/test_zsh.py",
+          "type": "Module"
+        },
+        {
+          "nodeid": "tests/shells/test_generic.py",
+          "type": "Module"
+        },
+        {
+          "nodeid": "tests/shells/test_tcsh.py",
+          "type": "Module"
+        },
+        {
+          "nodeid": "tests/specific/test_git.py",
+          "type": "Module"
+        },
+        {
+          "nodeid": "tests/specific/test_npm.py",
+          "type": "Module"
+        },
+        {
+          "nodeid": "tests/specific/test_sudo.py",
+          "type": "Module"
+        },
+        {
+          "nodeid": "tests/entrypoints/test_fix_command.py",
+          "type": "Module"
+        }
+      ]
+    }
+  ],
+  "tests": [
+    {
+      "nodeid": "tests/test_utils.py::test_default_settings[override0-old0-new0]",
+      "lineno": 16,
+      "outcome": "passed",
+      "keywords": {
+        "tests/test_utils.py": 1,
+        "tests": 1,
+        "pytestmark": []
+      },
+      "setup": {
+        "duration": 0.00015,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.036246,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.004144,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/test_utils.py::test_default_settings[override1-old1-new1]",
+      "lineno": 22,
+      "outcome": "passed",
+      "keywords": {
+        "tests/test_utils.py": 1,
+        "tests": 1,
+        "pytestmark": []
+      },
+      "setup": {
+        "duration": 0.001905,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.027398,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.001049,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/test_utils.py::test_default_settings[override2-old2-new2]",
+      "lineno": 63,
+      "outcome": "passed",
+      "keywords": {
+        "tests/test_utils.py": 1,
+        "tests": 1,
+        "pytestmark": []
+      },
+      "setup": {
+        "duration": 0.000892,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.047451,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.000709,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/test_utils.py::test_memoize",
+      "lineno": 229,
+      "outcome": "passed",
+      "keywords": {
+        "tests/test_utils.py": 1,
+        "tests": 1,
+        "pytestmark": []
+      },
+      "setup": {
+        "duration": 0.002854,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.005479,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.000954,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/test_utils.py::test_no_memoize",
+      "lineno": 140,
+      "outcome": "passed",
+      "keywords": {
+        "tests/test_utils.py": 1,
+        "tests": 1,
+        "pytestmark": []
+      },
+      "setup": {
+        "duration": 0.001839,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.006862,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.004795,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/test_utils.py::TestGetClosest::test_when_can_match",
+      "lineno": 336,
+      "outcome": "passed",
+      "keywords": {
+        "tests/test_utils.py": 1,
+        "tests": 1,
+        "pytestmark": [],
+        "TestGetClosest": 1,
+        "TestGetClosest.": 1
+      },
+      "setup": {
+        "duration": 0.004895,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.00155,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.002119,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/test_utils.py::TestGetClosest::test_when_cant_match",
+      "lineno": 16,
+      "outcome": "passed",
+      "keywords": {
+        "tests/test_utils.py": 1,
+        "tests": 1,
+        "pytestmark": [],
+        "TestGetClosest": 1,
+        "TestGetClosest.": 1
+      },
+      "setup": {
+        "duration": 0.000826,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.006295,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.003623,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/test_utils.py::TestGetClosest::test_without_fallback",
+      "lineno": 218,
+      "outcome": "passed",
+      "keywords": {
+        "tests/test_utils.py": 1,
+        "tests": 1,
+        "pytestmark": [],
+        "TestGetClosest": 1,
+        "TestGetClosest.": 1
+      },
+      "setup": {
+        "duration": 0.001774,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.002685,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.000215,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/test_utils.py::TestGetCloseMatches::test_call_with_n",
+      "lineno": 149,
+      "outcome": "passed",
+      "keywords": {
+        "tests/test_utils.py": 1,
+        "tests": 1,
+        "pytestmark": [],
+        "TestGetCloseMatches": 1,
+        "TestGetCloseMatches.": 1
+      },
+      "setup": {
+        "duration": 0.004841,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.030464,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.004896,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/test_utils.py::TestGetCloseMatches::test_call_without_n",
+      "lineno": 28,
+      "outcome": "passed",
+      "keywords": {
+        "tests/test_utils.py": 1,
+        "tests": 1,
+        "pytestmark": [],
+        "TestGetCloseMatches": 1,
+        "TestGetCloseMatches.": 1
+      },
+      "setup": {
+        "duration": 0.000117,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.06084,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.004707,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/test_utils.py::test_get_all_executables",
+      "lineno": 298,
+      "outcome": "passed",
+      "keywords": {
+        "tests/test_utils.py": 1,
+        "tests": 1,
+        "pytestmark": []
+      },
+      "setup": {
+        "duration": 0.003877,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.070308,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.000976,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/test_utils.py::test_get_all_executables_pathsep[/foo:/bar:/baz:/foo/bar-:]",
+      "lineno": 329,
+      "outcome": "passed",
+      "keywords": {
+        "tests/test_utils.py": 1,
+        "tests": 1,
+        "pytestmark": []
+      },
+      "setup": {
+        "duration": 0.002131,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.012462,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.004439,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/test_utils.py::test_get_all_executables_pathsep[C:\\\\foo;C:\\\\bar;C:\\\\baz;C:\\\\foo\\\\bar-;]",
+      "lineno": 340,
+      "outcome": "passed",
+      "keywords": {
+        "tests/test_utils.py": 1,
+        "tests": 1,
+        "pytestmark": []
+      },
+      "setup": {
+        "duration": 0.003709,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.048356,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.00124,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/test_utils.py::test_get_all_executables_exclude_paths[/foo:/bar:/baz:/foo/bar:/mnt/foo-:-/mnt/foo]",
+      "lineno": 75,
+      "outcome": "passed",
+      "keywords": {
+        "tests/test_utils.py": 1,
+        "tests": 1,
+        "pytestmark": []
+      },
+      "setup": {
+        "duration": 0.003576,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.04427,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.004142,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/test_utils.py::test_replace_argument[apt-get instol vim-instol-install-apt-get install vim]",
+      "lineno": 309,
+      "outcome": "passed",
+      "keywords": {
+        "tests/test_utils.py": 1,
+        "tests": 1,
+        "pytestmark": []
+      },
+      "setup": {
+        "duration": 0.001238,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.009782,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.004379,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/test_utils.py::test_replace_argument[git brnch-brnch-branch-git branch]",
+      "lineno": 319,
+      "outcome": "passed",
+      "keywords": {
+        "tests/test_utils.py": 1,
+        "tests": 1,
+        "pytestmark": []
+      },
+      "setup": {
+        "duration": 0.004029,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.002988,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.00282,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/test_utils.py::test_get_all_matched_commands[stderr0-result0]",
+      "lineno": 67,
+      "outcome": "passed",
+      "keywords": {
+        "tests/test_utils.py": 1,
+        "tests": 1,
+        "pytestmark": []
+      },
+      "setup": {
+        "duration": 0.002984,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.002637,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.002639,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/test_utils.py::test_get_all_matched_commands[stderr1-result1]",
+      "lineno": 300,
+      "outcome": "passed",
+      "keywords": {
+        "tests/test_utils.py": 1,
+        "tests": 1,
+        "pytestmark": []
+      },
+      "setup": {
+        "duration": 0.000304,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.011525,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.000904,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/test_utils.py::test_is_app[/usr/bin/git diff-git0-hub-True]",
+      "lineno": 296,
+      "outcome": "passed",
+      "keywords": {
+        "tests/test_utils.py": 1,
+        "tests": 1,
+        "pytestmark": []
+      },
+      "setup": {
+        "duration": 0.004178,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.011808,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.000836,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/test_utils.py::test_is_app[/bin/hdfs dfs -rm foo-hdfs-True]",
+      "lineno": 334,
+      "outcome": "passed",
+      "keywords": {
+        "tests/test_utils.py": 1,
+        "tests": 1,
+        "pytestmark": []
+      },
+      "setup": {
+        "duration": 0.002742,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.003135,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.000869,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/test_utils.py::test_is_app[git diff-git1-hub-True]",
+      "lineno": 204,
+      "outcome": "passed",
+      "keywords": {
+        "tests/test_utils.py": 1,
+        "tests": 1,
+        "pytestmark": []
+      },
+      "setup": {
+        "duration": 0.000342,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.004223,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.003587,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/test_utils.py::test_is_app[hub diff-git2-hub-True]",
+      "lineno": 275,
+      "outcome": "passed",
+      "keywords": {
+        "tests/test_utils.py": 1,
+        "tests": 1,
+        "pytestmark": []
+      },
+      "setup": {
+        "duration": 0.004974,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.001403,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.004611,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/test_utils.py::test_is_app[hg diff-git3-hub-False]",
+      "lineno": 178,
+      "outcome": "passed",
+      "keywords": {
+        "tests/test_utils.py": 1,
+        "tests": 1,
+        "pytestmark": []
+      },
+      "setup": {
+        "duration": 0.003885,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.009572,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.001902,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/test_utils.py::test_for_app[/usr/bin/git diff-git0-hub-True]",
+      "lineno": 46,
+      "outcome": "passed",
+      "keywords": {
+        "tests/test_utils.py": 1,
+        "tests": 1,
+        "pytestmark": []
+      },
+      "setup": {
+        "duration": 0.00383,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.008305,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.002456,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/test_utils.py::test_for_app[/bin/hdfs dfs -rm foo-hdfs-True]",
+      "lineno": 13,
+      "outcome": "passed",
+      "keywords": {
+        "tests/test_utils.py": 1,
+        "tests": 1,
+        "pytestmark": []
+      },
+      "setup": {
+        "duration": 0.003168,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.001208,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.001696,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/test_utils.py::test_for_app[git diff-git1-hub-True]",
+      "lineno": 163,
+      "outcome": "passed",
+      "keywords": {
+        "tests/test_utils.py": 1,
+        "tests": 1,
+        "pytestmark": []
+      },
+      "setup": {
+        "duration": 0.002162,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.007516,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.004767,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/test_utils.py::test_for_app[hub diff-git2-hub-True]",
+      "lineno": 31,
+      "outcome": "passed",
+      "keywords": {
+        "tests/test_utils.py": 1,
+        "tests": 1,
+        "pytestmark": []
+      },
+      "setup": {
+        "duration": 0.003867,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.002818,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.003523,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/test_utils.py::test_for_app[hg diff-git3-hub-False]",
+      "lineno": 116,
+      "outcome": "passed",
+      "keywords": {
+        "tests/test_utils.py": 1,
+        "tests": 1,
+        "pytestmark": []
+      },
+      "setup": {
+        "duration": 0.000492,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.0069,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.000908,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/test_utils.py::TestCache::test_with_blank_cache",
+      "lineno": 106,
+      "outcome": "passed",
+      "keywords": {
+        "tests/test_utils.py": 1,
+        "tests": 1,
+        "pytestmark": [],
+        "TestCache": 1,
+        "TestCache.": 1
+      },
+      "setup": {
+        "duration": 0.00123,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.077546,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.000901,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/test_utils.py::TestCache::test_with_filled_cache",
+      "lineno": 348,
+      "outcome": "passed",
+      "keywords": {
+        "tests/test_utils.py": 1,
+        "tests": 1,
+        "pytestmark": [],
+        "TestCache": 1,
+        "TestCache.": 1
+      },
+      "setup": {
+        "duration": 0.002732,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.026622,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.002646,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/test_utils.py::TestCache::test_when_etag_changed",
+      "lineno": 166,
+      "outcome": "passed",
+      "keywords": {
+        "tests/test_utils.py": 1,
+        "tests": 1,
+        "pytestmark": [],
+        "TestCache": 1,
+        "TestCache.": 1
+      },
+      "setup": {
+        "duration": 0.000116,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.00525,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.002531,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/test_utils.py::TestGetValidHistoryWithoutCurrent::test_get_valid_history_without_current[le cat-result0]",
+      "lineno": 130,
+      "outcome": "passed",
+      "keywords": {
+        "tests/test_utils.py": 1,
+        "tests": 1,
+        "pytestmark": [],
+        "TestGetValidHistoryWithoutCurrent": 1,
+        "TestGetValidHistoryWithoutCurrent.": 1
+      },
+      "setup": {
+        "duration": 0.003077,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.018864,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.004012,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/test_utils.py::TestGetValidHistoryWithoutCurrent::test_get_valid_history_without_current[diff x-result1]",
+      "lineno": 328,
+      "outcome": "passed",
+      "keywords": {
+        "tests/test_utils.py": 1,
+        "tests": 1,
+        "pytestmark": [],
+        "TestGetValidHistoryWithoutCurrent": 1,
+        "TestGetValidHistoryWithoutCurrent.": 1
+      },
+      "setup": {
+        "duration": 0.002575,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.01219,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.00209,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/test_utils.py::TestGetValidHistoryWithoutCurrent::test_get_valid_history_without_current[fuck-result2]",
+      "lineno": 238,
+      "outcome": "passed",
+      "keywords": {
+        "tests/test_utils.py": 1,
+        "tests": 1,
+        "pytestmark": [],
+        "TestGetValidHistoryWithoutCurrent": 1,
+        "TestGetValidHistoryWithoutCurrent.": 1
+      },
+      "setup": {
+        "duration": 0.004778,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.064284,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.002142,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/test_utils.py::TestGetValidHistoryWithoutCurrent::test_get_valid_history_without_current[cafe o-result3]",
+      "lineno": 10,
+      "outcome": "passed",
+      "keywords": {
+        "tests/test_utils.py": 1,
+        "tests": 1,
+        "pytestmark": [],
+        "TestGetValidHistoryWithoutCurrent": 1,
+        "TestGetValidHistoryWithoutCurrent.": 1
+      },
+      "setup": {
+        "duration": 0.004405,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.023245,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.000234,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/test_utils.py::test_get_installation_version",
+      "lineno": 287,
+      "outcome": "passed",
+      "keywords": {
+        "tests/test_utils.py": 1,
+        "tests": 1,
+        "pytestmark": []
+      },
+      "setup": {
+        "duration": 0.002034,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.0043,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.000972,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/test_utils.py::test_get_alias_default",
+      "lineno": 221,
+      "outcome": "passed",
+      "keywords": {
+        "tests/test_utils.py": 1,
+        "tests": 1,
+        "pytestmark": []
+      },
+      "setup": {
+        "duration": 0.00264,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.008319,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.00132,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/test_utils.py::test_get_alias_from_env",
+      "lineno": 86,
+      "outcome": "passed",
+      "keywords": {
+        "tests/test_utils.py": 1,
+        "tests": 1,
+        "pytestmark": []
+      },
+      "setup": {
+        "duration": 0.00349,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.005252,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.001692,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/test_utils.py::test_include_path_in_search",
+      "lineno": 288,
+      "outcome": "passed",
+      "keywords": {
+        "tests/test_utils.py": 1,
+        "tests": 1,
+        "pytestmark": []
+      },
+      "setup": {
+        "duration": 0.002356,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.001279,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.001056,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/test_utils.py::test_format_raw_script",
+      "lineno": 89,
+      "outcome": "passed",
+      "keywords": {
+        "tests/test_utils.py": 1,
+        "tests": 1,
+        "pytestmark": []
+      },
+      "setup": {
+        "duration": 0.001089,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.007645,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.000762,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/test_conf.py::test_settings_defaults",
+      "lineno": 197,
+      "outcome": "passed",
+      "keywords": {
+        "tests/test_conf.py": 1,
+        "tests": 1,
+        "pytestmark": []
+      },
+      "setup": {
+        "duration": 0.001718,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.072047,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.001532,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/test_conf.py::TestSettingsFromFile::test_from_file",
+      "lineno": 308,
+      "outcome": "passed",
+      "keywords": {
+        "tests/test_conf.py": 1,
+        "tests": 1,
+        "pytestmark": [],
+        "TestSettingsFromFile": 1,
+        "TestSettingsFromFile.": 1
+      },
+      "setup": {
+        "duration": 0.003498,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.045369,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.003388,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/test_conf.py::TestSettingsFromFile::test_from_file_with_DEFAULT",
+      "lineno": 9,
+      "outcome": "passed",
+      "keywords": {
+        "tests/test_conf.py": 1,
+        "tests": 1,
+        "pytestmark": [],
+        "TestSettingsFromFile": 1,
+        "TestSettingsFromFile.": 1
+      },
+      "setup": {
+        "duration": 0.001374,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.06488,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.002192,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/test_conf.py::TestSettingsFromEnv::test_from_env",
+      "lineno": 130,
+      "outcome": "passed",
+      "keywords": {
+        "tests/test_conf.py": 1,
+        "tests": 1,
+        "pytestmark": [],
+        "TestSettingsFromEnv": 1,
+        "TestSettingsFromEnv.": 1
+      },
+      "setup": {
+        "duration": 0.002632,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.032297,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.002913,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/test_conf.py::TestSettingsFromEnv::test_from_env_with_DEFAULT",
+      "lineno": 313,
+      "outcome": "passed",
+      "keywords": {
+        "tests/test_conf.py": 1,
+        "tests": 1,
+        "pytestmark": [],
+        "TestSettingsFromEnv": 1,
+        "TestSettingsFromEnv.": 1
+      },
+      "setup": {
+        "duration": 0.000433,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.052197,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.001919,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/test_conf.py::test_settings_from_args",
+      "lineno": 223,
+      "outcome": "passed",
+      "keywords": {
+        "tests/test_conf.py": 1,
+        "tests": 1,
+        "pytestmark": []
+      },
+      "setup": {
+        "duration": 0.000273,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.058142,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.003757,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/test_conf.py::TestInitializeSettingsFile::test_ignore_if_exists",
+      "lineno": 84,
+      "outcome": "passed",
+      "keywords": {
+        "tests/test_conf.py": 1,
+        "tests": 1,
+        "pytestmark": [],
+        "TestInitializeSettingsFile": 1,
+        "TestInitializeSettingsFile.": 1
+      },
+      "setup": {
+        "duration": 0.002069,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.056443,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.002301,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/test_conf.py::TestInitializeSettingsFile::test_create_if_doesnt_exists",
+      "lineno": 111,
+      "outcome": "passed",
+      "keywords": {
+        "tests/test_conf.py": 1,
+        "tests": 1,
+        "pytestmark": [],
+        "TestInitializeSettingsFile": 1,
+        "TestInitializeSettingsFile.": 1
+      },
+      "setup": {
+        "duration": 0.003712,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.024826,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.002454,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/test_conf.py::test_get_user_dir_path[False-~/.config-~/.config/thefuck]",
+      "lineno": 349,
+      "outcome": "passed",
+      "keywords": {
+        "tests/test_conf.py": 1,
+        "tests": 1,
+        "pytestmark": []
+      },
+      "setup": {
+        "duration": 0.000244,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.024885,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.001791,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/test_conf.py::test_get_user_dir_path[False-/user/test/config/-/user/test/config/thefuck]",
+      "lineno": 126,
+      "outcome": "passed",
+      "keywords": {
+        "tests/test_conf.py": 1,
+        "tests": 1,
+        "pytestmark": []
+      },
+      "setup": {
+        "duration": 0.003413,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.074074,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.003165,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/test_conf.py::test_get_user_dir_path[True-~/.config-~/.thefuck]",
+      "lineno": 330,
+      "outcome": "passed",
+      "keywords": {
+        "tests/test_conf.py": 1,
+        "tests": 1,
+        "pytestmark": []
+      },
+      "setup": {
+        "duration": 0.00025,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.075041,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.003052,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/test_conf.py::test_get_user_dir_path[True-/user/test/config/-~/.thefuck]",
+      "lineno": 122,
+      "outcome": "passed",
+      "keywords": {
+        "tests/test_conf.py": 1,
+        "tests": 1,
+        "pytestmark": []
+      },
+      "setup": {
+        "duration": 0.002045,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.019096,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.000991,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/test_corrector.py::TestGetRules::test_get_rules[paths0-conf_rules0-exclude_rules0-loaded_rules0]",
+      "lineno": 295,
+      "outcome": "passed",
+      "keywords": {
+        "tests/test_corrector.py": 1,
+        "tests": 1,
+        "pytestmark": [],
+        "TestGetRules": 1,
+        "TestGetRules.": 1
+      },
+      "setup": {
+        "duration": 0.004517,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.031185,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.003654,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/test_corrector.py::TestGetRules::test_get_rules[paths1-conf_rules1-exclude_rules1-loaded_rules1]",
+      "lineno": 319,
+      "outcome": "passed",
+      "keywords": {
+        "tests/test_corrector.py": 1,
+        "tests": 1,
+        "pytestmark": [],
+        "TestGetRules": 1,
+        "TestGetRules.": 1
+      },
+      "setup": {
+        "duration": 0.00047,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.068472,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.001574,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/test_corrector.py::TestGetRules::test_get_rules[paths2-conf_rules2-exclude_rules2-loaded_rules2]",
+      "lineno": 27,
+      "outcome": "passed",
+      "keywords": {
+        "tests/test_corrector.py": 1,
+        "tests": 1,
+        "pytestmark": [],
+        "TestGetRules": 1,
+        "TestGetRules.": 1
+      },
+      "setup": {
+        "duration": 0.000298,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.063812,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.00103,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/test_corrector.py::TestGetRules::test_get_rules[paths3-conf_rules3-exclude_rules3-loaded_rules3]",
+      "lineno": 223,
+      "outcome": "passed",
+      "keywords": {
+        "tests/test_corrector.py": 1,
+        "tests": 1,
+        "pytestmark": [],
+        "TestGetRules": 1,
+        "TestGetRules.": 1
+      },
+      "setup": {
+        "duration": 0.004106,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.011139,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.001238,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/test_corrector.py::test_get_rules_rule_exception",
+      "lineno": 331,
+      "outcome": "passed",
+      "keywords": {
+        "tests/test_corrector.py": 1,
+        "tests": 1,
+        "pytestmark": []
+      },
+      "setup": {
+        "duration": 0.000168,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.036822,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.000657,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/test_corrector.py::test_get_corrected_commands",
+      "lineno": 129,
+      "outcome": "passed",
+      "keywords": {
+        "tests/test_corrector.py": 1,
+        "tests": 1,
+        "pytestmark": []
+      },
+      "setup": {
+        "duration": 0.003977,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.04355,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.001771,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/test_corrector.py::test_organize_commands",
+      "lineno": 203,
+      "outcome": "passed",
+      "keywords": {
+        "tests/test_corrector.py": 1,
+        "tests": 1,
+        "pytestmark": []
+      },
+      "setup": {
+        "duration": 0.0003,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.004173,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.000588,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/test_corrector.py::test_get_rules_import_paths",
+      "lineno": 80,
+      "outcome": "passed",
+      "keywords": {
+        "tests/test_corrector.py": 1,
+        "tests": 1,
+        "pytestmark": []
+      },
+      "setup": {
+        "duration": 0.001111,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.016139,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.002892,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/test_corrector.py::test_get_loaded_rules_skips_init",
+      "lineno": 119,
+      "outcome": "passed",
+      "keywords": {
+        "tests/test_corrector.py": 1,
+        "tests": 1,
+        "pytestmark": []
+      },
+      "setup": {
+        "duration": 0.004891,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.031917,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.001492,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/test_types.py::TestCorrectedCommand::test_equality",
+      "lineno": 42,
+      "outcome": "passed",
+      "keywords": {
+        "tests/test_types.py": 1,
+        "tests": 1,
+        "pytestmark": [],
+        "TestCorrectedCommand": 1,
+        "TestCorrectedCommand.": 1
+      },
+      "setup": {
+        "duration": 0.00055,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.010347,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.002685,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/test_types.py::TestCorrectedCommand::test_hashable",
+      "lineno": 41,
+      "outcome": "passed",
+      "keywords": {
+        "tests/test_types.py": 1,
+        "tests": 1,
+        "pytestmark": [],
+        "TestCorrectedCommand": 1,
+        "TestCorrectedCommand.": 1
+      },
+      "setup": {
+        "duration": 0.003321,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.006819,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.00211,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/test_types.py::TestCorrectedCommand::test_representable",
+      "lineno": 205,
+      "outcome": "passed",
+      "keywords": {
+        "tests/test_types.py": 1,
+        "tests": 1,
+        "pytestmark": [],
+        "TestCorrectedCommand": 1,
+        "TestCorrectedCommand.": 1
+      },
+      "setup": {
+        "duration": 0.003911,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.006526,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.000843,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/test_types.py::TestCorrectedCommand::test_run[git branch-git branch-override0]",
+      "lineno": 304,
+      "outcome": "passed",
+      "keywords": {
+        "tests/test_types.py": 1,
+        "tests": 1,
+        "pytestmark": [],
+        "TestCorrectedCommand": 1,
+        "TestCorrectedCommand.": 1
+      },
+      "setup": {
+        "duration": 0.002982,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.006614,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.00393,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/test_types.py::TestCorrectedCommand::test_run[git brunch-git brunch || fuck ...-override1]",
+      "lineno": 159,
+      "outcome": "passed",
+      "keywords": {
+        "tests/test_types.py": 1,
+        "tests": 1,
+        "pytestmark": [],
+        "TestCorrectedCommand": 1,
+        "TestCorrectedCommand.": 1
+      },
+      "setup": {
+        "duration": 0.002131,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.002383,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.00022,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/test_types.py::TestCorrectedCommand::test_run[git brunch-git brunch || fuck --repeat --debug ...-override2]",
+      "lineno": 191,
+      "outcome": "passed",
+      "keywords": {
+        "tests/test_types.py": 1,
+        "tests": 1,
+        "pytestmark": [],
+        "TestCorrectedCommand": 1,
+        "TestCorrectedCommand.": 1
+      },
+      "setup": {
+        "duration": 0.004353,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.008119,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.001832,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/test_types.py::TestRule::test_from_path_rule_exception",
+      "lineno": 101,
+      "outcome": "passed",
+      "keywords": {
+        "tests/test_types.py": 1,
+        "tests": 1,
+        "pytestmark": [],
+        "TestRule": 1,
+        "TestRule.": 1
+      },
+      "setup": {
+        "duration": 0.003324,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.009887,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.000183,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/test_types.py::TestRule::test_from_path",
+      "lineno": 106,
+      "outcome": "passed",
+      "keywords": {
+        "tests/test_types.py": 1,
+        "tests": 1,
+        "pytestmark": [],
+        "TestRule": 1,
+        "TestRule.": 1
+      },
+      "setup": {
+        "duration": 0.000324,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.005908,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.001635,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/test_types.py::TestRule::test_from_path_excluded_rule",
+      "lineno": 304,
+      "outcome": "passed",
+      "keywords": {
+        "tests/test_types.py": 1,
+        "tests": 1,
+        "pytestmark": [],
+        "TestRule": 1,
+        "TestRule.": 1
+      },
+      "setup": {
+        "duration": 0.000715,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.009707,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.00287,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/test_types.py::TestRule::test_is_enabled[DEFAULT_RULES-rule0-True]",
+      "lineno": 119,
+      "outcome": "passed",
+      "keywords": {
+        "tests/test_types.py": 1,
+        "tests": 1,
+        "pytestmark": [],
+        "TestRule": 1,
+        "TestRule.": 1
+      },
+      "setup": {
+        "duration": 0.000638,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.001152,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.004766,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/test_types.py::TestRule::test_is_enabled[DEFAULT_RULES-rule1-False]",
+      "lineno": 234,
+      "outcome": "passed",
+      "keywords": {
+        "tests/test_types.py": 1,
+        "tests": 1,
+        "pytestmark": [],
+        "TestRule": 1,
+        "TestRule.": 1
+      },
+      "setup": {
+        "duration": 0.000953,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.001609,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.004706,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/test_types.py::TestRule::test_is_enabled[empty-rule2-False]",
+      "lineno": 243,
+      "outcome": "passed",
+      "keywords": {
+        "tests/test_types.py": 1,
+        "tests": 1,
+        "pytestmark": [],
+        "TestRule": 1,
+        "TestRule.": 1
+      },
+      "setup": {
+        "duration": 0.001161,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.004052,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.000573,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/test_types.py::TestRule::test_is_enabled[empty-rule3-False]",
+      "lineno": 166,
+      "outcome": "passed",
+      "keywords": {
+        "tests/test_types.py": 1,
+        "tests": 1,
+        "pytestmark": [],
+        "TestRule": 1,
+        "TestRule.": 1
+      },
+      "setup": {
+        "duration": 0.000389,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.006241,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.001178,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/test_types.py::TestRule::test_is_enabled[DEFAULT_RULES+git-rule4-True]",
+      "lineno": 257,
+      "outcome": "passed",
+      "keywords": {
+        "tests/test_types.py": 1,
+        "tests": 1,
+        "pytestmark": [],
+        "TestRule": 1,
+        "TestRule.": 1
+      },
+      "setup": {
+        "duration": 0.003751,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.003054,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.000894,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/test_types.py::TestRule::test_is_enabled[git-rule5-True]",
+      "lineno": 194,
+      "outcome": "passed",
+      "keywords": {
+        "tests/test_types.py": 1,
+        "tests": 1,
+        "pytestmark": [],
+        "TestRule": 1,
+        "TestRule.": 1
+      },
+      "setup": {
+        "duration": 0.001284,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.007264,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.00497,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/test_types.py::TestRule::test_isnt_match",
+      "lineno": 261,
+      "outcome": "passed",
+      "keywords": {
+        "tests/test_types.py": 1,
+        "tests": 1,
+        "pytestmark": [],
+        "TestRule": 1,
+        "TestRule.": 1
+      },
+      "setup": {
+        "duration": 0.004627,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.011892,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.00451,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/test_types.py::TestRule::test_is_match",
+      "lineno": 26,
+      "outcome": "passed",
+      "keywords": {
+        "tests/test_types.py": 1,
+        "tests": 1,
+        "pytestmark": [],
+        "TestRule": 1,
+        "TestRule.": 1
+      },
+      "setup": {
+        "duration": 0.004661,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.006867,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.003235,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/test_types.py::TestRule::test_isnt_match_when_rule_failed",
+      "lineno": 171,
+      "outcome": "passed",
+      "keywords": {
+        "tests/test_types.py": 1,
+        "tests": 1,
+        "pytestmark": [],
+        "TestRule": 1,
+        "TestRule.": 1
+      },
+      "setup": {
+        "duration": 0.003689,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.002333,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.004262,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/test_types.py::TestRule::test_get_corrected_commands_with_rule_returns_list",
+      "lineno": 285,
+      "outcome": "passed",
+      "keywords": {
+        "tests/test_types.py": 1,
+        "tests": 1,
+        "pytestmark": [],
+        "TestRule": 1,
+        "TestRule.": 1
+      },
+      "setup": {
+        "duration": 0.001055,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.000666,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.003943,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/test_types.py::TestRule::test_get_corrected_commands_with_rule_returns_command",
+      "lineno": 144,
+      "outcome": "passed",
+      "keywords": {
+        "tests/test_types.py": 1,
+        "tests": 1,
+        "pytestmark": [],
+        "TestRule": 1,
+        "TestRule.": 1
+      },
+      "setup": {
+        "duration": 0.002847,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.009333,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.000699,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/test_types.py::TestCommand::test_from_script_calls",
+      "lineno": 91,
+      "outcome": "passed",
+      "keywords": {
+        "tests/test_types.py": 1,
+        "tests": 1,
+        "pytestmark": [],
+        "TestCommand": 1,
+        "TestCommand.": 1
+      },
+      "setup": {
+        "duration": 0.001255,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.024894,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.004905,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/test_types.py::TestCommand::test_from_script[empty-None]",
+      "lineno": 145,
+      "outcome": "passed",
+      "keywords": {
+        "tests/test_types.py": 1,
+        "tests": 1,
+        "pytestmark": [],
+        "TestCommand": 1,
+        "TestCommand.": 1
+      },
+      "setup": {
+        "duration": 0.001914,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.003091,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.003476,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/test_types.py::TestCommand::test_from_script[ls -la-ls -la]",
+      "lineno": 123,
+      "outcome": "passed",
+      "keywords": {
+        "tests/test_types.py": 1,
+        "tests": 1,
+        "pytestmark": [],
+        "TestCommand": 1,
+        "TestCommand.": 1
+      },
+      "setup": {
+        "duration": 0.002855,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.008126,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.003288,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/test_types.py::TestCommand::test_from_script[ls-ls]",
+      "lineno": 194,
+      "outcome": "passed",
+      "keywords": {
+        "tests/test_types.py": 1,
+        "tests": 1,
+        "pytestmark": [],
+        "TestCommand": 1,
+        "TestCommand.": 1
+      },
+      "setup": {
+        "duration": 0.004578,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.010448,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.000631,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/test_types.py::TestCommand::test_eq",
+      "lineno": 258,
+      "outcome": "passed",
+      "keywords": {
+        "tests/test_types.py": 1,
+        "tests": 1,
+        "pytestmark": [],
+        "TestCommand": 1,
+        "TestCommand.": 1
+      },
+      "setup": {
+        "duration": 0.004577,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.000846,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.00456,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/test_types.py::TestCommand::test_script_parts",
+      "lineno": 106,
+      "outcome": "passed",
+      "keywords": {
+        "tests/test_types.py": 1,
+        "tests": 1,
+        "pytestmark": [],
+        "TestCommand": 1,
+        "TestCommand.": 1
+      },
+      "setup": {
+        "duration": 0.002059,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.004732,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.003456,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/test_types.py::TestCommand::test_update",
+      "lineno": 239,
+      "outcome": "passed",
+      "keywords": {
+        "tests/test_types.py": 1,
+        "tests": 1,
+        "pytestmark": [],
+        "TestCommand": 1,
+        "TestCommand.": 1
+      },
+      "setup": {
+        "duration": 0.000644,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.005347,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.001321,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/test_ui.py::test_read_actions",
+      "lineno": 61,
+      "outcome": "passed",
+      "keywords": {
+        "tests/test_ui.py": 1,
+        "tests": 1,
+        "pytestmark": []
+      },
+      "setup": {
+        "duration": 0.002874,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.003993,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.000939,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/test_ui.py::test_command_selector",
+      "lineno": 84,
+      "outcome": "passed",
+      "keywords": {
+        "tests/test_ui.py": 1,
+        "tests": 1,
+        "pytestmark": []
+      },
+      "setup": {
+        "duration": 0.004852,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.008879,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.001986,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/test_ui.py::TestSelectCommand::test_without_commands",
+      "lineno": 178,
+      "outcome": "passed",
+      "keywords": {
+        "tests/test_ui.py": 1,
+        "tests": 1,
+        "pytestmark": [],
+        "TestSelectCommand": 1,
+        "TestSelectCommand.": 1
+      },
+      "setup": {
+        "duration": 0.003218,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.007059,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.00401,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/test_ui.py::TestSelectCommand::test_without_confirmation",
+      "lineno": 92,
+      "outcome": "passed",
+      "keywords": {
+        "tests/test_ui.py": 1,
+        "tests": 1,
+        "pytestmark": [],
+        "TestSelectCommand": 1,
+        "TestSelectCommand.": 1
+      },
+      "setup": {
+        "duration": 0.002631,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.007735,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.00363,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/test_ui.py::TestSelectCommand::test_without_confirmation_with_side_effects",
+      "lineno": 124,
+      "outcome": "passed",
+      "keywords": {
+        "tests/test_ui.py": 1,
+        "tests": 1,
+        "pytestmark": [],
+        "TestSelectCommand": 1,
+        "TestSelectCommand.": 1
+      },
+      "setup": {
+        "duration": 0.004705,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.000773,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.004503,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/test_ui.py::TestSelectCommand::test_with_confirmation",
+      "lineno": 336,
+      "outcome": "passed",
+      "keywords": {
+        "tests/test_ui.py": 1,
+        "tests": 1,
+        "pytestmark": [],
+        "TestSelectCommand": 1,
+        "TestSelectCommand.": 1
+      },
+      "setup": {
+        "duration": 0.001088,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.008479,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.003165,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/test_ui.py::TestSelectCommand::test_with_confirmation_abort",
+      "lineno": 109,
+      "outcome": "passed",
+      "keywords": {
+        "tests/test_ui.py": 1,
+        "tests": 1,
+        "pytestmark": [],
+        "TestSelectCommand": 1,
+        "TestSelectCommand.": 1
+      },
+      "setup": {
+        "duration": 0.002049,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.000823,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.001155,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/test_ui.py::TestSelectCommand::test_with_confirmation_with_side_effct",
+      "lineno": 223,
+      "outcome": "passed",
+      "keywords": {
+        "tests/test_ui.py": 1,
+        "tests": 1,
+        "pytestmark": [],
+        "TestSelectCommand": 1,
+        "TestSelectCommand.": 1
+      },
+      "setup": {
+        "duration": 0.001327,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.006954,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.000552,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/test_ui.py::TestSelectCommand::test_with_confirmation_select_second",
+      "lineno": 30,
+      "outcome": "passed",
+      "keywords": {
+        "tests/test_ui.py": 1,
+        "tests": 1,
+        "pytestmark": [],
+        "TestSelectCommand": 1,
+        "TestSelectCommand.": 1
+      },
+      "setup": {
+        "duration": 0.001331,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.009629,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.002843,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/test_logs.py::test_color",
+      "lineno": 153,
+      "outcome": "passed",
+      "keywords": {
+        "tests/test_logs.py": 1,
+        "tests": 1,
+        "pytestmark": []
+      },
+      "setup": {
+        "duration": 0.002861,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.00069,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.003967,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/test_logs.py::test_debug[True-DEBUG: test\\n]",
+      "lineno": 31,
+      "outcome": "passed",
+      "keywords": {
+        "tests/test_logs.py": 1,
+        "tests": 1,
+        "pytestmark": []
+      },
+      "setup": {
+        "duration": 0.001709,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.009527,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.000729,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/test_logs.py::test_debug[False-empty]",
+      "lineno": 77,
+      "outcome": "passed",
+      "keywords": {
+        "tests/test_logs.py": 1,
+        "tests": 1,
+        "pytestmark": []
+      },
+      "setup": {
+        "duration": 0.001602,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.007509,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.001501,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/test_logs.py::test_warn",
+      "lineno": 199,
+      "outcome": "passed",
+      "keywords": {
+        "tests/test_logs.py": 1,
+        "tests": 1,
+        "pytestmark": []
+      },
+      "setup": {
+        "duration": 0.002027,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.002916,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.003443,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/test_logs.py::test_exception",
+      "lineno": 95,
+      "outcome": "passed",
+      "keywords": {
+        "tests/test_logs.py": 1,
+        "tests": 1,
+        "pytestmark": []
+      },
+      "setup": {
+        "duration": 0.003268,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.005118,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.003666,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/test_logs.py::test_failed",
+      "lineno": 215,
+      "outcome": "passed",
+      "keywords": {
+        "tests/test_logs.py": 1,
+        "tests": 1,
+        "pytestmark": []
+      },
+      "setup": {
+        "duration": 0.002897,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.009819,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.004953,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/test_logs.py::test_show_corrected_command",
+      "lineno": 152,
+      "outcome": "passed",
+      "keywords": {
+        "tests/test_logs.py": 1,
+        "tests": 1,
+        "pytestmark": []
+      },
+      "setup": {
+        "duration": 0.002732,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.006274,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.003326,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/test_logs.py::test_confirm_text",
+      "lineno": 262,
+      "outcome": "passed",
+      "keywords": {
+        "tests/test_logs.py": 1,
+        "tests": 1,
+        "pytestmark": []
+      },
+      "setup": {
+        "duration": 0.00354,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.01167,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.004592,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/test_logs.py::test_debug_time",
+      "lineno": 59,
+      "outcome": "passed",
+      "keywords": {
+        "tests/test_logs.py": 1,
+        "tests": 1,
+        "pytestmark": []
+      },
+      "setup": {
+        "duration": 0.002168,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.002325,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.003547,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/test_logs.py::test_rule_failed",
+      "lineno": 159,
+      "outcome": "passed",
+      "keywords": {
+        "tests/test_logs.py": 1,
+        "tests": 1,
+        "pytestmark": []
+      },
+      "setup": {
+        "duration": 0.004167,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.008926,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.001405,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/test_logs.py::test_color_disabled",
+      "lineno": 348,
+      "outcome": "passed",
+      "keywords": {
+        "tests/test_logs.py": 1,
+        "tests": 1,
+        "pytestmark": []
+      },
+      "setup": {
+        "duration": 0.002122,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.004119,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.002023,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/test_argument_parser.py::test_parse[thefuck-args0]",
+      "lineno": 228,
+      "outcome": "passed",
+      "keywords": {
+        "tests/test_argument_parser.py": 1,
+        "tests": 1,
+        "pytestmark": []
+      },
+      "setup": {
+        "duration": 0.00201,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.001566,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.003248,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/test_argument_parser.py::test_parse[thefuck -a-args1]",
+      "lineno": 266,
+      "outcome": "passed",
+      "keywords": {
+        "tests/test_argument_parser.py": 1,
+        "tests": 1,
+        "pytestmark": []
+      },
+      "setup": {
+        "duration": 0.001226,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.009004,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.003141,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/test_argument_parser.py::test_parse[thefuck --alias ...-args2]",
+      "lineno": 220,
+      "outcome": "passed",
+      "keywords": {
+        "tests/test_argument_parser.py": 1,
+        "tests": 1,
+        "pytestmark": []
+      },
+      "setup": {
+        "duration": 0.000862,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.009138,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.00017,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/test_argument_parser.py::test_parse[thefuck -a fix-args3]",
+      "lineno": 110,
+      "outcome": "passed",
+      "keywords": {
+        "tests/test_argument_parser.py": 1,
+        "tests": 1,
+        "pytestmark": []
+      },
+      "setup": {
+        "duration": 0.003427,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.002341,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.004575,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/test_argument_parser.py::test_parse[thefuck git branch ...-args4]",
+      "lineno": 241,
+      "outcome": "passed",
+      "keywords": {
+        "tests/test_argument_parser.py": 1,
+        "tests": 1,
+        "pytestmark": []
+      },
+      "setup": {
+        "duration": 0.001629,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.004954,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.003174,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/test_argument_parser.py::test_parse[thefuck git branch -a ...-args5]",
+      "lineno": 275,
+      "outcome": "passed",
+      "keywords": {
+        "tests/test_argument_parser.py": 1,
+        "tests": 1,
+        "pytestmark": []
+      },
+      "setup": {
+        "duration": 0.000292,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.004136,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.001302,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/test_argument_parser.py::test_parse[THEFUCK_ARGUMENT_PLACEHOLDER -v-args6]",
+      "lineno": 137,
+      "outcome": "passed",
+      "keywords": {
+        "tests/test_argument_parser.py": 1,
+        "tests": 1,
+        "pytestmark": []
+      },
+      "setup": {
+        "duration": 0.002343,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.007406,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.0018,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/test_argument_parser.py::test_parse[THEFUCK_ARGUMENT_PLACEHOLDER --help-args7]",
+      "lineno": 257,
+      "outcome": "passed",
+      "keywords": {
+        "tests/test_argument_parser.py": 1,
+        "tests": 1,
+        "pytestmark": []
+      },
+      "setup": {
+        "duration": 0.000772,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.00501,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.00386,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/test_argument_parser.py::test_parse[thefuck git branch -a ... -y -d --args8]",
+      "lineno": 11,
+      "outcome": "passed",
+      "keywords": {
+        "tests/test_argument_parser.py": 1,
+        "tests": 1,
+        "pytestmark": []
+      },
+      "setup": {
+        "duration": 0.003481,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.004801,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.002882,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/test_argument_parser.py::test_parse[thefuck git branch -a ... -r -d --args9]",
+      "lineno": 296,
+      "outcome": "passed",
+      "keywords": {
+        "tests/test_argument_parser.py": 1,
+        "tests": 1,
+        "pytestmark": []
+      },
+      "setup": {
+        "duration": 0.004003,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.010851,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.000748,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/test_argument_parser.py::test_parse[thefuck -l /tmp/log-args10]",
+      "lineno": 30,
+      "outcome": "passed",
+      "keywords": {
+        "tests/test_argument_parser.py": 1,
+        "tests": 1,
+        "pytestmark": []
+      },
+      "setup": {
+        "duration": 0.000155,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.005691,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.0038,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/rules/test_git_push.py::test_match[git push-master]",
+      "lineno": 39,
+      "outcome": "passed",
+      "keywords": {
+        "tests/rules/test_git_push.py": 1,
+        "tests": 1,
+        "pytestmark": []
+      },
+      "setup": {
+        "duration": 0.004885,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.022307,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.001205,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/rules/test_git_push.py::test_match[git push origin-master]",
+      "lineno": 51,
+      "outcome": "passed",
+      "keywords": {
+        "tests/rules/test_git_push.py": 1,
+        "tests": 1,
+        "pytestmark": []
+      },
+      "setup": {
+        "duration": 0.002509,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.043116,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.004154,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/rules/test_git_push.py::test_match_bitbucket",
+      "lineno": 193,
+      "outcome": "failed",
+      "keywords": {
+        "tests/rules/test_git_push.py": 1,
+        "tests": 1,
+        "pytestmark": []
+      },
+      "setup": {
+        "duration": 0.004417,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.049638,
+        "outcome": "failed",
+        "crash": {
+          "path": "D:/document/assignments/graduate/research/reportAgent/dataset/software/P5_thefuck/tests/rules/test_git_push.py",
+          "lineno": 39,
+          "message": "AssertionError: assert True\n +  where True = match(Command(script='git push origin', output='Total 0 (delta 0)...'))"
+        },
+        "traceback": [
+          "tests/rules/test_git_push.py:39: in test_match_bitbucket",
+          "    assert not match(Command('git push origin', output_bitbucket))",
+          "E   AssertionError: assert not True",
+          "E    +  where True = match(Command(script='git push origin', output='Total 0 (delta 0)...'))"
+        ],
+        "longrepr": "tests/rules/test_git_push.py:39: AssertionError: assert not True\n +  where True = match(Command(script='git push origin', output='Total 0 (delta 0)...'))"
+      },
+      "teardown": {
+        "duration": 0.001666,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/rules/test_git_push.py::test_not_match[git push master-None]",
+      "lineno": 98,
+      "outcome": "passed",
+      "keywords": {
+        "tests/rules/test_git_push.py": 1,
+        "tests": 1,
+        "pytestmark": []
+      },
+      "setup": {
+        "duration": 0.00101,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.012311,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.000327,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/rules/test_git_push.py::test_not_match[ls-master]",
+      "lineno": 52,
+      "outcome": "passed",
+      "keywords": {
+        "tests/rules/test_git_push.py": 1,
+        "tests": 1,
+        "pytestmark": []
+      },
+      "setup": {
+        "duration": 0.003462,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.058053,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.003798,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/rules/test_git_push.py::test_get_new_command[git push-master-git push --set-upstream origin master]",
+      "lineno": 169,
+      "outcome": "passed",
+      "keywords": {
+        "tests/rules/test_git_push.py": 1,
+        "tests": 1,
+        "pytestmark": []
+      },
+      "setup": {
+        "duration": 0.000713,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.063566,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.000414,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/rules/test_git_push.py::test_get_new_command[git push master-master-git push --set-upstream origin master]",
+      "lineno": 70,
+      "outcome": "passed",
+      "keywords": {
+        "tests/rules/test_git_push.py": 1,
+        "tests": 1,
+        "pytestmark": []
+      },
+      "setup": {
+        "duration": 0.000106,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.054431,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.001752,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/rules/test_git_push.py::test_get_new_command[git push --force-master-git push --set-upstream origin master --force]",
+      "lineno": 204,
+      "outcome": "passed",
+      "keywords": {
+        "tests/rules/test_git_push.py": 1,
+        "tests": 1,
+        "pytestmark": []
+      },
+      "setup": {
+        "duration": 0.003297,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.049075,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.003116,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/rules/test_git_push.py::test_get_new_command[git push origin-master-git push --set-upstream origin master]",
+      "lineno": 312,
+      "outcome": "passed",
+      "keywords": {
+        "tests/rules/test_git_push.py": 1,
+        "tests": 1,
+        "pytestmark": []
+      },
+      "setup": {
+        "duration": 0.004876,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.076204,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.001622,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/rules/test_git_push.py::test_get_new_command[git push --quiet origin-master-git push --set-upstream origin master --quiet]",
+      "lineno": 79,
+      "outcome": "passed",
+      "keywords": {
+        "tests/rules/test_git_push.py": 1,
+        "tests": 1,
+        "pytestmark": []
+      },
+      "setup": {
+        "duration": 0.000205,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.028624,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.000693,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/rules/test_git_push.py::test_get_new_command[git push-tests-git push --set-upstream origin test\\\\'s]",
+      "lineno": 8,
+      "outcome": "passed",
+      "keywords": {
+        "tests/rules/test_git_push.py": 1,
+        "tests": 1,
+        "pytestmark": []
+      },
+      "setup": {
+        "duration": 0.003244,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.037863,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.001255,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/rules/test_git_checkout.py::test_match[git checkout unknown]",
+      "lineno": 70,
+      "outcome": "passed",
+      "keywords": {
+        "tests/rules/test_git_checkout.py": 1,
+        "tests": 1,
+        "pytestmark": []
+      },
+      "setup": {
+        "duration": 0.003456,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.012458,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.003394,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/rules/test_git_checkout.py::test_match[git commit unknown]",
+      "lineno": 102,
+      "outcome": "passed",
+      "keywords": {
+        "tests/rules/test_git_checkout.py": 1,
+        "tests": 1,
+        "pytestmark": []
+      },
+      "setup": {
+        "duration": 0.000791,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.042529,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.001065,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/rules/test_git_checkout.py::test_not_match[git submodule update unknown]",
+      "lineno": 99,
+      "outcome": "passed",
+      "keywords": {
+        "tests/rules/test_git_checkout.py": 1,
+        "tests": 1,
+        "pytestmark": []
+      },
+      "setup": {
+        "duration": 0.004279,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.025108,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.004638,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/rules/test_git_checkout.py::test_not_match[git checkout known]",
+      "lineno": 241,
+      "outcome": "passed",
+      "keywords": {
+        "tests/rules/test_git_checkout.py": 1,
+        "tests": 1,
+        "pytestmark": []
+      },
+      "setup": {
+        "duration": 0.00469,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.008537,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.004572,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/rules/test_git_checkout.py::test_not_match[git commit known]",
+      "lineno": 286,
+      "outcome": "passed",
+      "keywords": {
+        "tests/rules/test_git_checkout.py": 1,
+        "tests": 1,
+        "pytestmark": []
+      },
+      "setup": {
+        "duration": 0.001243,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.064465,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.004838,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/rules/test_git_checkout.py::test_get_branches[empty-[]]",
+      "lineno": 102,
+      "outcome": "passed",
+      "keywords": {
+        "tests/rules/test_git_checkout.py": 1,
+        "tests": 1,
+        "pytestmark": []
+      },
+      "setup": {
+        "duration": 0.000783,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.06565,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.000275,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/rules/test_git_checkout.py::test_get_branches[* master-[master]]",
+      "lineno": 83,
+      "outcome": "passed",
+      "keywords": {
+        "tests/rules/test_git_checkout.py": 1,
+        "tests": 1,
+        "pytestmark": []
+      },
+      "setup": {
+        "duration": 0.00294,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.03335,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.000221,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/rules/test_git_checkout.py::test_get_branches[remotes/origin/master-[master]]",
+      "lineno": 151,
+      "outcome": "passed",
+      "keywords": {
+        "tests/rules/test_git_checkout.py": 1,
+        "tests": 1,
+        "pytestmark": []
+      },
+      "setup": {
+        "duration": 0.003397,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.076597,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.002632,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/rules/test_git_checkout.py::test_get_branches[remotes/origin/test/1-[test/1]]",
+      "lineno": 174,
+      "outcome": "passed",
+      "keywords": {
+        "tests/rules/test_git_checkout.py": 1,
+        "tests": 1,
+        "pytestmark": []
+      },
+      "setup": {
+        "duration": 0.000613,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.041895,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.003764,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/rules/test_git_checkout.py::test_get_branches[remotes/origin/HEAD -> origin/master-[]]",
+      "lineno": 79,
+      "outcome": "passed",
+      "keywords": {
+        "tests/rules/test_git_checkout.py": 1,
+        "tests": 1,
+        "pytestmark": []
+      },
+      "setup": {
+        "duration": 0.00021,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.060615,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.004054,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/rules/test_git_checkout.py::test_get_new_command[empty-git checkout unknown-git checkout -b unknown]",
+      "lineno": 9,
+      "outcome": "passed",
+      "keywords": {
+        "tests/rules/test_git_checkout.py": 1,
+        "tests": 1,
+        "pytestmark": []
+      },
+      "setup": {
+        "duration": 0.004672,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.031575,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.001776,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/rules/test_git_checkout.py::test_get_new_command[keyword-close-match-git checkout -b unknown]",
+      "lineno": 9,
+      "outcome": "passed",
+      "keywords": {
+        "tests/rules/test_git_checkout.py": 1,
+        "tests": 1,
+        "pytestmark": []
+      },
+      "setup": {
+        "duration": 0.00106,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.02089,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.001725,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/rules/test_git_add.py::test_match[git add]",
+      "lineno": 196,
+      "outcome": "passed",
+      "keywords": {
+        "tests/rules/test_git_add.py": 1,
+        "tests": 1,
+        "pytestmark": []
+      },
+      "setup": {
+        "duration": 0.000896,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.010305,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.002415,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/rules/test_git_add.py::test_not_match[git status]",
+      "lineno": 284,
+      "outcome": "passed",
+      "keywords": {
+        "tests/rules/test_git_add.py": 1,
+        "tests": 1,
+        "pytestmark": []
+      },
+      "setup": {
+        "duration": 0.002832,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.046415,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.000747,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/rules/test_git_add.py::test_get_new_command[git add-git add --all]",
+      "lineno": 120,
+      "outcome": "passed",
+      "keywords": {
+        "tests/rules/test_git_add.py": 1,
+        "tests": 1,
+        "pytestmark": []
+      },
+      "setup": {
+        "duration": 0.000819,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.006846,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.004507,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/rules/test_git_add_force.py::test_match",
+      "lineno": 229,
+      "outcome": "passed",
+      "keywords": {
+        "tests/rules/test_git_add_force.py": 1,
+        "tests": 1,
+        "pytestmark": []
+      },
+      "setup": {
+        "duration": 0.00345,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.015226,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.002822,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/rules/test_git_add_force.py::test_not_match",
+      "lineno": 152,
+      "outcome": "passed",
+      "keywords": {
+        "tests/rules/test_git_add_force.py": 1,
+        "tests": 1,
+        "pytestmark": []
+      },
+      "setup": {
+        "duration": 0.001353,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.075268,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.003542,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/rules/test_git_add_force.py::test_get_new_command",
+      "lineno": 209,
+      "outcome": "passed",
+      "keywords": {
+        "tests/rules/test_git_add_force.py": 1,
+        "tests": 1,
+        "pytestmark": []
+      },
+      "setup": {
+        "duration": 0.001906,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.043815,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.002065,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/rules/test_git_bisect_usage.py::test_match",
+      "lineno": 103,
+      "outcome": "passed",
+      "keywords": {
+        "tests/rules/test_git_bisect_usage.py": 1,
+        "tests": 1,
+        "pytestmark": []
+      },
+      "setup": {
+        "duration": 0.000594,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.020177,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.004615,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/rules/test_git_bisect_usage.py::test_not_match",
+      "lineno": 271,
+      "outcome": "passed",
+      "keywords": {
+        "tests/rules/test_git_bisect_usage.py": 1,
+        "tests": 1,
+        "pytestmark": []
+      },
+      "setup": {
+        "duration": 0.004035,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.017739,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.001005,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/rules/test_git_bisect_usage.py::test_get_new_command",
+      "lineno": 117,
+      "outcome": "passed",
+      "keywords": {
+        "tests/rules/test_git_bisect_usage.py": 1,
+        "tests": 1,
+        "pytestmark": []
+      },
+      "setup": {
+        "duration": 0.002975,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.05467,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.004004,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/rules/test_git_branch_0flag.py::test_match",
+      "lineno": 317,
+      "outcome": "passed",
+      "keywords": {
+        "tests/rules/test_git_branch_0flag.py": 1,
+        "tests": 1,
+        "pytestmark": []
+      },
+      "setup": {
+        "duration": 0.004781,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.035919,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.003624,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/rules/test_git_branch_0flag.py::test_not_match",
+      "lineno": 32,
+      "outcome": "passed",
+      "keywords": {
+        "tests/rules/test_git_branch_0flag.py": 1,
+        "tests": 1,
+        "pytestmark": []
+      },
+      "setup": {
+        "duration": 0.001365,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.01408,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.000749,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/rules/test_git_branch_0flag.py::test_get_new_command",
+      "lineno": 240,
+      "outcome": "passed",
+      "keywords": {
+        "tests/rules/test_git_branch_0flag.py": 1,
+        "tests": 1,
+        "pytestmark": []
+      },
+      "setup": {
+        "duration": 0.004049,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.044087,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.003737,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/rules/test_git_branch_delete.py::test_match",
+      "lineno": 177,
+      "outcome": "passed",
+      "keywords": {
+        "tests/rules/test_git_branch_delete.py": 1,
+        "tests": 1,
+        "pytestmark": []
+      },
+      "setup": {
+        "duration": 0.002192,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.052781,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.001464,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/rules/test_git_branch_delete.py::test_not_match",
+      "lineno": 312,
+      "outcome": "passed",
+      "keywords": {
+        "tests/rules/test_git_branch_delete.py": 1,
+        "tests": 1,
+        "pytestmark": []
+      },
+      "setup": {
+        "duration": 0.003352,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.055341,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.002835,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/rules/test_git_branch_delete.py::test_get_new_command",
+      "lineno": 331,
+      "outcome": "passed",
+      "keywords": {
+        "tests/rules/test_git_branch_delete.py": 1,
+        "tests": 1,
+        "pytestmark": []
+      },
+      "setup": {
+        "duration": 0.002985,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.064299,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.00139,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/rules/test_git_branch_exists.py::test_match",
+      "lineno": 305,
+      "outcome": "passed",
+      "keywords": {
+        "tests/rules/test_git_branch_exists.py": 1,
+        "tests": 1,
+        "pytestmark": []
+      },
+      "setup": {
+        "duration": 0.001618,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.033016,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.001529,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/rules/test_git_branch_exists.py::test_not_match",
+      "lineno": 72,
+      "outcome": "passed",
+      "keywords": {
+        "tests/rules/test_git_branch_exists.py": 1,
+        "tests": 1,
+        "pytestmark": []
+      },
+      "setup": {
+        "duration": 0.003107,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.058367,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.002309,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/rules/test_git_branch_exists.py::test_get_new_command",
+      "lineno": 239,
+      "outcome": "passed",
+      "keywords": {
+        "tests/rules/test_git_branch_exists.py": 1,
+        "tests": 1,
+        "pytestmark": []
+      },
+      "setup": {
+        "duration": 0.000615,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.041404,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.002425,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/rules/test_git_branch_list.py::test_match",
+      "lineno": 206,
+      "outcome": "passed",
+      "keywords": {
+        "tests/rules/test_git_branch_list.py": 1,
+        "tests": 1,
+        "pytestmark": []
+      },
+      "setup": {
+        "duration": 0.001816,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.049086,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.002585,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/rules/test_git_branch_list.py::test_not_match",
+      "lineno": 158,
+      "outcome": "passed",
+      "keywords": {
+        "tests/rules/test_git_branch_list.py": 1,
+        "tests": 1,
+        "pytestmark": []
+      },
+      "setup": {
+        "duration": 0.000477,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.073474,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.004736,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/rules/test_git_branch_list.py::test_get_new_command",
+      "lineno": 86,
+      "outcome": "passed",
+      "keywords": {
+        "tests/rules/test_git_branch_list.py": 1,
+        "tests": 1,
+        "pytestmark": []
+      },
+      "setup": {
+        "duration": 0.00408,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.064586,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.004043,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/rules/test_git_clone_git_clone.py::test_match",
+      "lineno": 83,
+      "outcome": "passed",
+      "keywords": {
+        "tests/rules/test_git_clone_git_clone.py": 1,
+        "tests": 1,
+        "pytestmark": []
+      },
+      "setup": {
+        "duration": 0.000747,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.020649,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.003245,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/rules/test_git_clone_git_clone.py::test_not_match",
+      "lineno": 217,
+      "outcome": "passed",
+      "keywords": {
+        "tests/rules/test_git_clone_git_clone.py": 1,
+        "tests": 1,
+        "pytestmark": []
+      },
+      "setup": {
+        "duration": 0.00017,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.012648,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.00474,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/rules/test_git_clone_git_clone.py::test_get_new_command",
+      "lineno": 322,
+      "outcome": "passed",
+      "keywords": {
+        "tests/rules/test_git_clone_git_clone.py": 1,
+        "tests": 1,
+        "pytestmark": []
+      },
+      "setup": {
+        "duration": 0.001381,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.073252,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.004162,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/rules/test_git_clone_missing.py::test_match",
+      "lineno": 170,
+      "outcome": "passed",
+      "keywords": {
+        "tests/rules/test_git_clone_missing.py": 1,
+        "tests": 1,
+        "pytestmark": []
+      },
+      "setup": {
+        "duration": 0.004223,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.027394,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.000164,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/rules/test_git_clone_missing.py::test_not_match",
+      "lineno": 263,
+      "outcome": "passed",
+      "keywords": {
+        "tests/rules/test_git_clone_missing.py": 1,
+        "tests": 1,
+        "pytestmark": []
+      },
+      "setup": {
+        "duration": 0.003216,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.021857,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.000223,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/rules/test_git_clone_missing.py::test_get_new_command",
+      "lineno": 142,
+      "outcome": "passed",
+      "keywords": {
+        "tests/rules/test_git_clone_missing.py": 1,
+        "tests": 1,
+        "pytestmark": []
+      },
+      "setup": {
+        "duration": 0.000589,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.053542,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.002274,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/rules/test_git_commit_add.py::test_match",
+      "lineno": 43,
+      "outcome": "passed",
+      "keywords": {
+        "tests/rules/test_git_commit_add.py": 1,
+        "tests": 1,
+        "pytestmark": []
+      },
+      "setup": {
+        "duration": 0.00198,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.010248,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.000864,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/rules/test_git_commit_add.py::test_not_match",
+      "lineno": 140,
+      "outcome": "passed",
+      "keywords": {
+        "tests/rules/test_git_commit_add.py": 1,
+        "tests": 1,
+        "pytestmark": []
+      },
+      "setup": {
+        "duration": 0.00333,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.040217,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.003205,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/rules/test_git_commit_add.py::test_get_new_command",
+      "lineno": 264,
+      "outcome": "passed",
+      "keywords": {
+        "tests/rules/test_git_commit_add.py": 1,
+        "tests": 1,
+        "pytestmark": []
+      },
+      "setup": {
+        "duration": 0.004278,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.044265,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.002113,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/rules/test_git_commit_reset.py::test_match",
+      "lineno": 135,
+      "outcome": "passed",
+      "keywords": {
+        "tests/rules/test_git_commit_reset.py": 1,
+        "tests": 1,
+        "pytestmark": []
+      },
+      "setup": {
+        "duration": 0.003458,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.015811,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.00185,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/rules/test_git_commit_reset.py::test_not_match",
+      "lineno": 181,
+      "outcome": "passed",
+      "keywords": {
+        "tests/rules/test_git_commit_reset.py": 1,
+        "tests": 1,
+        "pytestmark": []
+      },
+      "setup": {
+        "duration": 0.000168,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.034264,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.001785,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/rules/test_git_commit_reset.py::test_get_new_command",
+      "lineno": 33,
+      "outcome": "passed",
+      "keywords": {
+        "tests/rules/test_git_commit_reset.py": 1,
+        "tests": 1,
+        "pytestmark": []
+      },
+      "setup": {
+        "duration": 0.002442,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.076974,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.004132,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/rules/test_git_diff_staged.py::test_match",
+      "lineno": 13,
+      "outcome": "passed",
+      "keywords": {
+        "tests/rules/test_git_diff_staged.py": 1,
+        "tests": 1,
+        "pytestmark": []
+      },
+      "setup": {
+        "duration": 0.003081,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.032597,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.000472,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/rules/test_git_diff_staged.py::test_not_match",
+      "lineno": 50,
+      "outcome": "passed",
+      "keywords": {
+        "tests/rules/test_git_diff_staged.py": 1,
+        "tests": 1,
+        "pytestmark": []
+      },
+      "setup": {
+        "duration": 0.002072,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.012803,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.001685,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/rules/test_git_diff_staged.py::test_get_new_command",
+      "lineno": 238,
+      "outcome": "passed",
+      "keywords": {
+        "tests/rules/test_git_diff_staged.py": 1,
+        "tests": 1,
+        "pytestmark": []
+      },
+      "setup": {
+        "duration": 0.003279,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.046835,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.001276,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/rules/test_git_fix_stash.py::test_match",
+      "lineno": 174,
+      "outcome": "passed",
+      "keywords": {
+        "tests/rules/test_git_fix_stash.py": 1,
+        "tests": 1,
+        "pytestmark": []
+      },
+      "setup": {
+        "duration": 0.00022,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.025112,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 0.000696,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/rules/test_git_checkout.py::test_get_new_command[keyword-close-match-git checkout -b unknown]",
+      "lineno": 9,
+      "outcome": "failed",
+      "keywords": {
+        "tests/rules/test_git_checkout.py": 1,
+        "tests": 1,
+        "pytestmark": []
+      },
+      "setup": {
+        "duration": 0.002123,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.005588,
+        "outcome": "failed",
+        "crash": {
+          "path": "D:/document/assignments/graduate/research/reportAgent/dataset/software/P5_thefuck/tests/rules/test_git_checkout.py",
+          "lineno": 65,
+          "message": "AssertionError: assert ['git checkout test-random-branch-123', 'git checkout -b tst-rdm-brnch-123'] == ['git checkout -b tst-rdm-brnch-123']\n  Left contains one more item: 'git checkout -b tst-rdm-brnch-123'\n  Full diff:\n  - ['git checkout -b tst-rdm-brnch-123']\n  + ['git checkout test-random-branch-123',\n  +  'git checkout -b tst-rdm-brnch-123']"
+        },
+        "traceback": [
+          "tests/rules/test_git_checkout.py:65: in test_get_new_command",
+          "    assert get_new_command(command) == new_command",
+          "E   AssertionError: assert ['git checkout test-random-branch-123', 'git checkout -b tst-rdm-brnch-123'] == ['git checkout -b tst-rdm-brnch-123']",
+          "E     Left contains one more item: 'git checkout -b tst-rdm-brnch-123'",
+          "E     Full diff:",
+          "E     - ['git checkout -b tst-rdm-brnch-123']",
+          "E     + ['git checkout test-random-branch-123',",
+          "E     +  'git checkout -b tst-rdm-brnch-123']"
+        ],
+        "longrepr": "tests/rules/test_git_checkout.py::test_get_new_command[keyword-close-match-git checkout -b unknown]\n  assert ['git checkout test-random-branch-123', 'git checkout -b tst-rdm-brnch-123'] == ['git checkout -b tst-rdm-brnch-123']"
+      },
+      "teardown": {
+        "duration": 0.002243,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/test_utils.py::test_get_all_executables_pathsep[C:\\\\foo;C:\\\\bar;C:\\\\baz;C:\\\\foo\\\\bar-;]",
+      "lineno": 340,
+      "outcome": "failed",
+      "keywords": {
+        "tests/test_utils.py": 1,
+        "tests": 1,
+        "pytestmark": []
+      },
+      "setup": {
+        "duration": 0.000312,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.03615,
+        "outcome": "failed",
+        "crash": {
+          "path": "D:/document/assignments/graduate/research/reportAgent/dataset/software/P5_thefuck/tests/test_utils.py",
+          "lineno": 93,
+          "message": "AssertionError: expected call not found.\nExpected: call('C:\\\\baz')\n  Actual: not found.\n\npytest introspection follows:\n\nArgs:\nassert (['call('C:\\\\\\\\bar')', 'call('C:\\\\\\\\baz')', ...] == ['call('C:\\\\\\\\foo')', 'call('C:\\\\\\\\bar')', ...])\n  Left contains one more item: call('C:\\\\foo\\\\bar')\n  Full diff:\n  - [call('C:\\\\foo'),\n  -  call('C:\\\\bar'),\n  -  call('C:\\\\baz'),\n  -  call('C:\\\\foo\\\\bar')]\n  + [call('C:\\\\bar'),\n  +  call('C:\\\\baz'),\n  +  call('C:\\\\foo\\\\bar')]"
+        },
+        "traceback": [
+          "tests/test_utils.py:93: in test_get_all_executables_pathsep",
+          "    Path_mock.assert_has_calls([call(p) for p in path.split(pathsep)], True)",
+          "E   AssertionError: expected call not found.",
+          "E   Expected: call('C:\\\\baz')",
+          "E     Actual: not found."
+        ],
+        "longrepr": "tests/test_utils.py::test_get_all_executables_pathsep[C:\\\\foo;C:\\\\bar;C:\\\\baz;C:\\\\foo\\\\bar-;]\n  AssertionError: expected call not found.\n  Expected: call('C:\\\\baz')\n  Actual: not found."
+      },
+      "teardown": {
+        "duration": 0.004092,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/test_utils.py::TestGetValidHistoryWithoutCurrent::test_get_valid_history_without_current[le cat-result0]",
+      "lineno": 130,
+      "outcome": "failed",
+      "keywords": {
+        "tests/test_utils.py": 1,
+        "tests": 1,
+        "pytestmark": [],
+        "TestGetValidHistoryWithoutCurrent": 1,
+        "TestGetValidHistoryWithoutCurrent.": 1
+      },
+      "setup": {
+        "duration": 0.003237,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.008223,
+        "outcome": "failed",
+        "crash": {
+          "path": "D:/document/assignments/graduate/research/reportAgent/dataset/software/P5_thefuck/tests/test_utils.py",
+          "lineno": 276,
+          "message": "AssertionError: assert ['diff x', 'cafe o'] == ['ls cat', 'diff x', 'cafe o']\n  Right contains one more item: 'ls cat'\n  Full diff:\n  - ['ls cat', 'diff x', 'cafe o']\n  + ['diff x', 'cafe o']"
+        },
+        "traceback": [
+          "tests/test_utils.py:276: in test_get_valid_history_without_current",
+          "    assert get_valid_history_without_current(command) == result",
+          "E   AssertionError: assert ['diff x', 'cafe o'] == ['ls cat', 'diff x', 'cafe o']",
+          "E     Right contains one more item: 'ls cat'",
+          "E     Full diff:",
+          "E     - ['ls cat', 'diff x', 'cafe o']",
+          "E     + ['diff x', 'cafe o']"
+        ],
+        "longrepr": "tests/test_utils.py::TestGetValidHistoryWithoutCurrent::test_get_valid_history_without_current[le cat-result0]\n  assert ['diff x', 'cafe o'] == ['ls cat', 'diff x', 'cafe o']"
+      },
+      "teardown": {
+        "duration": 0.001631,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/test_conf.py::TestSettingsFromEnv::test_from_env",
+      "lineno": 130,
+      "outcome": "failed",
+      "keywords": {
+        "tests/test_conf.py": 1,
+        "tests": 1,
+        "pytestmark": [],
+        "TestSettingsFromEnv": 1,
+        "TestSettingsFromEnv.": 1
+      },
+      "setup": {
+        "duration": 0.004206,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.036847,
+        "outcome": "failed",
+        "crash": {
+          "path": "D:/document/assignments/graduate/research/reportAgent/dataset/software/P5_thefuck/tests/test_conf.py",
+          "lineno": 61,
+          "message": "AssertionError: assert ['bash', 'lisp', 'vim'] == ['bash', 'lisp']\n  Left contains one more item: 'vim'\n  Full diff:\n  - ['bash', 'lisp']\n  + ['bash', 'lisp', 'vim']"
+        },
+        "traceback": [
+          "tests/test_conf.py:61: in test_from_env",
+          "    assert settings.exclude_rules == ['git', 'vim']",
+          "E   AssertionError: assert ['bash', 'lisp', 'vim'] == ['bash', 'lisp']",
+          "E     Left contains one more item: 'vim'",
+          "E     Full diff:",
+          "E     - ['bash', 'lisp']",
+          "E     + ['bash', 'lisp', 'vim']"
+        ],
+        "longrepr": "tests/test_conf.py::TestSettingsFromEnv::test_from_env\n  assert ['bash', 'lisp', 'vim'] == ['bash', 'lisp']"
+      },
+      "teardown": {
+        "duration": 0.001101,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/rules/test_git_push_different_branch_names.py::test_get_new_command",
+      "lineno": 112,
+      "outcome": "failed",
+      "keywords": {
+        "tests/rules/test_git_push_different_branch_names.py": 1,
+        "tests": 1,
+        "pytestmark": []
+      },
+      "setup": {
+        "duration": 0.001407,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.043363,
+        "outcome": "failed",
+        "crash": {
+          "path": "D:/document/assignments/graduate/research/reportAgent/dataset/software/P5_thefuck/tests/rules/test_git_push_different_branch_names.py",
+          "lineno": 42,
+          "message": "AssertionError: assert 'git push -u origin feature-branch' == 'git push --set-upstream origin feature-branch'\n  - git push --set-upstream origin feature-branch\n  ?        --------------  -\n  + git push -u origin feature-branch\n  ?             +"
+        },
+        "traceback": [
+          "tests/rules/test_git_push_different_branch_names.py:42: in test_get_new_command",
+          "    assert get_new_command(Command(script, output)) == new_command",
+          "E   AssertionError: assert 'git push -u origin feature-branch' == 'git push --set-upstream origin feature-branch'",
+          "E     - git push --set-upstream origin feature-branch",
+          "E     ?        --------------  -",
+          "E     + git push -u origin feature-branch",
+          "E     ?             +"
+        ],
+        "longrepr": "tests/rules/test_git_push_different_branch_names.py::test_get_new_command\n  assert 'git push -u origin feature-branch' == 'git push --set-upstream origin feature-branch'"
+      },
+      "teardown": {
+        "duration": 0.003089,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/rules/test_brew_unknown_command.py::test_match",
+      "lineno": 38,
+      "outcome": "failed",
+      "keywords": {
+        "tests/rules/test_brew_unknown_command.py": 1,
+        "tests": 1,
+        "pytestmark": []
+      },
+      "setup": {
+        "duration": 0.00337,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.045815,
+        "outcome": "failed",
+        "crash": {
+          "path": "D:/document/assignments/graduate/research/reportAgent/dataset/software/P5_thefuck/tests/rules/test_brew_unknown_command.py",
+          "lineno": 18,
+          "message": "AssertionError: assert False\n +  where False = match(Command(script='brew install', output=''))"
+        },
+        "traceback": [
+          "tests/rules/test_brew_unknown_command.py:20: in test_match",
+          "    assert not match(Command('brew ' + command, ''))",
+          "E   AssertionError: assert not False",
+          "E    +  where False = match(Command(script='brew install', output=''))"
+        ],
+        "longrepr": "tests/rules/test_brew_unknown_command.py:20: AssertionError: assert not False\n +  where False = match(Command(script='brew install', output=''))"
+      },
+      "teardown": {
+        "duration": 0.000568,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/rules/test_pip_unknown_command.py::test_get_new_command[pip un+install thefuck-un+install-uninstall-pip uninstall thefuck]",
+      "lineno": 62,
+      "outcome": "failed",
+      "keywords": {
+        "tests/rules/test_pip_unknown_command.py": 1,
+        "tests": 1,
+        "pytestmark": []
+      },
+      "setup": {
+        "duration": 0.003345,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.052449,
+        "outcome": "failed",
+        "crash": {
+          "path": "D:/document/assignments/graduate/research/reportAgent/dataset/software/P5_thefuck/tests/rules/test_pip_unknown_command.py",
+          "lineno": 36,
+          "message": "AssertionError: assert 'pip uninstall thefuck' != 'pip uninstall thefuck'\n  String is equal but type differs:\n  str != list"
+        },
+        "traceback": [
+          "tests/rules/test_pip_unknown_command.py:36: in test_get_new_command",
+          "    assert get_new_command(Command(script, pip_unknown_cmd)) == new_cmd",
+          "E   AssertionError: assert 'pip uninstall thefuck' != 'pip uninstall thefuck'",
+          "E     String is equal but type differs:",
+          "E     str != list"
+        ],
+        "longrepr": "tests/rules/test_pip_unknown_command.py::test_get_new_command[pip un+install thefuck-un+install-uninstall-pip uninstall thefuck]\n  assert 'pip uninstall thefuck' != 'pip uninstall thefuck'"
+      },
+      "teardown": {
+        "duration": 0.000432,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/rules/test_git_diff_no_index.py::test_match",
+      "lineno": 106,
+      "outcome": "failed",
+      "keywords": {
+        "tests/rules/test_git_diff_no_index.py": 1,
+        "tests": 1,
+        "pytestmark": []
+      },
+      "setup": {
+        "duration": 0.004269,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.07769,
+        "outcome": "failed",
+        "crash": {
+          "path": "D:/document/assignments/graduate/research/reportAgent/dataset/software/P5_thefuck/tests/rules/test_git_diff_no_index.py",
+          "lineno": 14,
+          "message": "AssertionError: Regex pattern did not match.\n Regex: 'fatal: not a git repository'\n Input: 'usage: git diff [<options>] [<commit>] [--] [<path>...]'"
+        },
+        "traceback": [
+          "tests/rules/test_git_diff_no_index.py:14: in test_match",
+          "    assert match(Command('git diff file1 file2', output))",
+          "E   AssertionError: Regex pattern did not match.",
+          "E    Regex: 'fatal: not a git repository'",
+          "E    Input: 'usage: git diff [<options>] [<commit>] [--] [<path>...]'"
+        ],
+        "longrepr": "tests/rules/test_git_diff_no_index.py:14: AssertionError: Regex pattern did not match.\n Regex: 'fatal: not a git repository'"
+      },
+      "teardown": {
+        "duration": 0.003986,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/test_readme.py::test_readme_has_examples",
+      "lineno": 262,
+      "outcome": "skipped",
+      "keywords": {
+        "tests/test_readme.py": 1,
+        "tests": 1,
+        "pytestmark": [
+          {
+            "name": "skip",
+            "args": [],
+            "kwargs": {}
+          }
+        ]
+      },
+      "setup": {
+        "duration": 0.0,
+        "outcome": "skipped"
+      },
+      "call": {
+        "duration": 0.0,
+        "outcome": "skipped"
+      },
+      "teardown": {
+        "duration": 1e-06,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/entrypoints/test_fix_command.py::test_with_functional_flow",
+      "lineno": 291,
+      "outcome": "skipped",
+      "keywords": {
+        "tests/entrypoints/test_fix_command.py": 1,
+        "tests": 1,
+        "pytestmark": [
+          {
+            "name": "skip",
+            "args": [],
+            "kwargs": {}
+          }
+        ]
+      },
+      "setup": {
+        "duration": 0.0,
+        "outcome": "skipped"
+      },
+      "call": {
+        "duration": 0.0,
+        "outcome": "skipped"
+      },
+      "teardown": {
+        "duration": 1e-06,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "tests/rules/test_no_such_file.py::test_match_with_unicode_filename",
+      "lineno": 305,
+      "outcome": "xfailed",
+      "keywords": {
+        "tests/rules/test_no_such_file.py": 1,
+        "tests": 1,
+        "pytestmark": []
+      },
+      "setup": {
+        "duration": 0.003744,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.016626,
+        "outcome": "xfailed",
+        "crash": {
+          "path": "D:/document/assignments/graduate/research/reportAgent/dataset/software/P5_thefuck/tests/rules/test_no_such_file.py",
+          "lineno": 22,
+          "message": "UnicodeDecodeError: 'ascii' codec can't decode byte 0xc3 in position 5: ordinal not in range(128)"
+        },
+        "traceback": [
+          "tests/rules/test_no_such_file.py:22: in test_match_with_unicode_filename",
+          "    assert match(Command(u'nano file-\\xe9.txt', output))",
+          "E   UnicodeDecodeError: 'ascii' codec can't decode byte 0xc3 in position 5: ordinal not in range(128)"
+        ],
+        "longrepr": "tests/rules/test_no_such_file.py:22: UnicodeDecodeError"
+      },
+      "teardown": {
+        "duration": 0.004886,
+        "outcome": "passed"
+      }
+    }
+  ]
+}

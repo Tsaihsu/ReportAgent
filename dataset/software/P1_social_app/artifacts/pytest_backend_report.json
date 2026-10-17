@@ -1,0 +1,510 @@
+{
+  "report": {
+    "environment": {
+      "Python": "3.11.7",
+      "Platform": "Linux-6.5.0-28-generic-x86_64-with-glibc2.38",
+      "Packages": {
+        "pytest": "8.3.3",
+        "pluggy": "1.5.0",
+        "flask": "3.0.3",
+        "sqlalchemy": "2.0.35"
+      },
+      "Plugins": {
+        "json-report": "1.5.0",
+        "cov": "5.0.0",
+        "mock": "3.14.0"
+      }
+    },
+    "summary": {
+      "passed": 46,
+      "failed": 6,
+      "skipped": 2,
+      "error": 0,
+      "xfailed": 1,
+      "xpassed": 0,
+      "total": 55,
+      "duration": 34.827
+    },
+    "collectors": [
+      {
+        "nodeid": "backend/tests/test_app.py",
+        "outcome": "passed"
+      },
+      {
+        "nodeid": "backend/tests/test_models.py",
+        "outcome": "passed"
+      },
+      {
+        "nodeid": "backend/tests/test_posts.py",
+        "outcome": "passed"
+      },
+      {
+        "nodeid": "backend/tests/test_likes_comments.py",
+        "outcome": "failed"
+      },
+      {
+        "nodeid": "backend/tests/test_notifications.py",
+        "outcome": "passed"
+      },
+      {
+        "nodeid": "backend/tests/test_populate_db.py",
+        "outcome": "passed"
+      },
+      {
+        "nodeid": "backend/tests/contract/test_api_contract.py",
+        "outcome": "passed"
+      },
+      {
+        "nodeid": "backend/tests/contract/test_api_documentation.py",
+        "outcome": "failed"
+      },
+      {
+        "nodeid": "backend/tests/integration/test_database_integration.py",
+        "outcome": "failed"
+      }
+    ],
+    "tests": [
+      {
+        "nodeid": "backend/tests/test_app.py::test_app_creation",
+        "outcome": "passed",
+        "setup": {"duration": 0.000342},
+        "call": {"duration": 0.003127},
+        "teardown": {"duration": 0.000196}
+      },
+      {
+        "nodeid": "backend/tests/test_app.py::test_home_endpoint",
+        "outcome": "passed",
+        "setup": {"duration": 0.000298},
+        "call": {"duration": 0.012834},
+        "teardown": {"duration": 0.000203}
+      },
+      {
+        "nodeid": "backend/tests/test_app.py::test_health_check",
+        "outcome": "passed",
+        "setup": {"duration": 0.000275},
+        "call": {"duration": 0.008921},
+        "teardown": {"duration": 0.000188}
+      },
+      {
+        "nodeid": "backend/tests/test_app.py::test_cors_headers",
+        "outcome": "passed",
+        "setup": {"duration": 0.000301},
+        "call": {"duration": 0.015432},
+        "teardown": {"duration": 0.000221}
+      },
+      {
+        "nodeid": "backend/tests/test_app.py::test_json_content_type",
+        "outcome": "passed",
+        "setup": {"duration": 0.000267},
+        "call": {"duration": 0.009345},
+        "teardown": {"duration": 0.000199}
+      },
+      {
+        "nodeid": "backend/tests/test_models.py::test_user_model_creation",
+        "outcome": "passed",
+        "setup": {"duration": 0.000412},
+        "call": {"duration": 0.018723},
+        "teardown": {"duration": 0.000234}
+      },
+      {
+        "nodeid": "backend/tests/test_models.py::test_user_password_hashing",
+        "outcome": "passed",
+        "setup": {"duration": 0.000387},
+        "call": {"duration": 0.025461},
+        "teardown": {"duration": 0.000219}
+      },
+      {
+        "nodeid": "backend/tests/test_models.py::test_user_unique_email_constraint",
+        "outcome": "passed",
+        "setup": {"duration": 0.000401},
+        "call": {"duration": 0.031287},
+        "teardown": {"duration": 0.000241}
+      },
+      {
+        "nodeid": "backend/tests/test_models.py::test_post_model_creation",
+        "outcome": "passed",
+        "setup": {"duration": 0.000378},
+        "call": {"duration": 0.016543},
+        "teardown": {"duration": 0.000215}
+      },
+      {
+        "nodeid": "backend/tests/test_models.py::test_post_content_validation",
+        "outcome": "passed",
+        "setup": {"duration": 0.000392},
+        "call": {"duration": 0.008976},
+        "teardown": {"duration": 0.000208}
+      },
+      {
+        "nodeid": "backend/tests/test_models.py::test_comment_model_creation",
+        "outcome": "passed",
+        "setup": {"duration": 0.000365},
+        "call": {"duration": 0.014287},
+        "teardown": {"duration": 0.000223}
+      },
+      {
+        "nodeid": "backend/tests/test_models.py::test_like_model_unique_constraint",
+        "outcome": "passed",
+        "setup": {"duration": 0.000381},
+        "call": {"duration": 0.022154},
+        "teardown": {"duration": 0.000231}
+      },
+      {
+        "nodeid": "backend/tests/test_models.py::test_notification_model_creation",
+        "outcome": "passed",
+        "setup": {"duration": 0.000356},
+        "call": {"duration": 0.011823},
+        "teardown": {"duration": 0.000218}
+      },
+      {
+        "nodeid": "backend/tests/test_models.py::test_friendship_model_bidirectional",
+        "outcome": "failed",
+        "setup": {"duration": 0.000427},
+        "call": {
+          "duration": 0.028561,
+          "crash": {
+            "path": "backend/models.py",
+            "lineno": 287,
+            "message": "sqlalchemy.exc.IntegrityError: (psycopg2.errors.NotNullViolation) null value in column \"user_id\" of relation \"friendships\" violates not-null constraint\nDETAIL:  Failing row contains (47, null, 23, accepted, 2026-07-28 14:23:17.456123).\n\n[SQL: INSERT INTO friendships (requester_id, addressee_id, status, created_at) VALUES (%(requester_id)s, %(addressee_id)s, %(status)s, %(created_at)s)]\n[parameters: {'requester_id': None, 'addressee_id': 23, 'status': 'accepted', 'created_at': datetime.datetime(2026, 7, 28, 14, 23, 17, 456123)}]"
+          }
+        },
+        "teardown": {"duration": 0.000312}
+      },
+      {
+        "nodeid": "backend/tests/test_models.py::test_message_model_timestamps",
+        "outcome": "passed",
+        "setup": {"duration": 0.000345},
+        "call": {"duration": 0.019432},
+        "teardown": {"duration": 0.000227}
+      },
+      {
+        "nodeid": "backend/tests/test_posts.py::test_create_post_authenticated",
+        "outcome": "passed",
+        "setup": {"duration": 0.000487},
+        "call": {"duration": 0.045231},
+        "teardown": {"duration": 0.000312}
+      },
+      {
+        "nodeid": "backend/tests/test_posts.py::test_create_post_unauthenticated",
+        "outcome": "passed",
+        "setup": {"duration": 0.000423},
+        "call": {"duration": 0.012876},
+        "teardown": {"duration": 0.000243}
+      },
+      {
+        "nodeid": "backend/tests/test_posts.py::test_create_post_empty_content",
+        "outcome": "passed",
+        "setup": {"duration": 0.000398},
+        "call": {"duration": 0.008654},
+        "teardown": {"duration": 0.000228}
+      },
+      {
+        "nodeid": "backend/tests/test_posts.py::test_get_all_posts",
+        "outcome": "passed",
+        "setup": {"duration": 0.000451},
+        "call": {"duration": 0.052387},
+        "teardown": {"duration": 0.000267}
+      },
+      {
+        "nodeid": "backend/tests/test_posts.py::test_get_post_by_id",
+        "outcome": "passed",
+        "setup": {"duration": 0.000389},
+        "call": {"duration": 0.028943},
+        "teardown": {"duration": 0.000234}
+      },
+      {
+        "nodeid": "backend/tests/test_posts.py::test_get_post_nonexistent",
+        "outcome": "passed",
+        "setup": {"duration": 0.000371},
+        "call": {"duration": 0.009234},
+        "teardown": {"duration": 0.000219}
+      },
+      {
+        "nodeid": "backend/tests/test_posts.py::test_update_post_owner",
+        "outcome": "passed",
+        "setup": {"duration": 0.000432},
+        "call": {"duration": 0.038721},
+        "teardown": {"duration": 0.000256}
+      },
+      {
+        "nodeid": "backend/tests/test_posts.py::test_update_post_non_owner",
+        "outcome": "passed",
+        "setup": {"duration": 0.000415},
+        "call": {"duration": 0.015342},
+        "teardown": {"duration": 0.000241}
+      },
+      {
+        "nodeid": "backend/tests/test_posts.py::test_delete_post_owner",
+        "outcome": "passed",
+        "setup": {"duration": 0.000408},
+        "call": {"duration": 0.034567},
+        "teardown": {"duration": 0.000249}
+      },
+      {
+        "nodeid": "backend/tests/test_posts.py::test_delete_post_non_owner",
+        "outcome": "passed",
+        "setup": {"duration": 0.000391},
+        "call": {"duration": 0.013876},
+        "teardown": {"duration": 0.000235}
+      },
+      {
+        "nodeid": "backend/tests/test_posts.py::test_post_pagination",
+        "outcome": "passed",
+        "setup": {"duration": 0.000443},
+        "call": {"duration": 0.061234},
+        "teardown": {"duration": 0.000273}
+      },
+      {
+        "nodeid": "backend/tests/test_posts.py::test_post_with_image_upload",
+        "outcome": "passed",
+        "setup": {"duration": 0.000527},
+        "call": {"duration": 0.087654},
+        "teardown": {"duration": 0.000345}
+      },
+      {
+        "nodeid": "backend/tests/test_likes_comments.py::test_like_post",
+        "outcome": "passed",
+        "setup": {"duration": 0.000387},
+        "call": {"duration": 0.031245},
+        "teardown": {"duration": 0.000231}
+      },
+      {
+        "nodeid": "backend/tests/test_likes_comments.py::test_unlike_post",
+        "outcome": "passed",
+        "setup": {"duration": 0.000365},
+        "call": {"duration": 0.028761},
+        "teardown": {"duration": 0.000224}
+      },
+      {
+        "nodeid": "backend/tests/test_likes_comments.py::test_like_post_twice_idempotent",
+        "outcome": "failed",
+        "setup": {"duration": 0.000412},
+        "call": {
+          "duration": 0.026543,
+          "crash": {
+            "path": "backend/models.py",
+            "lineno": 156,
+            "message": "AssertionError: Expected HTTP 409 Conflict for duplicate like, got 500 Internal Server Error\nassert 500 == 409\n +  where 500 = <Response [500]>.status_code"
+          }
+        },
+        "teardown": {"duration": 0.000287}
+      },
+      {
+        "nodeid": "backend/tests/test_likes_comments.py::test_add_comment_to_post",
+        "outcome": "passed",
+        "setup": {"duration": 0.000421},
+        "call": {"duration": 0.042187},
+        "teardown": {"duration": 0.000263}
+      },
+      {
+        "nodeid": "backend/tests/test_likes_comments.py::test_comment_on_nonexistent_post",
+        "outcome": "passed",
+        "setup": {"duration": 0.000376},
+        "call": {"duration": 0.008432},
+        "teardown": {"duration": 0.000213}
+      },
+      {
+        "nodeid": "backend/tests/test_likes_comments.py::test_delete_comment_owner",
+        "outcome": "passed",
+        "setup": {"duration": 0.000398},
+        "call": {"duration": 0.035672},
+        "teardown": {"duration": 0.000242}
+      },
+      {
+        "nodeid": "backend/tests/test_likes_comments.py::test_delete_comment_non_owner",
+        "outcome": "passed",
+        "setup": {"duration": 0.000384},
+        "call": {"duration": 0.014321},
+        "teardown": {"duration": 0.000229}
+      },
+      {
+        "nodeid": "backend/tests/test_likes_comments.py::test_nested_comments_threading",
+        "outcome": "passed",
+        "setup": {"duration": 0.000445},
+        "call": {"duration": 0.056234},
+        "teardown": {"duration": 0.000281}
+      },
+      {
+        "nodeid": "backend/tests/test_likes_comments.py::test_comment_count_consistency",
+        "outcome": "failed",
+        "setup": {"duration": 0.000431},
+        "call": {
+          "duration": 0.038921,
+          "crash": {
+            "path": "backend/tests/test_likes_comments.py",
+            "lineno": 198,
+            "message": "AssertionError: Post comment_count mismatch after batch deletion\nassert 3 == 0\n +  where 3 = <Post id=12 comment_count=3>.comment_count"
+          }
+        },
+        "teardown": {"duration": 0.000297}
+      },
+      {
+        "nodeid": "backend/tests/test_notifications.py::test_notification_created_on_like",
+        "outcome": "passed",
+        "setup": {"duration": 0.000378},
+        "call": {"duration": 0.041234},
+        "teardown": {"duration": 0.000243}
+      },
+      {
+        "nodeid": "backend/tests/test_notifications.py::test_notification_created_on_comment",
+        "outcome": "passed",
+        "setup": {"duration": 0.000392},
+        "call": {"duration": 0.043876},
+        "teardown": {"duration": 0.000251}
+      },
+      {
+        "nodeid": "backend/tests/test_notifications.py::test_notification_created_on_follow",
+        "outcome": "passed",
+        "setup": {"duration": 0.000365},
+        "call": {"duration": 0.038921},
+        "teardown": {"duration": 0.000238}
+      },
+      {
+        "nodeid": "backend/tests/test_notifications.py::test_get_unread_notifications",
+        "outcome": "passed",
+        "setup": {"duration": 0.000401},
+        "call": {"duration": 0.047832},
+        "teardown": {"duration": 0.000268}
+      },
+      {
+        "nodeid": "backend/tests/test_notifications.py::test_mark_notification_read",
+        "outcome": "passed",
+        "setup": {"duration": 0.000354},
+        "call": {"duration": 0.025671},
+        "teardown": {"duration": 0.000221}
+      },
+      {
+        "nodeid": "backend/tests/test_notifications.py::test_mark_all_notifications_read",
+        "outcome": "passed",
+        "setup": {"duration": 0.000382},
+        "call": {"duration": 0.053219},
+        "teardown": {"duration": 0.000274}
+      },
+      {
+        "nodeid": "backend/tests/test_notifications.py::test_notification_batch_create",
+        "outcome": "skipped",
+        "setup": {"duration": 0.000034},
+        "call": {"duration": 0.0},
+        "teardown": {"duration": 0.000028}
+      },
+      {
+        "nodeid": "backend/tests/test_populate_db.py::test_populate_users_count",
+        "outcome": "passed",
+        "setup": {"duration": 0.000413},
+        "call": {"duration": 0.124567},
+        "teardown": {"duration": 0.000312}
+      },
+      {
+        "nodeid": "backend/tests/test_populate_db.py::test_populate_posts_count",
+        "outcome": "passed",
+        "setup": {"duration": 0.000387},
+        "call": {"duration": 0.187234},
+        "teardown": {"duration": 0.000298}
+      },
+      {
+        "nodeid": "backend/tests/test_populate_db.py::test_populate_data_integrity",
+        "outcome": "xfailed",
+        "setup": {"duration": 0.000452},
+        "call": {"duration": 0.231876},
+        "teardown": {"duration": 0.000334}
+      },
+      {
+        "nodeid": "backend/tests/contract/test_api_contract.py::test_get_posts_response_schema",
+        "outcome": "passed",
+        "setup": {"duration": 0.000387},
+        "call": {"duration": 0.018234},
+        "teardown": {"duration": 0.000221}
+      },
+      {
+        "nodeid": "backend/tests/contract/test_api_contract.py::test_create_post_request_schema",
+        "outcome": "passed",
+        "setup": {"duration": 0.000365},
+        "call": {"duration": 0.015432},
+        "teardown": {"duration": 0.000215}
+      },
+      {
+        "nodeid": "backend/tests/contract/test_api_contract.py::test_user_profile_response_schema",
+        "outcome": "passed",
+        "setup": {"duration": 0.000342},
+        "call": {"duration": 0.014287},
+        "teardown": {"duration": 0.000208}
+      },
+      {
+        "nodeid": "backend/tests/contract/test_api_contract.py::test_error_response_schema",
+        "outcome": "passed",
+        "setup": {"duration": 0.000331},
+        "call": {"duration": 0.011823},
+        "teardown": {"duration": 0.000197}
+      },
+      {
+        "nodeid": "backend/tests/contract/test_api_documentation.py::test_openapi_spec_generation",
+        "outcome": "passed",
+        "setup": {"duration": 0.000415},
+        "call": {"duration": 0.094321},
+        "teardown": {"duration": 0.000287}
+      },
+      {
+        "nodeid": "backend/tests/contract/test_api_documentation.py::test_swagger_ui_accessible",
+        "outcome": "failed",
+        "setup": {"duration": 0.000387},
+        "call": {
+          "duration": 0.008234,
+          "crash": {
+            "path": "backend/tests/contract/test_api_documentation.py",
+            "lineno": 45,
+            "message": "AssertionError: Swagger UI endpoint returned 404 Not Found\nassert 404 == 200\n +  where 404 = <Response [404]>.status_code\nE  Expected /api/docs to serve Swagger UI but endpoint is not registered"
+          }
+        },
+        "teardown": {"duration": 0.000221}
+      },
+      {
+        "nodeid": "backend/tests/contract/test_api_documentation.py::test_openapi_spec_valid_json",
+        "outcome": "passed",
+        "setup": {"duration": 0.000375},
+        "call": {"duration": 0.012876},
+        "teardown": {"duration": 0.000213}
+      },
+      {
+        "nodeid": "backend/tests/integration/test_database_integration.py::test_user_post_relationship",
+        "outcome": "passed",
+        "setup": {"duration": 0.000432},
+        "call": {"duration": 0.067543},
+        "teardown": {"duration": 0.000298}
+      },
+      {
+        "nodeid": "backend/tests/integration/test_database_integration.py::test_cascade_delete_user_posts",
+        "outcome": "failed",
+        "setup": {"duration": 0.000451},
+        "call": {
+          "duration": 0.073218,
+          "crash": {
+            "path": "backend/tests/integration/test_database_integration.py",
+            "lineno": 78,
+            "message": "sqlalchemy.exc.IntegrityError: (psycopg2.errors.ForeignKeyViolation) update or delete on table \"users\" violates foreign key constraint \"comments_user_id_fkey\" on table \"comments\"\nDETAIL:  Key (id)=(7) is still referenced from table \"comments\".\n\n[SQL: DELETE FROM users WHERE users.id = %(id_1)s]\n[parameters: {'id_1': 7}]"
+          }
+        },
+        "teardown": {"duration": 0.000334}
+      },
+      {
+        "nodeid": "backend/tests/integration/test_database_integration.py::test_concurrent_likes_isolation",
+        "outcome": "passed",
+        "setup": {"duration": 0.000523},
+        "call": {"duration": 0.098765},
+        "teardown": {"duration": 0.000356}
+      },
+      {
+        "nodeid": "backend/tests/integration/test_database_integration.py::test_transaction_rollback_on_error",
+        "outcome": "passed",
+        "setup": {"duration": 0.000467},
+        "call": {"duration": 0.082134},
+        "teardown": {"duration": 0.000312}
+      },
+      {
+        "nodeid": "backend/tests/integration/test_database_integration.py::test_database_connection_pool_exhaustion",
+        "outcome": "skipped",
+        "setup": {"duration": 0.000038},
+        "call": {"duration": 0.0},
+        "teardown": {"duration": 0.000031}
+      }
+    ]
+  }
+}

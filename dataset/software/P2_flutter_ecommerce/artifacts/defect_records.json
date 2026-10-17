@@ -1,0 +1,159 @@
+{
+  "project": "openflutterecommerce",
+  "version": "0.0.2+2",
+  "generated_at": "2026-07-29T10:34:22.452Z",
+  "analysis_tools": ["flutter_analyze", "flutter_test", "manual_code_review"],
+  "defects": [
+    {
+      "id": "DEF-001",
+      "title": "Null token field violates NOT NULL constraint in User data source bulk delete",
+      "severity": "critical",
+      "component": "lib/data/local/user/user_data_source.dart",
+      "line": 87,
+      "status": "open",
+      "detected_by": "test/data/local/user/user_data_source_test.dart - test: delete all records in user table",
+      "root_cause": "The UserEntity constructor sets token as an optional field (String?) but the test fixture for the third user in the 'delete all records' test inserts a user with an uninitialized token. The SQLite schema in config.dart defines the token column without a DEFAULT value, so the implicit null read from the nullable Dart field bypasses Dart null safety at the database level and causes a NOT NULL constraint violation during the deleteAll operation.",
+      "expected_behavior": "All three inserted user records should be deleted without error when dataSource.deleteAll() is called.",
+      "observed_behavior": "DatabaseException(NOT NULL constraint failed: User.token) is thrown when deleting the third record during the deleteAll operation. Only 2 out of 3 rows are affected, causing the test assertion expect(allData.isEmpty, true) to fail.",
+      "reproduction_steps": [
+        "1. Open the UserDataSource with dataSource.open()",
+        "2. Insert user John Doe with id=1, all fields populated including token: 'token_john'",
+        "3. Insert user Will Smith with id=2, all fields populated including token: 'token_will'",
+        "4. Insert user Clara Davids with id=3, all fields populated EXCEPT token (left null)",
+        "5. Call await dataSource.deleteAll()",
+        "6. Observe DatabaseException: NOT NULL constraint failed: User.token"
+      ],
+      "fix_suggestion": "Add DEFAULT '' constraint to the token column in the CREATE TABLE statement in lib/data/local/config.dart line 16. Alternatively, ensure all UserEntity test fixtures initialize token to a non-null empty string ('')."
+    },
+    {
+      "id": "DEF-002",
+      "title": "HttpRequestException not wrapped in RemoteServerException in ProductRemoteRepository",
+      "severity": "major",
+      "component": "lib/data/woocommerce/repositories/product_remote_repository.dart",
+      "line": 31,
+      "status": "open",
+      "detected_by": "test/data/woocommerce/repositories/product_remote_repository_test.dart - test: should return server failure when getProducts is unsuccessful",
+      "root_cause": "When the WooCommerce wrapper's getProductList() throws an HttpRequestException, the catch block in RemoteProductRepository.getProducts() does not wrap it in a RemoteServerException before re-throwing. The caller (FindProductsByFilterUseCaseImpl) expects to catch RemoteServerException but instead receives the raw HttpRequestException, propagating an unhandled exception type up the call stack.",
+      "expected_behavior": "When woocommerce.getProductList() throws HttpRequestException, RemoteProductRepository.getProducts() should catch it and throw RemoteServerException so that the use case layer can handle it uniformly as a domain-level error.",
+      "observed_behavior": "The test closure throws HttpRequestException instead of RemoteServerException, causing expect(() => ..., throwsA(isInstanceOf<RemoteServerException>())) to fail. The error message confirms 'threw HttpRequestException:<HttpRequestException>'.",
+      "reproduction_steps": [
+        "1. Set up MockWoocommerceWrapper with when(woocommerce.getProductList(...)).thenThrow(HttpRequestException())",
+        "2. Call await remoteProductRepository.getProducts()",
+        "3. Observe that the exception type is HttpRequestException, not RemoteServerException",
+        "4. Verify the catch block in product_remote_repository.dart does not re-wrap the exception"
+      ],
+      "fix_suggestion": "In the catch block of getProducts() at product_remote_repository.dart:31, replace the current rethrow with 'throw RemoteServerException()' to wrap the network-level exception in a repository-level exception."
+    },
+    {
+      "id": "DEF-003",
+      "title": "ProductCategoryModel.fromJson fails to extract image URL from nested map structure in WooCommerce API response",
+      "severity": "major",
+      "component": "lib/data/woocommerce/models/product_category_model.dart",
+      "line": 18,
+      "status": "open",
+      "detected_by": "test/data/woocommerce/models/product_category_model_test.dart - test: fromJson should return a valid model",
+      "root_cause": "The WooCommerce REST API returns category image data as a nested JSON object with shape {\"src\": \"<url>\"}, but the fromJson factory in ProductCategoryModel reads json['image'] directly as a String. When the field is a Map<String, dynamic>, the String cast assigns an empty string instead of extracting json['image']['src'], resulting in a model with a blank image URL.",
+      "expected_behavior": "ProductCategoryModel.fromJson() should extract the image URL from json['image']['src'] when image is a Map, yielding a fully populated model with the correct CDN image URL.",
+      "observed_behavior": "The deserialized ProductCategoryModel has image: '' (empty string) while the fixture JSON at test/fixtures/woocommerce/category.json contains the correct URL 'https://woocommerce.openflutterproject.com/wp-content/uploads/2020/03/cd_4_angle.jpg' nested under image->src.",
+      "reproduction_steps": [
+        "1. Load the fixture JSON from test/fixtures/woocommerce/category.json using json.decode()",
+        "2. Pass the decoded Map to ProductCategoryModel.fromJson()",
+        "3. Print or assert result.image",
+        "4. Observe that result.image equals '' instead of the expected CDN URL"
+      ],
+      "fix_suggestion": "In ProductCategoryModel.fromJson(), check the runtime type of json['image']. If json['image'] is a Map, extract json['image']['src'] as the image value. Otherwise treat json['image'] as a String directly, with a null-aware fallback to empty string."
+    },
+    {
+      "id": "DEF-004",
+      "title": "FindCategoriesByFilterUseCaseImpl.execute swallows exception and returns validResults=true on failure",
+      "severity": "major",
+      "component": "lib/domain/usecases/categories/find_categories_by_filter_use_case.dart",
+      "line": 25,
+      "status": "open",
+      "detected_by": "test/domain/usecases/categories/categories_by_filter_use_case_test.dart - test: should return server failure",
+      "root_cause": "In FindCategoriesByFilterUseCaseImpl.execute(), when woocommerce.getCategoryList() throws HttpRequestException, the catch block constructs a CategoriesByFilterResult with validResults=true and an empty category list rather than setting validResults=false and including the exception. The calling code checks validResults to determine success, so it incorrectly treats the failure as a successful empty result.",
+      "expected_behavior": "When the repository layer throws an exception, CategoriesByFilterResult.validResults should be false, allowing the UI/presenter layer to display an appropriate error state or retry option.",
+      "observed_behavior": "validResults is true after a repository exception. The test asserts expect(categoriesData.validResults, equals(false)) which fails because validResults is true. The app would show 'No categories found' instead of an error message.",
+      "reproduction_steps": [
+        "1. Set up mock woocommerce wrapper with when(woocommerce.getCategoryList(...)).thenThrow(HttpRequestException())",
+        "2. Call findCategoriesByFilterUseCase.execute(categoriesByFilterParams)",
+        "3. Check result.validResults -- it incorrectly returns true",
+        "4. Check result.categories -- it is an empty list with no exception information"
+      ],
+      "fix_suggestion": "In the catch block of execute() at find_categories_by_filter_use_case.dart:25, construct CategoriesByFilterResult with validResults=false and include the caught exception so the presenter can distinguish between 'no categories exist' and 'fetch failed'."
+    },
+    {
+      "id": "DEF-005",
+      "title": "EntityModelMapperException class has typographical error in class name",
+      "severity": "minor",
+      "component": "lib/data/error/exceptions.dart",
+      "line": 7,
+      "status": "open",
+      "detected_by": "flutter analyze --machine",
+      "root_cause": "The exception class on line 7 is declared as 'class LocalDbExceptionimplements implements Exception {}'. The word 'implements' is accidentally concatenated with the class name. The developer intended to write 'class LocalDbException implements Exception {}'. This typo renders the class undiscoverable by name and causes analyzer errors.",
+      "expected_behavior": "The class should be named 'LocalDbException' and should properly implement the Exception interface.",
+      "observed_behavior": "The file contains a class named 'LocalDbExceptionimplements' which fails dart analysis with the error: 'The name LocalDbExceptionimplements isn't a class'. Any code that catches LocalDbException will not match since the runtime type is LocalDbExceptionimplements.",
+      "reproduction_steps": [
+        "1. Run flutter analyze on the project",
+        "2. Search for the error at lib/data/error/exceptions.dart:7:30",
+        "3. Observe 'The name LocalDbExceptionimplements isn't a class' error"
+      ],
+      "fix_suggestion": "On line 7 of exceptions.dart, insert a space between 'LocalDbException' and 'implements': change 'class LocalDbExceptionimplements implements Exception {}' to 'class LocalDbException implements Exception {}'."
+    },
+    {
+      "id": "DEF-006",
+      "title": "Missing const constructors on all route string definitions in OpenFlutterEcommerceRoutes",
+      "severity": "minor",
+      "component": "lib/config/routes.dart",
+      "line": 5,
+      "status": "open",
+      "detected_by": "flutter analyze --machine",
+      "root_cause": "Every static String field in OpenFlutterEcommerceRoutes is defined as 'static final home = '/'' without the 'const' keyword, even though all values are compile-time constant string literals. This causes each field to be lazily initialized at class access time rather than being compiler-interned as true compile-time constants.",
+      "expected_behavior": "All route path strings should use 'static const' so that they are compile-time constants, avoiding runtime overhead and enabling use in const contexts such as route table definitions.",
+      "observed_behavior": "flutter analyze reports 11 instances of 'prefer_const_constructors' warnings for routes.dart. While functionally correct at runtime, this incurs unnecessary runtime overhead per route access.",
+      "reproduction_steps": [
+        "1. Run flutter analyze on the project",
+        "2. Navigate to warnings for lib/config/routes.dart",
+        "3. Observe 11 warnings on lines 5-17 recommending the 'const' keyword"
+      ],
+      "fix_suggestion": "Change each field declaration from 'static final <name> = '<value>';' to 'static const <name> = '<value>';'. This applies to all route fields: home, shop, cart, favourites, productList, product, profile, checkout, signup, signin, forgotPassword, and filters."
+    },
+    {
+      "id": "DEF-007",
+      "title": "Deprecated sqflite getDatabasesPath API used without desktop/test environment fallback",
+      "severity": "minor",
+      "component": "lib/data/local/db_provider.dart",
+      "line": 11,
+      "status": "open",
+      "detected_by": "flutter analyze --machine",
+      "root_cause": "The project depends on sqflite ^2.0.0+4 which provides the getDatabasesPath() API. However, this API relies on platform channel plugins that are unavailable in desktop/test environments. The code at db_provider.dart:11 calls getDatabasesPath() without a sqflite_common_ffi fallback, which will fail with MissingPluginException on platforms that do not have the sqflite native plugin registered.",
+      "expected_behavior": "Database path resolution should use a platform-appropriate method. In test environments, sqflite_common_ffi's databaseFactoryFfi should be used to create a file-based database without requiring platform channels.",
+      "observed_behavior": "flutter analyze reports a 'deprecated_member_use' warning at db_provider.dart:11. Tests that use local data sources require WidgetsFlutterBinding.ensureInitialized() as a workaround, and may still fail on pure Dart VM environments.",
+      "reproduction_steps": [
+        "1. Run flutter analyze on the project",
+        "2. Observe deprecation warning at db_provider.dart:11:12",
+        "3. Run tests in a headless environment -- note the mandatory WidgetsFlutterBinding.ensureInitialized() call in every test file"
+      ],
+      "fix_suggestion": "Add sqflite_common_ffi as a dev_dependency in pubspec.yaml. Use conditional imports or a factory pattern to switch between sqflite.getDatabasesPath() (mobile) and sqflite_common_ffi.databaseFactoryFfi (desktop/test)."
+    },
+    {
+      "id": "DEF-008",
+      "title": "Unused _networkStatus field in RemoteProductRepository -- offline detection not implemented",
+      "severity": "minor",
+      "component": "lib/data/woocommerce/repositories/product_remote_repository.dart",
+      "line": 10,
+      "status": "open",
+      "detected_by": "flutter analyze --machine",
+      "root_cause": "RemoteProductRepository declares a _networkStatus field (intended to check network connectivity before API calls) but the field is never assigned in the constructor or used in any method. This dead code indicates that the offline-first behavior was planned but never implemented. The repository proceeds with API calls regardless of actual network state.",
+      "expected_behavior": "The repository should inject a NetworkStatus dependency via its constructor and check isConnected before making remote calls. When offline, it should return a cached/offline result or throw a descriptive OfflineException.",
+      "observed_behavior": "The _networkStatus field is declared but never assigned or read. The analyzer flags this as an 'unused_field' warning. When the device is offline, API calls result in raw SocketException crashes rather than graceful offline handling.",
+      "reproduction_steps": [
+        "1. Inspect product_remote_repository.dart line 10",
+        "2. Verify _networkStatus is never injected via constructor or setter",
+        "3. Run flutter analyze -- observe 'unused_field' warning at line 10:36",
+        "4. Place device in airplane mode and trigger a product list fetch -- observe unhandled SocketException"
+      ],
+      "fix_suggestion": "Either inject NetworkStatus through the constructor (adding it to the constructor parameters and assigning this._networkStatus = networkStatus) and use it in getProducts() and related methods to check connectivity before proceeding, or remove the unused field to eliminate dead code."
+    }
+  ]
+}

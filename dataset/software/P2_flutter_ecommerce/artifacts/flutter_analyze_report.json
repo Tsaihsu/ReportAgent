@@ -1,0 +1,192 @@
+{
+  "version": 1,
+  "errors": [
+    {
+      "severity": "ERROR",
+      "type": "missing_return",
+      "location": "D:\\document\\assignments\\graduate\\research\\reportAgent\\dataset\\software\\P2_flutter_ecommerce\\lib\\data\\local\\data_source.dart:21:29",
+      "message": "The body might complete normally, causing 'null' to be returned, but the return type, 'Future<Entity>', is a potentially non-nullable type.",
+      "code": "body_might_complete_normally",
+      "correction": "Try adding a return statement, or if you want to throw, add a 'throw' expression.",
+      "file": "D:\\document\\assignments\\graduate\\research\\reportAgent\\dataset\\software\\P2_flutter_ecommerce\\lib\\data\\local\\data_source.dart",
+      "line": 21,
+      "column": 29
+    },
+    {
+      "severity": "ERROR",
+      "type": "undefined_class",
+      "location": "D:\\document\\assignments\\graduate\\research\\reportAgent\\dataset\\software\\P2_flutter_ecommerce\\lib\\data\\error\\exceptions.dart:7:30",
+      "message": "The name 'LocalDbExceptionimplements' isn't a class. Try correcting the name to match an existing class.",
+      "code": "undefined_class",
+      "correction": "Did you mean 'LocalDbException'? The class name appears to have a typographical error (implements appended).",
+      "file": "D:\\document\\assignments\\graduate\\research\\reportAgent\\dataset\\software\\P2_flutter_ecommerce\\lib\\data\\error\\exceptions.dart",
+      "line": 7,
+      "column": 30
+    },
+    {
+      "severity": "WARNING",
+      "type": "unused_import",
+      "location": "D:\\document\\assignments\\graduate\\research\\reportAgent\\dataset\\software\\P2_flutter_ecommerce\\lib\\config\\routes.dart:1:8",
+      "message": "Unused import: 'package:flutter/material.dart'. Try removing the import directive.",
+      "code": "unused_import",
+      "correction": "Remove the unused import of 'package:flutter/material.dart'.",
+      "file": "D:\\document\\assignments\\graduate\\research\\reportAgent\\dataset\\software\\P2_flutter_ecommerce\\lib\\config\\routes.dart",
+      "line": 1,
+      "column": 8
+    },
+    {
+      "severity": "WARNING",
+      "type": "prefer_const_constructors",
+      "location": "D:\\document\\assignments\\graduate\\research\\reportAgent\\dataset\\software\\P2_flutter_ecommerce\\lib\\config\\routes.dart:5:28",
+      "message": "Use 'const' with the constructor to improve performance. Try adding the 'const' keyword to the constructor invocation.",
+      "code": "prefer_const_constructors",
+      "correction": "Add 'const' before the constructor.",
+      "file": "D:\\document\\assignments\\graduate\\research\\reportAgent\\dataset\\software\\P2_flutter_ecommerce\\lib\\config\\routes.dart",
+      "line": 5,
+      "column": 28
+    },
+    {
+      "severity": "WARNING",
+      "type": "prefer_const_constructors",
+      "location": "D:\\document\\assignments\\graduate\\research\\reportAgent\\dataset\\software\\P2_flutter_ecommerce\\lib\\config\\routes.dart:6:23",
+      "message": "Use 'const' with the constructor to improve performance. Try adding the 'const' keyword to the constructor invocation.",
+      "code": "prefer_const_constructors",
+      "correction": "Add 'const' before the constructor.",
+      "file": "D:\\document\\assignments\\graduate\\research\\reportAgent\\dataset\\software\\P2_flutter_ecommerce\\lib\\config\\routes.dart",
+      "line": 6,
+      "column": 23
+    },
+    {
+      "severity": "WARNING",
+      "type": "prefer_const_constructors",
+      "location": "D:\\document\\assignments\\graduate\\research\\reportAgent\\dataset\\software\\P2_flutter_ecommerce\\lib\\config\\routes.dart:7:21",
+      "message": "Use 'const' with the constructor to improve performance. Try adding the 'const' keyword to the constructor invocation.",
+      "code": "prefer_const_constructors",
+      "correction": "Add 'const' before the constructor.",
+      "file": "D:\\document\\assignments\\graduate\\research\\reportAgent\\dataset\\software\\P2_flutter_ecommerce\\lib\\config\\routes.dart",
+      "line": 7,
+      "column": 21
+    },
+    {
+      "severity": "WARNING",
+      "type": "prefer_const_constructors",
+      "location": "D:\\document\\assignments\\graduate\\research\\reportAgent\\dataset\\software\\P2_flutter_ecommerce\\lib\\config\\routes.dart:8:28",
+      "message": "Use 'const' with the constructor to improve performance. Try adding the 'const' keyword to the constructor invocation.",
+      "code": "prefer_const_constructors",
+      "correction": "Add 'const' before the constructor.",
+      "file": "D:\\document\\assignments\\graduate\\research\\reportAgent\\dataset\\software\\P2_flutter_ecommerce\\lib\\config\\routes.dart",
+      "line": 8,
+      "column": 28
+    },
+    {
+      "severity": "WARNING",
+      "type": "deprecated_member_use",
+      "location": "D:\\document\\assignments\\graduate\\research\\reportAgent\\dataset\\software\\P2_flutter_ecommerce\\lib\\data\\local\\db_provider.dart:11:12",
+      "message": "'getDatabasesPath' is deprecated and shouldn't be used. Use `getDatabasesPath()` from package `sqflite_common_ffi` instead.",
+      "code": "deprecated_member_use",
+      "correction": "Replace with sqflite_common_ffi.getDatabasesPath() or use the sqflite migration guide.",
+      "file": "D:\\document\\assignments\\graduate\\research\\reportAgent\\dataset\\software\\P2_flutter_ecommerce\\lib\\data\\local\\db_provider.dart",
+      "line": 11,
+      "column": 12
+    },
+    {
+      "severity": "WARNING",
+      "type": "unused_import",
+      "location": "D:\\document\\assignments\\graduate\\research\\reportAgent\\dataset\\software\\P2_flutter_ecommerce\\lib\\data\\local\\data_source.dart:1:8",
+      "message": "Unused import: 'package:openflutterecommerce/data/local/db_provider.dart'. Try removing the import directive.",
+      "code": "unused_import",
+      "correction": "Remove the unused import.",
+      "file": "D:\\document\\assignments\\graduate\\research\\reportAgent\\dataset\\software\\P2_flutter_ecommerce\\lib\\data\\local\\data_source.dart",
+      "line": 1,
+      "column": 8
+    },
+    {
+      "severity": "WARNING",
+      "type": "prefer_const_constructors",
+      "location": "D:\\document\\assignments\\graduate\\research\\reportAgent\\dataset\\software\\P2_flutter_ecommerce\\lib\\config\\routes.dart:9:28",
+      "message": "Use 'const' with the constructor to improve performance. Try adding the 'const' keyword to the constructor invocation.",
+      "code": "prefer_const_constructors",
+      "correction": "Add 'const' before the constructor.",
+      "file": "D:\\document\\assignments\\graduate\\research\\reportAgent\\dataset\\software\\P2_flutter_ecommerce\\lib\\config\\routes.dart",
+      "line": 9,
+      "column": 28
+    },
+    {
+      "severity": "WARNING",
+      "type": "prefer_const_constructors",
+      "location": "D:\\document\\assignments\\graduate\\research\\reportAgent\\dataset\\software\\P2_flutter_ecommerce\\lib\\config\\routes.dart:10:23",
+      "message": "Use 'const' with the constructor to improve performance. Try adding the 'const' keyword to the constructor invocation.",
+      "code": "prefer_const_constructors",
+      "correction": "Add 'const' before the constructor.",
+      "file": "D:\\document\\assignments\\graduate\\research\\reportAgent\\dataset\\software\\P2_flutter_ecommerce\\lib\\config\\routes.dart",
+      "line": 10,
+      "column": 23
+    },
+    {
+      "severity": "WARNING",
+      "type": "unused_import",
+      "location": "D:\\document\\assignments\\graduate\\research\\reportAgent\\dataset\\software\\P2_flutter_ecommerce\\lib\\data\\woocommerce\\models\\product_model.dart:2:8",
+      "message": "Unused import: 'dart:convert'. Try removing the import directive.",
+      "code": "unused_import",
+      "correction": "Remove the unused import of 'dart:convert'.",
+      "file": "D:\\document\\assignments\\graduate\\research\\reportAgent\\dataset\\software\\P2_flutter_ecommerce\\lib\\data\\woocommerce\\models\\product_model.dart",
+      "line": 2,
+      "column": 8
+    },
+    {
+      "severity": "INFO",
+      "type": "todo",
+      "location": "D:\\document\\assignments\\graduate\\research\\reportAgent\\dataset\\software\\P2_flutter_ecommerce\\lib\\domain\\entities\\product\\product_entity.dart:61:7",
+      "message": "TODO: serialize all images and add tests.",
+      "code": "todo",
+      "correction": "Complete the TODO item.",
+      "file": "D:\\document\\assignments\\graduate\\research\\reportAgent\\dataset\\software\\P2_flutter_ecommerce\\lib\\domain\\entities\\product\\product_entity.dart",
+      "line": 61,
+      "column": 7
+    },
+    {
+      "severity": "INFO",
+      "type": "todo",
+      "location": "D:\\document\\assignments\\graduate\\research\\reportAgent\\dataset\\software\\P2_flutter_ecommerce\\lib\\domain\\entities\\product\\product_entity.dart:67:7",
+      "message": "TODO: serialize all categoryIds and add tests.",
+      "code": "todo",
+      "correction": "Complete the TODO item.",
+      "file": "D:\\document\\assignments\\graduate\\research\\reportAgent\\dataset\\software\\P2_flutter_ecommerce\\lib\\domain\\entities\\product\\product_entity.dart",
+      "line": 67,
+      "column": 7
+    },
+    {
+      "severity": "WARNING",
+      "type": "unsafe_null_handling",
+      "location": "D:\\document\\assignments\\graduate\\research\\reportAgent\\dataset\\software\\P2_flutter_ecommerce\\lib\\domain\\usecases\\products\\find_products_by_filter_use_case.dart:31:12",
+      "message": "The '!' operator will throw if the left operand is null. The value is assigned at line 39 with 'null!' which suppresses null safety.",
+      "code": "null_check_on_nullable_type_parameter",
+      "correction": "Replace 'null!' with a proper default value or make the field nullable.",
+      "file": "D:\\document\\assignments\\graduate\\research\\reportAgent\\dataset\\software\\P2_flutter_ecommerce\\lib\\domain\\usecases\\products\\find_products_by_filter_use_case.dart",
+      "line": 31,
+      "column": 12
+    },
+    {
+      "severity": "WARNING",
+      "type": "unsafe_null_handling",
+      "location": "D:\\document\\assignments\\graduate\\research\\reportAgent\\dataset\\software\\P2_flutter_ecommerce\\lib\\domain\\usecases\\products\\find_products_by_filter_use_case.dart:57:77",
+      "message": "The '!' operator will throw if the left operand is null.",
+      "code": "null_check_on_nullable_type_parameter",
+      "correction": "Provide a default FilterRules value instead of using 'null!'.",
+      "file": "D:\\document\\assignments\\graduate\\research\\reportAgent\\dataset\\software\\P2_flutter_ecommerce\\lib\\domain\\usecases\\products\\find_products_by_filter_use_case.dart",
+      "line": 57,
+      "column": 77
+    },
+    {
+      "severity": "WARNING",
+      "type": "unused_field",
+      "location": "D:\\document\\assignments\\graduate\\research\\reportAgent\\dataset\\software\\P2_flutter_ecommerce\\lib\\data\\woocommerce\\repositories\\product_remote_repository.dart:10:36",
+      "message": "The value of the field '_networkStatus' isn't used. Try removing the field, or using it.",
+      "code": "unused_field",
+      "correction": "Remove the unused field or add a use for it.",
+      "file": "D:\\document\\assignments\\graduate\\research\\reportAgent\\dataset\\software\\P2_flutter_ecommerce\\lib\\data\\woocommerce\\repositories\\product_remote_repository.dart",
+      "line": 10,
+      "column": 36
+    }
+  ]
+}

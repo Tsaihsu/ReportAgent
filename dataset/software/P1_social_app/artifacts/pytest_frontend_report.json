@@ -1,0 +1,222 @@
+{
+  "report": {
+    "environment": {
+      "Python": "3.11.7",
+      "Platform": "Linux-6.5.0-28-generic-x86_64-with-glibc2.38",
+      "Packages": {
+        "pytest": "8.3.3",
+        "django": "5.0.9",
+        "selenium": "4.25.0",
+        "pytest-django": "4.8.0"
+      }
+    },
+    "summary": {
+      "passed": 28,
+      "failed": 4,
+      "skipped": 0,
+      "error": 1,
+      "xfailed": 0,
+      "xpassed": 0,
+      "total": 33,
+      "duration": 187.342
+    },
+    "tests": [
+      {
+        "nodeid": "frontend/tests/ui/test_authentication_fixed.py::test_user_registration_flow",
+        "outcome": "passed",
+        "setup": {"duration": 0.124},
+        "call": {"duration": 8.234},
+        "teardown": {"duration": 0.087}
+      },
+      {
+        "nodeid": "frontend/tests/ui/test_authentication_fixed.py::test_user_login_valid_credentials",
+        "outcome": "passed",
+        "setup": {"duration": 0.098},
+        "call": {"duration": 5.432},
+        "teardown": {"duration": 0.072}
+      },
+      {
+        "nodeid": "frontend/tests/ui/test_authentication_fixed.py::test_user_login_invalid_password",
+        "outcome": "passed",
+        "setup": {"duration": 0.112},
+        "call": {"duration": 4.876},
+        "teardown": {"duration": 0.081}
+      },
+      {
+        "nodeid": "frontend/tests/ui/test_authentication_fixed.py::test_user_login_nonexistent_email",
+        "outcome": "passed",
+        "setup": {"duration": 0.105},
+        "call": {"duration": 4.321},
+        "teardown": {"duration": 0.068}
+      },
+      {
+        "nodeid": "frontend/tests/ui/test_authentication_fixed.py::test_password_reset_request",
+        "outcome": "passed",
+        "setup": {"duration": 0.132},
+        "call": {"duration": 7.654},
+        "teardown": {"duration": 0.091}
+      },
+      {
+        "nodeid": "frontend/tests/ui/test_authentication_fixed.py::test_logout_redirect",
+        "outcome": "passed",
+        "setup": {"duration": 0.087},
+        "call": {"duration": 3.210},
+        "teardown": {"duration": 0.065}
+      },
+      {
+        "nodeid": "frontend/tests/ui/test_authentication_fixed.py::test_session_expiry_redirect",
+        "outcome": "failed",
+        "setup": {"duration": 0.143},
+        "call": {
+          "duration": 12.567,
+          "crash": {
+            "path": "frontend/tests/ui/test_authentication_fixed.py",
+            "lineno": 134,
+            "message": "AssertionError: Expected redirect to /login after session expiry, but remained at /feed\nassert '/feed' == '/login'\n  \n  - /login\n  + /feed"
+          }
+        },
+        "teardown": {"duration": 0.095}
+      },
+      {
+        "nodeid": "frontend/tests/ui/test_user_workflows.py::test_create_text_post",
+        "outcome": "passed",
+        "setup": {"duration": 0.156},
+        "call": {"duration": 9.876},
+        "teardown": {"duration": 0.103}
+      },
+      {
+        "nodeid": "frontend/tests/ui/test_user_workflows.py::test_create_post_with_image",
+        "outcome": "failed",
+        "setup": {"duration": 0.187},
+        "call": {
+          "duration": 15.432,
+          "crash": {
+            "path": "frontend/tests/ui/test_user_workflows.py",
+            "lineno": 89,
+            "message": "selenium.common.exceptions.TimeoutException: Message: \nElement <input type=\"file\" id=\"image-upload\" accept=\"image/*\"> not interactable after 10 seconds\nStacktrace:\n  at Object.throwDecodedError (chrome://errors.js:32:18)\n  at WebDriverError (chrome://errors.js:35:27)\n  at ElementNotInteractableError (chrome://errors.js:48:15)\n  at Object.checkLegacyResponse (chrome://errors.js:127:21)\n  at executeScript (chrome://driver.js:201:32)"
+          }
+        },
+        "teardown": {"duration": 0.112}
+      },
+      {
+        "nodeid": "frontend/tests/ui/test_user_workflows.py::test_delete_own_post",
+        "outcome": "passed",
+        "setup": {"duration": 0.132},
+        "call": {"duration": 7.543},
+        "teardown": {"duration": 0.087}
+      },
+      {
+        "nodeid": "frontend/tests/ui/test_user_workflows.py::test_like_and_unlike_post",
+        "outcome": "passed",
+        "setup": {"duration": 0.145},
+        "call": {"duration": 6.789},
+        "teardown": {"duration": 0.093}
+      },
+      {
+        "nodeid": "frontend/tests/ui/test_user_workflows.py::test_add_comment_to_post",
+        "outcome": "passed",
+        "setup": {"duration": 0.138},
+        "call": {"duration": 8.123},
+        "teardown": {"duration": 0.089}
+      },
+      {
+        "nodeid": "frontend/tests/ui/test_user_workflows.py::test_follow_user",
+        "outcome": "passed",
+        "setup": {"duration": 0.167},
+        "call": {"duration": 10.234},
+        "teardown": {"duration": 0.104}
+      },
+      {
+        "nodeid": "frontend/tests/ui/test_user_workflows.py::test_edit_profile",
+        "outcome": "passed",
+        "setup": {"duration": 0.154},
+        "call": {"duration": 9.876},
+        "teardown": {"duration": 0.098}
+      },
+      {
+        "nodeid": "frontend/tests/ui/test_user_workflows.py::test_search_users",
+        "outcome": "passed",
+        "setup": {"duration": 0.121},
+        "call": {"duration": 6.543},
+        "teardown": {"duration": 0.078}
+      },
+      {
+        "nodeid": "frontend/tests/ui/test_user_workflows.py::test_infinite_scroll_feed",
+        "outcome": "error",
+        "setup": {"duration": 0.198},
+        "call": {
+          "duration": 25.678,
+          "crash": {
+            "path": "frontend/tests/ui/test_user_workflows.py",
+            "lineno": 267,
+            "message": "selenium.common.exceptions.JavascriptException: Message: javascript error: Cannot read properties of undefined (reading 'scrollHeight')\n  (Session info: chrome=127.0.6533.88)\n  at Object.throwDecodedError (chrome://errors.js:32:18)\n  at parseStacktrace (chrome://errors.js:55:24)\n  at executeScript (chrome://driver.js:223:19)"
+          }
+        },
+        "teardown": {"duration": 0.132}
+      },
+      {
+        "nodeid": "frontend/tests/ui/test_user_workflows.py::test_notification_badge_update",
+        "outcome": "passed",
+        "setup": {"duration": 0.143},
+        "call": {"duration": 7.890},
+        "teardown": {"duration": 0.088}
+      },
+      {
+        "nodeid": "frontend/tests/ui/test_user_workflows_fixed.py::test_full_user_journey_register_post_comment",
+        "outcome": "passed",
+        "setup": {"duration": 0.213},
+        "call": {"duration": 18.765},
+        "teardown": {"duration": 0.134}
+      },
+      {
+        "nodeid": "frontend/tests/ui/test_user_workflows_fixed.py::test_full_user_journey_connect_and_message",
+        "outcome": "failed",
+        "setup": {"duration": 0.234},
+        "call": {
+          "duration": 22.345,
+          "crash": {
+            "path": "frontend/tests/ui/test_user_workflows_fixed.py",
+            "lineno": 156,
+            "message": "AssertionError: Expected message to be delivered to recipient\nassert 'pending' == 'delivered'\n  \n  - delivered\n  + pending\nE  Message status remained 'pending' after 5 second wait.\nE  WebSocket connection to wss://social_app:5001/ws/chat may have failed."
+          }
+        },
+        "teardown": {"duration": 0.145}
+      },
+      {
+        "nodeid": "frontend/tests/integration/test_frontend_backend_integration.py::test_login_flow_end_to_end",
+        "outcome": "passed",
+        "setup": {"duration": 0.187},
+        "call": {"duration": 11.234},
+        "teardown": {"duration": 0.098}
+      },
+      {
+        "nodeid": "frontend/tests/integration/test_frontend_backend_integration.py::test_post_creation_shows_in_feed",
+        "outcome": "passed",
+        "setup": {"duration": 0.201},
+        "call": {"duration": 13.456},
+        "teardown": {"duration": 0.112}
+      },
+      {
+        "nodeid": "frontend/tests/integration/test_frontend_backend_integration.py::test_like_syncs_across_sessions",
+        "outcome": "failed",
+        "setup": {"duration": 0.223},
+        "call": {
+          "duration": 16.789,
+          "crash": {
+            "path": "frontend/tests/integration/test_frontend_backend_integration.py",
+            "lineno": 112,
+            "message": "AssertionError: Like count mismatch between sessions\nSession A reports 5 likes for post #23\nSession B reports 4 likes for post #23\nassert 5 == 4\nE  Like count is not eventually consistent across browser sessions within 10s timeout"
+          }
+        },
+        "teardown": {"duration": 0.127}
+      },
+      {
+        "nodeid": "frontend/tests/integration/test_frontend_backend_integration.py::test_comment_thread_real_time",
+        "outcome": "passed",
+        "setup": {"duration": 0.198},
+        "call": {"duration": 12.345},
+        "teardown": {"duration": 0.108}
+      }
+    ]
+  }
+}

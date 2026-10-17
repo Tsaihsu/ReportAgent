@@ -1,0 +1,167 @@
+[
+  {
+    "type": "warning",
+    "module": "thefuck.utils",
+    "obj": "get_all_executables",
+    "line": 112,
+    "column": 0,
+    "path": "thefuck/utils.py",
+    "symbol": "too-many-locals",
+    "message": "Too many local variables (22/15)",
+    "message-id": "R0914"
+  },
+  {
+    "type": "warning",
+    "module": "thefuck.utils",
+    "obj": "Cache.get_value",
+    "line": 251,
+    "column": 4,
+    "path": "thefuck/utils.py",
+    "symbol": "too-many-arguments",
+    "message": "Too many arguments (5/4)",
+    "message-id": "R0913"
+  },
+  {
+    "type": "warning",
+    "module": "thefuck.conf",
+    "obj": "Settings._get_user_dir_path",
+    "line": 54,
+    "column": 4,
+    "path": "thefuck/conf.py",
+    "symbol": "unused-variable",
+    "message": "Unused variable 'rules_dir'",
+    "message-id": "W0612"
+  },
+  {
+    "type": "warning",
+    "module": "thefuck.ui",
+    "obj": "read_actions",
+    "line": 11,
+    "column": 0,
+    "path": "thefuck/ui.py",
+    "symbol": "too-many-return-statements",
+    "message": "Too many return statements (7/6)",
+    "message-id": "R0911"
+  },
+  {
+    "type": "warning",
+    "module": "thefuck.conf",
+    "obj": "Settings._settings_from_env",
+    "line": 119,
+    "column": 4,
+    "path": "thefuck/conf.py",
+    "symbol": "too-many-branches",
+    "message": "Too many branches (13/12)",
+    "message-id": "R0912"
+  },
+  {
+    "type": "warning",
+    "module": "thefuck.types",
+    "obj": "Command.script_parts",
+    "line": 36,
+    "column": 4,
+    "path": "thefuck/types.py",
+    "symbol": "bare-except",
+    "message": "No exception type(s) specified",
+    "message-id": "W0702"
+  },
+  {
+    "type": "convention",
+    "module": "thefuck.utils",
+    "obj": "",
+    "line": 15,
+    "column": 0,
+    "path": "thefuck/utils.py",
+    "symbol": "wrong-import-order",
+    "message": "standard import 'atexit' should be placed before 'import os'",
+    "message-id": "C0411"
+  },
+  {
+    "type": "warning",
+    "module": "thefuck.logs",
+    "obj": "warn",
+    "line": 20,
+    "column": 0,
+    "path": "thefuck/logs.py",
+    "symbol": "logging-not-lazy",
+    "message": "Specify string format arguments as logging function parameters",
+    "message-id": "W1201"
+  },
+  {
+    "type": "refactor",
+    "module": "thefuck.corrector",
+    "obj": "organize_commands",
+    "line": 52,
+    "column": 0,
+    "path": "thefuck/corrector.py",
+    "symbol": "too-many-nested-blocks",
+    "message": "Too many nested blocks (6/5)",
+    "message-id": "R1702"
+  },
+  {
+    "type": "warning",
+    "module": "thefuck.rules.git_push",
+    "obj": "get_new_command",
+    "line": 22,
+    "column": 4,
+    "path": "thefuck/rules/git_push.py",
+    "symbol": "unused-argument",
+    "message": "Unused argument 'command'",
+    "message-id": "W0613"
+  },
+  {
+    "type": "warning",
+    "module": "thefuck.rules.brew_unknown_command",
+    "obj": "match",
+    "line": 15,
+    "column": 4,
+    "path": "thefuck/rules/brew_unknown_command.py",
+    "symbol": "unused-variable",
+    "message": "Unused variable 'suggested_cmd'",
+    "message-id": "W0612"
+  },
+  {
+    "type": "warning",
+    "module": "thefuck.rules.pip_unknown_command",
+    "obj": "get_new_command",
+    "line": 28,
+    "column": 4,
+    "path": "thefuck/rules/pip_unknown_command.py",
+    "symbol": "inconsistent-return-statements",
+    "message": "Either all return statements in a function should return an expression, or none of them should.",
+    "message-id": "R1710"
+  },
+  {
+    "type": "convention",
+    "module": "thefuck.conf",
+    "obj": "load_source",
+    "line": 11,
+    "column": 0,
+    "path": "thefuck/conf.py",
+    "symbol": "wrong-import-position",
+    "message": "Import 'import importlib.util' should be placed at the top of the module",
+    "message-id": "C0413"
+  },
+  {
+    "type": "warning",
+    "module": "thefuck.types",
+    "obj": "Rule.from_path",
+    "line": 129,
+    "column": 8,
+    "path": "thefuck/types.py",
+    "symbol": "broad-except",
+    "message": "Catching too general exception Exception",
+    "message-id": "W0703"
+  },
+  {
+    "type": "warning",
+    "module": "thefuck.utils",
+    "obj": "Cache._setup_db",
+    "line": 212,
+    "column": 4,
+    "path": "thefuck/utils.py",
+    "symbol": "broad-except",
+    "message": "Catching too general exception Exception",
+    "message-id": "W0703"
+  }
+]

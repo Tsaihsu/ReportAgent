@@ -1,0 +1,16 @@
+goos: windows
+goarch: amd64
+pkg: github.com/danicat/testquery/internal/query
+cpu: 11th Gen Intel(R) Core(TM) i7-11800H @ 2.30GHz
+BenchmarkParseQuery-8            100000              11023 ns/op            2304 B/op         48 allocs/op
+BenchmarkParseQueryComplex-8      50000              22781 ns/op            5120 B/op         98 allocs/op
+BenchmarkExecuteTableFormat-8     30000              45210 ns/op            8192 B/op        134 allocs/op
+BenchmarkExecuteJSONFormat-8      20000              67890 ns/op           12480 B/op        187 allocs/op
+BenchmarkCollectCodeLines-8         500            2534012 ns/op          524288 B/op       6420 allocs/op
+BenchmarkCollectTestResults-8       100           12456789 ns/op         2097152 B/op      15876 allocs/op
+BenchmarkCollectCoverage-8          100           15678901 ns/op         3145728 B/op      22134 allocs/op
+BenchmarkShellPrompt-8             2000             598234 ns/op           65536 B/op        420 allocs/op
+PASS
+ok  	github.com/danicat/testquery/internal/query	12.845s
+ok  	github.com/danicat/testquery/internal/collector	18.234s
+ok  	github.com/danicat/testquery/internal/shell	3.456s
